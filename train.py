@@ -4,6 +4,7 @@ from util.utils import count_params, set_seed, calc_crack_pixel_weight, mIOU
 
 import argparse
 from copy import deepcopy
+import math
 import os
 import time
 import torch
@@ -47,6 +48,10 @@ def parse_args():
                         choices=['resnet50', 'resnet101'],
                         default='resnet50',
                         help='backbone of semantic segmentation model')
+    parser.add_argument('--n-class',
+                        type=int,
+                        default=None,
+                        help='number of classes (default inferred from dataset)')
 
     # few-shot training arguments
     parser.add_argument('--shot',
@@ -56,8 +61,7 @@ def parse_args():
     parser.add_argument('--episode',
                         type=int,
                         default=6000,
-                        choices=[2000, 6000, 18000, 24000, 36000],
-                        help='total episodes of training')
+                        help='total episodes of training (typical: 600 / 2000 / 6000)')
     parser.add_argument('--snapshot',
                         type=int,
                         default=200,
@@ -66,11 +70,23 @@ def parse_args():
     parser.add_argument('--seed',
                         type=int,
                         default=0,
-                        help='random seed to generate tesing samples')
+                        help='random seed to generate testing samples')
     parser.add_argument('--resume',
                         type=str,
                         default=None,
                         help='path to checkpoint to resume from')
+    parser.add_argument('--skip-eval',
+                        action='store_true',
+                        default=False,
+                        help='skip per-epoch and final 5-seed evaluation (mIoU measured post-hoc by test.py)')
+    parser.add_argument('--out-dir',
+                        type=str,
+                        default=None,
+                        help='output directory (default: outdir/models/<dataset>)')
+    parser.add_argument('--num-workers',
+                        type=int,
+                        default=0,
+                        help='DataLoader num_workers (must be consistent across runs for reproducibility)')
 
     args = parser.parse_args()
     return args
@@ -104,17 +120,20 @@ def main():
     args = parse_args()
     print('\n' + str(args))
 
-    save_path = 'outdir/models/%s' % (args.dataset)
+    save_path = args.out_dir or 'outdir/models/%s' % (args.dataset)
     os.makedirs(save_path, exist_ok=True)
 
+    n_class_map = {'LCSD': 2, 'llCrackSeg9k': 2, 'DeepCrack': 1, 'CrackForest': 1}
+    n_class = args.n_class if args.n_class is not None else n_class_map.get(args.dataset, 1)
+
     trainset = FewShot(args.data_root, args.crop_size,
-                       'train', args.shot, args.snapshot)
+                       'train', args.shot, args.snapshot, n_class=n_class)
     trainloader = DataLoader(trainset, batch_size=args.batch_size, shuffle=True,
-                             pin_memory=True, num_workers=0, drop_last=True)
+                             pin_memory=True, num_workers=args.num_workers, drop_last=True)
     testset = FewShot(args.data_root, None, 'val',
-                    args.shot, 41 if args.dataset == 'LCSD' else 1486)
+                    args.shot, 41 if args.dataset == 'LCSD' else 1486, n_class=n_class)
     testloader = DataLoader(testset, batch_size=1, shuffle=False,
-                            pin_memory=True, num_workers=0, drop_last=False)
+                            pin_memory=True, num_workers=args.num_workers, drop_last=False)
 
     model = CrackNex(args.backbone)
     print('\nParams: %.1fM' % count_params(model))
@@ -184,7 +203,7 @@ def main():
         total_loss = 0.0
 
         tbar = tqdm(trainloader)
-        set_seed(int(time.time()))
+        set_seed(args.seed + epoch)
 
         for i, (img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q, _, _, _) in enumerate(tbar):
             img_q, hiseq_q, mask_q = img_q.cuda(), hiseq_q.cuda(), mask_q.cuda()
@@ -199,11 +218,19 @@ def main():
 
                 loss = criterion(out_ls[0], mask_q) + criterion(out_ls[1], mask_q) + criterion(out_ls[2], mask_q) + criterion(out_ls[3], mask_s) * 0.2
 
+            loss_val = loss.item()
+            if math.isnan(loss_val) or math.isinf(loss_val):
+                print('NaN/Inf detected, skip this batch')
+                optimizer.zero_grad()
+                continue
+
             scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
             scaler.step(optimizer)
             scaler.update()
 
-            total_loss += loss.item()
+            total_loss += loss_val
 
             iters += 1
             if iters in lr_decay_iters:
@@ -211,20 +238,18 @@ def main():
 
             tbar.set_description('Loss: %.3f' % (total_loss / (i + 1)))
 
-        model.eval()
-        set_seed(args.seed)
-        miou = evaluate(model, testloader, args)
+        if not args.skip_eval:
+            model.eval()
+            set_seed(args.seed)
+            miou = evaluate(model, testloader, args)
 
-        if miou >= previous_best:
-            best_model_state = deepcopy(model.module.state_dict())
-            previous_best = miou
-            no_improve_count = 0
-        else:
-            no_improve_count += 1
-            print('No improvement for %d epochs (patience=%d)' % (no_improve_count, early_stop_patience))
-            if no_improve_count >= early_stop_patience:
-                print('Early stopping triggered at epoch %d' % epoch)
-                break
+            if miou >= previous_best:
+                best_model_state = deepcopy(model.module.state_dict())
+                previous_best = miou
+                no_improve_count = 0
+            else:
+                no_improve_count += 1
+                print('No improvement for %d epochs (patience=%d)' % (no_improve_count, early_stop_patience))
 
         torch.save({
             'model_state_dict': model.state_dict(),
@@ -237,24 +262,38 @@ def main():
         }, resume_path)
         print('Checkpoint saved: %s' % resume_path)
 
-    print('\nLoading best model for final evaluation...')
-    model.module.load_state_dict(best_model_state)
+    if not args.skip_eval:
+        print('\nLoading best model for final evaluation...')
+        model.module.load_state_dict(best_model_state)
 
-    print('\nEvaluating on 5 seeds.....')
-    total_miou = 0.0
-    for seed in range(5):
-        print('\nRun %i:' % (seed + 1))
-        set_seed(args.seed + seed)
+        print('\nEvaluating on 5 seeds.....')
+        total_miou = 0.0
+        for seed in range(5):
+            print('\nRun %i:' % (seed + 1))
+            set_seed(args.seed + seed)
 
-        miou = evaluate(model, testloader, args)
-        total_miou += miou
+            miou = evaluate(model, testloader, args)
+            total_miou += miou
 
-    print('\n' + '*' * 32)
-    print('Averaged mIOU on 5 seeds: %.2f' % (total_miou / 5))
-    print('*' * 32 + '\n')
+        print('\n' + '*' * 32)
+        print('Averaged mIOU on 5 seeds: %.2f' % (total_miou / 5))
+        print('*' * 32 + '\n')
 
-    torch.save(model.module.state_dict(),
-               os.path.join(save_path, '%s_%ishot_%.2f.pth' % (args.backbone, args.shot, total_miou / 5)))
+        torch.save(model.module.state_dict(),
+                   os.path.join(save_path, '%s_%ishot_%.2f.pth' % (args.backbone, args.shot, total_miou / 5)))
+    else:
+        print('\n--skip-eval: saving final weights as %s_%ishot_final.pth' % (args.backbone, args.shot))
+        torch.save(model.module.state_dict(),
+                   os.path.join(save_path, '%s_%ishot_final.pth' % (args.backbone, args.shot)))
+
+    # On clean exit, remove resume file so the next run starts fresh.
+    # Resume semantics are now "crashed mid-run only".
+    if os.path.exists(resume_path) and os.path.abspath(resume_path) != os.path.abspath(args.resume or ''):
+        try:
+            os.remove(resume_path)
+            print('Removed resume file after clean exit: %s' % resume_path)
+        except Exception as e:
+            print('Warning: could not remove resume file %s (%s)' % (resume_path, e))
 
 
 if __name__ == '__main__':
