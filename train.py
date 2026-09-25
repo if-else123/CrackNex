@@ -7,6 +7,7 @@ from copy import deepcopy
 import os
 import time
 import torch
+from torch.cuda.amp import GradScaler, autocast
 from torch.nn import CrossEntropyLoss, DataParallel
 from torch.optim import SGD
 from torch.utils.data import DataLoader
@@ -55,7 +56,7 @@ def parse_args():
     parser.add_argument('--episode',
                         type=int,
                         default=6000,
-                        choices=[6000, 18000, 24000, 36000],
+                        choices=[2000, 6000, 18000, 24000, 36000],
                         help='total episodes of training')
     parser.add_argument('--snapshot',
                         type=int,
@@ -66,6 +67,10 @@ def parse_args():
                         type=int,
                         default=0,
                         help='random seed to generate tesing samples')
+    parser.add_argument('--resume',
+                        type=str,
+                        default=None,
+                        help='path to checkpoint to resume from')
 
     args = parser.parse_args()
     return args
@@ -138,16 +143,35 @@ def main():
     optimizer = SGD([param for param in model.parameters() if param.requires_grad],
                     lr=args.lr, momentum=0.9, weight_decay=5e-4)
 
-    model = DataParallel(model).cuda()
-    best_model = None
+    scaler = GradScaler()
 
+    model = DataParallel(model).cuda()
+
+    resume_path = args.resume or os.path.join(save_path, '%s_%ishot_resume_latest.pth' % (args.backbone, args.shot))
+    start_epoch = 0
+    previous_best = 0
     iters = 0
+    best_model_state = None
+    no_improve_count = 0
+    early_stop_patience = 5
+
+    if os.path.exists(resume_path):
+        print('Resuming from checkpoint: %s' % resume_path)
+        ckpt = torch.load(resume_path, weights_only=False)
+        model.load_state_dict(ckpt['model_state_dict'])
+        optimizer.load_state_dict(ckpt['optimizer_state_dict'])
+        start_epoch = ckpt['epoch'] + 1
+        iters = ckpt['iters']
+        previous_best = ckpt['previous_best']
+        best_model_state = ckpt['best_model_state']
+        print('Resumed at epoch %d, previous best = %.2f' % (start_epoch, previous_best))
+
     total_iters = args.episode // args.batch_size
     lr_decay_iters = [total_iters // 3, total_iters * 2 // 3]
-    previous_best = 0
+    num_epochs = args.episode // args.snapshot
 
     # each snapshot is considered as an epoch
-    for epoch in range(args.episode // args.snapshot):
+    for epoch in range(start_epoch, num_epochs):
         print("\n==> Epoch %i, learning rate = %.5f\t\t\t\t Previous best = %.2f"
               % (epoch, optimizer.param_groups[0]["lr"], previous_best))
 
@@ -167,14 +191,17 @@ def main():
             for k in range(len(img_s_list)):
                 img_s_list[k], hiseq_s_list[k], mask_s_list[k] = img_s_list[k].cuda(), hiseq_s_list[k].cuda(), mask_s_list[k].cuda()
 
-            out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
-            mask_s = torch.cat(mask_s_list, dim=0)
-
-            loss = criterion(out_ls[0], mask_q) + criterion(out_ls[1], mask_q) + criterion(out_ls[2], mask_q) + criterion(out_ls[3], mask_s) * 0.2
-            
             optimizer.zero_grad()
-            loss.backward()
-            optimizer.step()
+
+            with autocast():
+                out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
+                mask_s = torch.cat(mask_s_list, dim=0)
+
+                loss = criterion(out_ls[0], mask_q) + criterion(out_ls[1], mask_q) + criterion(out_ls[2], mask_q) + criterion(out_ls[3], mask_s) * 0.2
+
+            scaler.scale(loss).backward()
+            scaler.step(optimizer)
+            scaler.update()
 
             total_loss += loss.item()
 
@@ -189,8 +216,29 @@ def main():
         miou = evaluate(model, testloader, args)
 
         if miou >= previous_best:
-            best_model = deepcopy(model)
+            best_model_state = deepcopy(model.module.state_dict())
             previous_best = miou
+            no_improve_count = 0
+        else:
+            no_improve_count += 1
+            print('No improvement for %d epochs (patience=%d)' % (no_improve_count, early_stop_patience))
+            if no_improve_count >= early_stop_patience:
+                print('Early stopping triggered at epoch %d' % epoch)
+                break
+
+        torch.save({
+            'model_state_dict': model.state_dict(),
+            'optimizer_state_dict': optimizer.state_dict(),
+            'epoch': epoch,
+            'iters': iters,
+            'previous_best': previous_best,
+            'best_model_state': best_model_state,
+            'args': vars(args),
+        }, resume_path)
+        print('Checkpoint saved: %s' % resume_path)
+
+    print('\nLoading best model for final evaluation...')
+    model.module.load_state_dict(best_model_state)
 
     print('\nEvaluating on 5 seeds.....')
     total_miou = 0.0
@@ -198,14 +246,14 @@ def main():
         print('\nRun %i:' % (seed + 1))
         set_seed(args.seed + seed)
 
-        miou = evaluate(best_model, testloader, args)
+        miou = evaluate(model, testloader, args)
         total_miou += miou
 
     print('\n' + '*' * 32)
     print('Averaged mIOU on 5 seeds: %.2f' % (total_miou / 5))
     print('*' * 32 + '\n')
 
-    torch.save(best_model.module.state_dict(),
+    torch.save(model.module.state_dict(),
                os.path.join(save_path, '%s_%ishot_%.2f.pth' % (args.backbone, args.shot, total_miou / 5)))
 
 

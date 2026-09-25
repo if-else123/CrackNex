@@ -56,7 +56,6 @@ class CrackNex(nn.Module):
         self.dropout = nn.Dropout(0.1)
         self.global_avg_pool = nn.Sequential(nn.AdaptiveAvgPool2d((1, 1)),
                                              nn.Conv2d(1024, 512, 1, stride=1, bias=False),
-                                             nn.BatchNorm2d(512),
                                              nn.ReLU())
         self.conv1 = nn.Conv2d(2560, 1024, 1, bias=False)
         self.bn1 = nn.BatchNorm2d(1024)

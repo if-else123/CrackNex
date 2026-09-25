@@ -13,7 +13,7 @@ import numpy as np
 def load_decomp_ckpt(model, ckpt_dir):
     assert os.path.exists(ckpt_dir), "Pretrained weights don't exist!"
 
-    ckpt_dict  = torch.load(ckpt_dir)
+    ckpt_dict  = torch.load(ckpt_dir, weights_only=False)
 
     model.load_state_dict(ckpt_dict)
 

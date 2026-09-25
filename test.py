@@ -12,117 +12,145 @@ import glob
 import numpy as np
 from PIL import Image
 
-def parse_args():
-    parser = argparse.ArgumentParser(description='Mining Latent Classes for Few-shot Segmentation')
-    # basic arguments
-    parser.add_argument('--data-root',
-                        type=str,
-                        required=True,
-                        help='root path of training dataset')
-    parser.add_argument('--dataset',
-                        type=str,
-                        default='llCrackSeg9k',
-                        choices=['llCrackSeg9k', 'LCSD'],
-                        help='training dataset')
-    parser.add_argument('--backbone',
-                        type=str,
-                        choices=['resnet50', 'resnet101'],
-                        default='resnet50',
-                        help='backbone of semantic segmentation model')
 
-    # few-shot training arguments
-    parser.add_argument('--shot',
-                        type=int,
-                        default=1,
-                        help='number of support pairs')
-    parser.add_argument('--seed',
-                        type=int,
-                        default=0,
-                        help='random seed to generate tesing samples')
-    parser.add_argument('--path',
-                        type=str,
-                        help='chekpoint path')
-    parser.add_argument('--savepath',
-                        type=str,
-                        default='./logs/',
-                        help='results saving path')
-        
-    args = parser.parse_args()
-    return args
+def parse_args():
+	parser = argparse.ArgumentParser(description='Mining Latent Classes for Few-shot Segmentation')
+	# basic arguments
+	parser.add_argument('--data-root',
+		type=str,
+		required=True,
+		help='root path of training dataset')
+	parser.add_argument('--dataset',
+		type=str,
+		default='llCrackSeg9k',
+		choices=['llCrackSeg9k', 'LCSD', 'DeepCrack', 'CrackForest', 'CHCrack5K'],
+		help='training dataset')
+	parser.add_argument('--backbone',
+		type=str,
+		choices=['resnet50', 'resnet101'],
+		default='resnet50',
+		help='backbone of semantic segmentation model')
+
+	# few-shot training arguments
+	parser.add_argument('--shot',
+		type=int,
+		default=1,
+		help='number of support pairs')
+	parser.add_argument('--seed',
+		type=int,
+		default=0,
+		help='random seed to generate tesing samples')
+	parser.add_argument('--n-class',
+		type=int,
+		default=None,
+		help='number of crack classes (1=binary, 2=LCSD-style). Auto-inferred if not set.')
+	parser.add_argument('--path',
+		type=str,
+		help='chekpoint path')
+	parser.add_argument('--savepath',
+		type=str,
+		default='./logs/',
+		help='results saving path')
+
+	args = parser.parse_args()
+	return args
 
 
 def evaluate(model, dataloader, args):
-    tbar = tqdm(dataloader)
-    
-    num_classes = 3
-    metric = mIOU(num_classes)
+	tbar = tqdm(dataloader)
 
-    for i, (img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q, cls, _, id_q) in enumerate(tbar):
-        img_q, hiseq_q, mask_q = img_q.cuda(), hiseq_q.cuda(), mask_q.cuda()
-        for k in range(len(img_s_list)):
-            img_s_list[k], hiseq_s_list[k], mask_s_list[k] = img_s_list[k].cuda(), hiseq_s_list[k].cuda(), mask_s_list[k].cuda()
-        cls = cls[0].item()
+	num_classes = 3
+	metric = mIOU(num_classes)
 
-        with torch.no_grad():
-            out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
-            pred = torch.argmax(out_ls[0], dim=1)
-        
-        pred[pred == 1] = cls
-        mask_q[mask_q == 1] = cls
+	for i, (img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q, cls, _, id_q) in enumerate(tbar):
+		img_q, hiseq_q, mask_q = img_q.cuda(), hiseq_q.cuda(), mask_q.cuda()
+		for k in range(len(img_s_list)):
+			img_s_list[k], hiseq_s_list[k], mask_s_list[k] = img_s_list[k].cuda(), hiseq_s_list[k].cuda(), mask_s_list[k].cuda()
+		cls = cls[0].item()
 
-        # if seed == 0:
-        #     result = pred.squeeze(0).cpu().numpy().copy()
-        #     result[result == 2] = 255
-            
-        #     im = Image.fromarray(np.uint8(result))
-        #     im.save(args.savepath + id_q[0] + '.png')
+		with torch.no_grad():
+			out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
+		pred = torch.argmax(out_ls[0], dim=1)
 
-        metric.add_batch(pred.cpu().numpy(), mask_q.cpu().numpy())
+		pred[pred == 1] = cls
+		mask_q[mask_q == 1] = cls
 
-        tbar.set_description("Testing mIOU: %.2f" % (metric.evaluate() * 100.0))
-    
-    return metric.evaluate() * 100.0
+		# if seed == 0:
+		# result = pred.squeeze(0).cpu().numpy().copy()
+		# result[result == 2] = 255
+
+		# im = Image.fromarray(np.uint8(result))
+		# im.save(args.savepath + id_q[0] + '.png')
+
+		metric.add_batch(pred.cpu().numpy(), mask_q.cpu().numpy())
+
+		tbar.set_description("Testing mIOU: %.2f" % (metric.evaluate() * 100.0))
+
+	return metric.evaluate() * 100.0
 
 def main():
-    args = parse_args()
-    print('\n' + str(args))
+	args = parse_args()
+	print('\n' + str(args))
 
-    save_path = 'outdir/models/%s' % (args.dataset)
-    os.makedirs(save_path, exist_ok=True)
+	save_path = 'outdir/models/%s' % (args.dataset)
+	os.makedirs(save_path, exist_ok=True)
 
-    testset = FewShot(args.data_root.replace('train_coco', 'val_coco'), None, 'val',
-                      args.shot, 760 if args.dataset == 'LCSD' else 4000)
-    testloader = DataLoader(testset, batch_size=1, shuffle=False,
-                            pin_memory=True, num_workers=4, drop_last=False)
+	# Infer number of classes
+	n_class_map = {
+		'LCSD': 2,
+		'llCrackSeg9k': 2,
+		'DeepCrack': 1,
+		'CrackForest': 1,
+		'CHCrack5K': 1,
+	}
+	n_class = args.n_class if args.n_class is not None else n_class_map.get(args.dataset, 1)
 
-    model = CrackNex(args.backbone)
-    checkpoint_path = args.path
+	val_episodes_map = {
+		'LCSD': 41,
+		'llCrackSeg9k': 1486,
+		'DeepCrack': 108,
+		'CrackForest': 24,
+		'CHCrack5K': 501,
+	}
+	val_episodes = val_episodes_map.get(args.dataset, 100)
 
-    print('Evaluating model:', checkpoint_path)
+	testset = FewShot(args.data_root, None, 'val',
+		args.shot, val_episodes, n_class=n_class)
+	testloader = DataLoader(testset, batch_size=1, shuffle=False,
+		pin_memory=True, num_workers=4, drop_last=False)
 
-    checkpoint = torch.load(checkpoint_path)
-    model.load_state_dict(checkpoint)
+	model = CrackNex(args.backbone)
+	checkpoint_path = args.path
 
-    #print(model)
-    print('\nParams: %.1fM' % count_params(model))
+	print('Evaluating model:', checkpoint_path)
 
-    best_model = DataParallel(model).cuda()
+	checkpoint = torch.load(checkpoint_path, weights_only=False)
+	if isinstance(checkpoint, dict) and 'model_state_dict' in checkpoint:
+		model_state = checkpoint['model_state_dict']
+		print('Loaded resume checkpoint (epoch=%d, best_mIOU=%.2f)' % (checkpoint.get('epoch', 0), checkpoint.get('previous_best', 0)))
+	else:
+		model_state = checkpoint
+	model.load_state_dict(model_state)
 
-    print('\nEvaluating on 5 seeds.....')
-    total_miou = 0.0
-    model.eval()
-    for seed in range(5):
-        print('\nRun %i:' % (seed + 1))
-        set_seed(args.seed + seed)
+	#print(model)
+	print('\nParams: %.1fM' % count_params(model))
 
-        miou = evaluate(best_model, testloader, args)
-        total_miou += miou
+	best_model = DataParallel(model).cuda()
 
-    print('\n' + '*' * 32)
-    print('Averaged mIOU on 5 seeds: %.2f' % (total_miou / 5))
-    print('*' * 32 + '\n')
+	print('\nEvaluating on 5 seeds.....')
+	total_miou = 0.0
+	model.eval()
+	for seed in range(5):
+		print('\nRun %i:' % (seed + 1))
+		set_seed(args.seed + seed)
+
+		miou = evaluate(best_model, testloader, args)
+		total_miou += miou
+
+	print('\n' + '*' * 32)
+	print('Averaged mIOU on 5 seeds: %.2f' % (total_miou / 5))
+	print('*' * 32 + '\n')
 
 
 if __name__ == '__main__':
-    main()
-
+	main()

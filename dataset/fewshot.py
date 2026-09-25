@@ -11,123 +11,125 @@ from torchvision import transforms
 
 
 class FewShot(Dataset):
-    """
-    FewShot generates support-query pairs in an episodic manner,
-    intended for meta-training and meta-testing paradigm.
-    """
+	"""
+	FewShot generates support-query pairs in an episodic manner,
+	intended for meta-training and meta-testing paradigm.
+	"""
 
-    def __init__(self, root, size, mode, shot, episode):
-        super(FewShot, self).__init__()
-        self.size = size
-        self.mode = mode
-        self.fold = 0
-        self.shot = shot
-        self.episode = episode
+	def __init__(self, root, size, mode, shot, episode, n_class=2, fold=0):
+		super(FewShot, self).__init__()
+		self.size = size
+		self.mode = mode
+		self.fold = fold
+		self.shot = shot
+		self.episode = episode
+		self.n_class = n_class
 
-        self.img_path = os.path.join(root, 'JPEGImages')
-        self.mask_path = os.path.join(root, 'SegmentationClass')
-        self.id_path = os.path.join(root, 'ImageSets')
+		self.img_path = os.path.join(root, 'JPEGImages')
+		self.mask_path = os.path.join(root, 'SegmentationClass')
+		self.id_path = os.path.join(root, 'ImageSets')
 
-        #class 1: normal light crack; class 2: lowlight crack;
-        n_class = 2
+		# class 1: crack; for multi-class: class 2: additional crack type
+		interval = self.n_class // 2
+		if self.n_class == 1:
+			self.classes = {1}
+		elif self.mode == 'train':
+			# base classes = all classes - novel classes
+			self.classes = set(range(interval * self.fold + 1, interval * (self.fold + 1) + 1))
+		else:
+			# novel classes
+			self.classes = set(range(1, self.n_class + 1)) - set(range(interval * self.fold + 1, interval * (self.fold + 1) + 1))
 
-        interval = n_class // 2
-        if self.mode == 'train':
-            # base classes = all classes - novel classes
-            self.classes = set(range(interval * self.fold + 1, interval * (self.fold + 1) + 1))
-        else:
-            # novel classes
-            self.classes = set(range(1, n_class + 1)) - set(range(interval * self.fold + 1, interval * (self.fold + 1) + 1))
-        # the image ids must be stored in 'train.txt' and 'val.txt'
-        with open(os.path.join(self.id_path, '%s.txt' % mode), 'r') as f:
-            self.ids = f.read().splitlines()
+		# the image ids must be stored in 'train.txt' and 'val.txt'
+		with open(os.path.join(self.id_path, '%s.txt' % mode), 'r') as f:
+			self.ids = f.read().splitlines()
 
-        self._filter_ids()
-        self.cls_to_ids = self._map_cls_to_cls()
+		self._filter_ids()
+		self.cls_to_ids = self._map_cls_to_cls()
 
-    def __getitem__(self, item):
-        # the sampling strategy is based on the description in OSLSM paper
+	def __getitem__(self, item):
+		# the sampling strategy is based on the description in OSLSM paper
 
-        # query id, image, mask
-        if self.mode == 'train':
-            id_q = random.choice(self.ids)
-        else:
-            id_q = self.ids[item]
-        img_q = Image.open(os.path.join(self.img_path, id_q + ".jpg")).convert('RGB')
-        mask_q = Image.fromarray(np.array(Image.open(os.path.join(self.mask_path, id_q + ".png"))))
-        # target class
-        cls = random.choice(sorted(set(np.unique(mask_q)) & self.classes))
+		# query id, image, mask
+		if self.mode == 'train':
+			id_q = random.choice(self.ids)
+		else:
+			id_q = self.ids[item]
+		img_q = Image.open(os.path.join(self.img_path, id_q + ".jpg")).convert('RGB')
+		mask_q = Image.fromarray(np.array(Image.open(os.path.join(self.mask_path, id_q + ".png"))))
+		# target class
+		cls = random.choice(sorted(set(np.unique(mask_q)) & self.classes))
 
-        # support ids, images and masks
-        id_s_list, img_s_list, hiseq_s_list, mask_s_list = [], [], [], []
-        while True:
-            id_s = random.choice(sorted(set(self.cls_to_ids[cls]) - {id_q} - set(id_s_list)))
-            img_s = Image.open(os.path.join(self.img_path, id_s + ".jpg")).convert('RGB')
-            mask_s = Image.fromarray(np.array(Image.open(os.path.join(self.mask_path, id_s + ".png"))))
+		# support ids, images and masks
+		id_s_list, img_s_list, hiseq_s_list, mask_s_list = [], [], [], []
+		while True:
+			id_s = random.choice(sorted(set(self.cls_to_ids[cls]) - {id_q} - set(id_s_list)))
+			img_s = Image.open(os.path.join(self.img_path, id_s + ".jpg")).convert('RGB')
+			mask_s = Image.fromarray(np.array(Image.open(os.path.join(self.mask_path, id_s + ".png"))))
 
-            # small objects in support images are filtered following PFENet
-            if np.sum(np.array(mask_s) == cls) < 2 * 32 * 32:
-                continue
+			# small objects in support images are filtered following PFENet
+			if np.sum(np.array(mask_s) == cls) < 2 * 32 * 32:
+				continue
 
-            id_s_list.append(id_s)
-            img_s_list.append(img_s)
-            mask_s_list.append(mask_s)
-            if len(id_s_list) == self.shot:
-                break
+			id_s_list.append(id_s)
+			img_s_list.append(img_s)
+			mask_s_list.append(mask_s)
+			if len(id_s_list) == self.shot:
+				break
 
-        if self.mode == 'train':
-            img_q, mask_q = crop(img_q, mask_q, self.size)
-            img_q, mask_q = hflip(img_q, mask_q)
-            for k in range(self.shot):
-                img_s_list[k], mask_s_list[k] = crop(img_s_list[k], mask_s_list[k], self.size)
-                img_s_list[k], mask_s_list[k] = hflip(img_s_list[k], mask_s_list[k])
+		if self.mode == 'train':
+			img_q, mask_q = crop(img_q, mask_q, self.size)
+			img_q, mask_q = hflip(img_q, mask_q)
+			for k in range(self.shot):
+				img_s_list[k], mask_s_list[k] = crop(img_s_list[k], mask_s_list[k], self.size)
+				img_s_list[k], mask_s_list[k] = hflip(img_s_list[k], mask_s_list[k])
 
-        img_q, hiseq_q, mask_q = normalize(img_q, mask_q)
+		img_q, hiseq_q, mask_q = normalize(img_q, mask_q)
 
-        for k in range(self.shot):
-            img_s_list[k], hiseq_s, mask_s_list[k] = normalize(img_s_list[k], mask_s_list[k])
-            hiseq_s_list.append(hiseq_s)
+		for k in range(self.shot):
+			img_s_list[k], hiseq_s, mask_s_list[k] = normalize(img_s_list[k], mask_s_list[k])
+			hiseq_s_list.append(hiseq_s)
 
-        # filter out irrelevant classes by setting them as background
-        mask_q[(mask_q != cls) & (mask_q != 255)] = 0
-        mask_q[mask_q == cls] = 1
-        for k in range(self.shot):
-            mask_s_list[k][(mask_s_list[k] != cls) & (mask_s_list[k] != 255)] = 0
-            mask_s_list[k][mask_s_list[k] == cls] = 1
+		# filter out irrelevant classes by setting them as background
+		mask_q[(mask_q != cls) & (mask_q != 255)] = 0
+		mask_q[mask_q == cls] = 1
+		for k in range(self.shot):
+			mask_s_list[k][(mask_s_list[k] != cls) & (mask_s_list[k] != 255)] = 0
+			mask_s_list[k][mask_s_list[k] == cls] = 1
 
-        return img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q, cls, id_s_list, id_q
+		return img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q, cls, id_s_list, id_q
 
-    def __len__(self):
-        if self.mode == 'train':
-            return self.episode
-        else:
-            return len(self.ids)
+	def __len__(self):
+		if self.mode == 'train':
+			return self.episode
+		else:
+			return len(self.ids)
 
-    # remove images that do not contain any valid classes
-    # and remove images whose valid objects are all small (according to PFENet)
-    def _filter_ids(self):
-        for i in range(len(self.ids) - 1, -1, -1):
-            mask = Image.fromarray(np.array(Image.open(os.path.join(self.mask_path, self.ids[i] + '.png'))))
-            classes = set(np.unique(mask)) & self.classes
-            if not classes:
-                del self.ids[i]
-                continue
+	# remove images that do not contain any valid classes
+	# and remove images whose valid objects are all small (according to PFENet)
+	def _filter_ids(self):
+		for i in range(len(self.ids) - 1, -1, -1):
+			mask = Image.fromarray(np.array(Image.open(os.path.join(self.mask_path, self.ids[i] + '.png'))))
+			classes = set(np.unique(mask)) & self.classes
+			if not classes:
+				del self.ids[i]
+				continue
 
-            # remove images whose valid objects are all small (according to PFENet)
-            exist_large_objects = False
-            for cls in classes:
-                if np.sum(np.array(mask) == cls) >= 2 * 32 * 32:
-                    exist_large_objects = True
-                    break
-            if not exist_large_objects:
-                del self.ids[i]
+			# remove images whose valid objects are all small (according to PFENet)
+			exist_large_objects = False
+			for cls in classes:
+				if np.sum(np.array(mask) == cls) >= 2 * 32 * 32:
+					exist_large_objects = True
+					break
+			if not exist_large_objects:
+				del self.ids[i]
 
-    # map each valid class to a list of image ids
-    def _map_cls_to_cls(self):
-        cls_to_ids = defaultdict(list)
-        for id_ in self.ids:
-            mask = np.array(Image.open(os.path.join(self.mask_path, id_ + ".png")))
-            valid_classes = set(np.unique(mask)) & self.classes
-            for cls in valid_classes:
-                cls_to_ids[cls].append(id_)
-        return cls_to_ids
+	# map each valid class to a list of image ids
+	def _map_cls_to_cls(self):
+		cls_to_ids = defaultdict(list)
+		for id_ in self.ids:
+			mask = np.array(Image.open(os.path.join(self.mask_path, id_ + ".png")))
+			valid_classes = set(np.unique(mask)) & self.classes
+			for cls in valid_classes:
+				cls_to_ids[cls].append(id_)
+		return cls_to_ids

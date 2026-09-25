@@ -1,0 +1,25 @@
+# 大文件与数据集
+outdir/
+pretrained/
+Datasets_CrackNex/
+
+# 缓存与工具
+__pycache__/
+*.pyc
+.claude/
+
+# 论文生成脚本与产物（保留在磁盘上，不进 git）
+*.docx
+generate_thesis*.py
+expand_thesis*.py
+gen_vis_figures.py
+generate_fig*.py
+*工作总结*.txt
+*.pdf
+
+# 权重文件（保险：防止 outdir/ 之外落 .pth 被误 add）
+*.pth
+
+# 日志
+*.log
+*.txt.bak
