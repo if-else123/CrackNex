@@ -8,6 +8,7 @@ import math
 import os
 import time
 import torch
+from torch.cuda.amp import GradScaler, autocast
 from torch.nn import CrossEntropyLoss, DataParallel
 from torch.optim import SGD
 from torch.utils.data import DataLoader
@@ -37,6 +38,8 @@ def parse_args():
                         help='DataLoader num_workers (must be consistent across runs for reproducibility)')
     parser.add_argument('--skip-eval', action='store_true', default=False,
                         help='skip per-epoch and final 5-seed evaluation (mIoU measured post-hoc by test.py)')
+    parser.add_argument('--fp16', action='store_true', default=False,
+                        help='enable fp16 mixed precision (autocast + GradScaler) to fit large models on consumer GPUs')
 
     # Ablation flags
     parser.add_argument('--no-decomp', action='store_true', help='Disable DecompNet + ref branch')
@@ -59,7 +62,11 @@ def evaluate(model, dataloader, args):
         cls = cls[0].item()
 
         with torch.no_grad():
-            out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
+            if args.fp16:
+                with autocast():
+                    out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
+            else:
+                out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
             pred = torch.argmax(out_ls[0], dim=1)
 
         pred[pred == 1] = cls
@@ -136,6 +143,7 @@ def main():
 
     optimizer = SGD([param for param in model.parameters() if param.requires_grad],
                     lr=args.lr, momentum=0.9, weight_decay=5e-4)
+    scaler = GradScaler(enabled=args.fp16)
 
     model = DataParallel(model).cuda()
     best_model = None
@@ -163,28 +171,45 @@ def main():
             for k in range(len(img_s_list)):
                 img_s_list[k], hiseq_s_list[k], mask_s_list[k] = img_s_list[k].cuda(), hiseq_s_list[k].cuda(), mask_s_list[k].cuda()
 
-            out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
-            mask_s = torch.cat(mask_s_list, dim=0)
+            optimizer.zero_grad()
 
-            # Adaptive loss based on output length
-            loss = criterion(out_ls[0], mask_q) + criterion(out_ls[1], mask_q)
-            if len(out_ls) > 2:
-                loss = loss + criterion(out_ls[2], mask_q)
-            if len(out_ls) > 3:
-                loss = loss + criterion(out_ls[3], mask_s) * 0.2
-            if len(out_ls) > 4:
-                loss = loss + criterion(out_ls[4], mask_s) * 0.2
+            if args.fp16:
+                with autocast():
+                    out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
+                    mask_s = torch.cat(mask_s_list, dim=0)
+                    loss = criterion(out_ls[0], mask_q) + criterion(out_ls[1], mask_q)
+                    if len(out_ls) > 2:
+                        loss = loss + criterion(out_ls[2], mask_q)
+                    if len(out_ls) > 3:
+                        loss = loss + criterion(out_ls[3], mask_s) * 0.2
+                    if len(out_ls) > 4:
+                        loss = loss + criterion(out_ls[4], mask_s) * 0.2
+            else:
+                out_ls = model(img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q)
+                mask_s = torch.cat(mask_s_list, dim=0)
+                loss = criterion(out_ls[0], mask_q) + criterion(out_ls[1], mask_q)
+                if len(out_ls) > 2:
+                    loss = loss + criterion(out_ls[2], mask_q)
+                if len(out_ls) > 3:
+                    loss = loss + criterion(out_ls[3], mask_s) * 0.2
+                if len(out_ls) > 4:
+                    loss = loss + criterion(out_ls[4], mask_s) * 0.2
 
             loss_val = loss.item()
             if math.isnan(loss_val) or math.isinf(loss_val):
                 print('NaN/Inf detected, skip this batch')
-                optimizer.zero_grad()
                 continue
 
-            optimizer.zero_grad()
-            loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
-            optimizer.step()
+            if args.fp16:
+                scaler.scale(loss).backward()
+                scaler.unscale_(optimizer)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                scaler.step(optimizer)
+                scaler.update()
+            else:
+                loss.backward()
+                torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+                optimizer.step()
 
             total_loss += loss_val
             iters += 1
@@ -201,6 +226,21 @@ def main():
             if miou >= previous_best:
                 best_model = deepcopy(model)
                 previous_best = miou
+
+        # Periodic checkpoint: lets us resume from the last snapshot if killed.
+        resume_path = os.path.join(save_path, '_resume_latest.pth')
+        if best_model is not None:
+            saved_state = best_model.module.state_dict() if hasattr(best_model, 'module') else best_model.state_dict()
+        else:
+            saved_state = model.module.state_dict() if hasattr(model, 'module') else model.state_dict()
+        torch.save({
+            'model_state_dict': saved_state,
+            'optimizer_state_dict': optimizer.state_dict(),
+            'epoch': epoch + 1,
+            'previous_best': previous_best,
+            'variant_tag': variant_tag,
+            'args': vars(args),
+        }, resume_path)
 
     if not args.skip_eval:
         print('\nEvaluating on 5 seeds.....')
@@ -221,6 +261,11 @@ def main():
         print('\n--skip-eval: saving final weights as %s_%ishot_%s_final.pth' % (args.backbone, args.shot, variant_tag))
         torch.save(model.module.state_dict(),
                    os.path.join(save_path, '%s_%ishot_%s_final.pth' % (args.backbone, args.shot, variant_tag)))
+
+    # Clean up resume checkpoint on successful completion.
+    resume_path = os.path.join(save_path, '_resume_latest.pth')
+    if os.path.exists(resume_path):
+        os.remove(resume_path)
 
 
 if __name__ == '__main__':

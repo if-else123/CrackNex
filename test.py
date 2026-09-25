@@ -3,12 +3,15 @@ from model.CrackNex_matching import CrackNex
 from util.utils import count_params, set_seed, mIOU
 
 import argparse
+import glob
+import json
 import os
+import subprocess
+import sys
 import torch
 from torch.nn import DataParallel
 from torch.utils.data import DataLoader
 from tqdm import tqdm
-import glob
 import numpy as np
 from PIL import Image
 
@@ -56,11 +59,12 @@ def parse_args():
 	return args
 
 
-def evaluate(model, dataloader, args):
+def evaluate(model, dataloader, args, save_dir=None):
 	tbar = tqdm(dataloader)
 
 	num_classes = 3
 	metric = mIOU(num_classes)
+	per_seed_records = []
 
 	for i, (img_s_list, hiseq_s_list, mask_s_list, img_q, hiseq_q, mask_q, cls, _, id_q) in enumerate(tbar):
 		img_q, hiseq_q, mask_q = img_q.cuda(), hiseq_q.cuda(), mask_q.cuda()
@@ -75,12 +79,12 @@ def evaluate(model, dataloader, args):
 		pred[pred == 1] = cls
 		mask_q[mask_q == 1] = cls
 
-		# if seed == 0:
-		# result = pred.squeeze(0).cpu().numpy().copy()
-		# result[result == 2] = 255
-
-		# im = Image.fromarray(np.uint8(result))
-		# im.save(args.savepath + id_q[0] + '.png')
+		if save_dir is not None:
+			os.makedirs(save_dir, exist_ok=True)
+			result = pred.squeeze(0).cpu().numpy().copy()
+			result[result == 2] = 255
+			im = Image.fromarray(np.uint8(result))
+			im.save(os.path.join(save_dir, os.path.splitext(os.path.basename(id_q[0]))[0] + '_pred.png'))
 
 		metric.add_batch(pred.cpu().numpy(), mask_q.cpu().numpy())
 
@@ -132,23 +136,54 @@ def main():
 		model_state = checkpoint
 	model.load_state_dict(model_state)
 
-	#print(model)
 	print('\nParams: %.1fM' % count_params(model))
 
 	best_model = DataParallel(model).cuda()
+	model.eval()
+
+	# Per-seed JSON output goes under args.savepath, keyed by weight basename
+	results_root = args.savepath.rstrip('/')
+	os.makedirs(results_root, exist_ok=True)
 
 	print('\nEvaluating on 5 seeds.....')
-	total_miou = 0.0
-	model.eval()
+	per_seed_miou = []
 	for seed in range(5):
 		print('\nRun %i:' % (seed + 1))
 		set_seed(args.seed + seed)
 
-		miou = evaluate(best_model, testloader, args)
-		total_miou += miou
+		seed_save_dir = os.path.join(results_root, 'seed%d' % seed) if seed == 0 else None
+		miou = evaluate(best_model, testloader, args, save_dir=seed_save_dir)
+		per_seed_miou.append(miou)
+
+		seed_json = os.path.join(results_root, 'seed%d.json' % seed)
+		with open(seed_json, 'w') as f:
+			json.dump({
+				'weight': checkpoint_path,
+				'seed': seed,
+				'miou': round(miou, 4),
+			}, f, indent=2)
+
+	total_miou = sum(per_seed_miou) / len(per_seed_miou)
+	std_miou = float(np.std(per_seed_miou))
+
+	summary = {
+		'weight': checkpoint_path,
+		'dataset': args.dataset,
+		'backbone': args.backbone,
+		'shot': args.shot,
+		'seeds': list(range(5)),
+		'per_seed_miou': [round(x, 4) for x in per_seed_miou],
+		'mean_miou': round(total_miou, 4),
+		'std_miou': round(std_miou, 4),
+		'command': ' '.join(sys.argv),
+	}
+	summary_path = os.path.join(results_root, 'summary.json')
+	with open(summary_path, 'w') as f:
+		json.dump(summary, f, indent=2)
+	print('Wrote %s' % summary_path)
 
 	print('\n' + '*' * 32)
-	print('Averaged mIOU on 5 seeds: %.2f' % (total_miou / 5))
+	print('Averaged mIOU on 5 seeds: %.2f ± %.2f' % (total_miou, std_miou))
 	print('*' * 32 + '\n')
 
 

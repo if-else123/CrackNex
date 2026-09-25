@@ -6,7 +6,7 @@ set -o pipefail
 
 cd "$(dirname "$0")/.." || exit 1
 SEED=${1:-0}
-CROP=${2:-320}
+CROP=${2:-256}
 DATASET=CrackForest
 OUT_ROOT=outdir/ablation_repro/$DATASET
 
