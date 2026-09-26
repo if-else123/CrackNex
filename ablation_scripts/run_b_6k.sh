@@ -66,24 +66,6 @@
 set -e
 set -o pipefail
 
-MODE=${1:-full}
-if [ "$MODE" = "list" ]; then
-    echo "=== B run 6k plan ==="
-    echo "  Out dir: outdir/ablation_6k/"
-    echo "  Episodes: 6000, crop: 256, snapshot: 1000, fp32, num_workers 0"
-    echo "  10 seed-0: A,B,C,D,E × DeepCrack,CrackForest"
-    echo "  2 seed-1: A, E (baseline + SSP control)"
-    echo "  ETA ≈ 6 hours"
-    exit 0
-elif [ "$MODE" = "smoke" ]; then
-    echo "=== B run 6k SMOKE (A DeepCrack seed 0 only, ~13 min) ==="
-    run_variant A DeepCrack 0
-    exit 0
-elif [ "$MODE" != "full" ]; then
-    echo "Unknown mode: $MODE (use: full | smoke | list)"
-    exit 1
-fi
-
 mkdir -p ablation_scripts/b_run/logs
 
 # Single source of truth for the 6k run so flags don't drift from the
@@ -126,6 +108,24 @@ run_variant() {
       2>&1 | tee -a "$log"
     date '+%Y-%m-%d %H:%M:%S done' | tee -a "$log"
 }
+
+MODE=${1:-full}
+if [ "$MODE" = "list" ]; then
+    echo "=== B run 6k plan ==="
+    echo "  Out dir: outdir/ablation_6k/"
+    echo "  Episodes: 6000, crop: 256, snapshot: 1000, fp32, num_workers 0"
+    echo "  10 seed-0: A,B,C,D,E × DeepCrack,CrackForest"
+    echo "  2 seed-1: A, E (baseline + SSP control)"
+    echo "  ETA ≈ 6 hours"
+    exit 0
+elif [ "$MODE" = "smoke" ]; then
+    echo "=== B run 6k SMOKE (A DeepCrack seed 0 only, ~13 min) ==="
+    run_variant A DeepCrack 0
+    exit 0
+elif [ "$MODE" != "full" ]; then
+    echo "Unknown mode: $MODE (use: full | smoke | list)"
+    exit 1
+fi
 
 START=$(date +%s)
 
