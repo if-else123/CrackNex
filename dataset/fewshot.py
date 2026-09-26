@@ -3,11 +3,32 @@ from dataset.transform import crop, hflip, normalize
 from collections import defaultdict
 import numpy as np
 import os
-from PIL import Image
+from PIL import Image, ImageOps
 import random
 import torch
 from torch.utils.data import Dataset
 from torchvision import transforms
+
+
+def center_crop_pil(img, mask, size):
+    """Deterministic center crop, used only at eval time.
+
+    Pad to at least `size` on the small axis (fill 0 for image, fill 255 for
+    mask so crop never sees class=0 as background), then center-crop to size×size.
+    Avoids the random.randint in `crop()` so identical (img, seed) → identical crop.
+    """
+    w, h = img.size
+    padw = size - w if w < size else 0
+    padh = size - h if h < size else 0
+    if padw > 0 or padh > 0:
+        left = padw // 2
+        top = padh // 2
+        img = ImageOps.expand(img, border=(left, top, padw - left, padh - top), fill=0)
+        mask = ImageOps.expand(mask, border=(left, top, padw - left, padh - top), fill=255)
+    w, h = img.size
+    x = (w - size) // 2
+    y = (h - size) // 2
+    return img.crop((x, y, x + size, y + size)), mask.crop((x, y, x + size, y + size))
 
 
 class FewShot(Dataset):
@@ -16,7 +37,8 @@ class FewShot(Dataset):
 	intended for meta-training and meta-testing paradigm.
 	"""
 
-	def __init__(self, root, size, mode, shot, episode, n_class=2, fold=0):
+	def __init__(self, root, size, mode, shot, episode, n_class=2, fold=0,
+	             eval_resize=None, eval_pad_value=255):
 		super(FewShot, self).__init__()
 		self.size = size
 		self.mode = mode
@@ -24,6 +46,14 @@ class FewShot(Dataset):
 		self.shot = shot
 		self.episode = episode
 		self.n_class = n_class
+		# Eval-side resizing: when set (positive int), both train and val inputs are
+		# center-cropped (or center-padded) to this square size *before* normalization.
+		# This decouples eval resolution from the train-time crop size so that
+		# eval on a 4 GB GPU stays within memory even when the model was trained
+		# at crop 400 and the val image is 384×544.
+		# Default: None → legacy behaviour (train: random crop to self.size; val: no crop).
+		self.eval_resize = eval_resize
+		self.eval_pad_value = eval_pad_value
 
 		self.img_path = os.path.join(root, 'JPEGImages')
 		self.mask_path = os.path.join(root, 'SegmentationClass')
@@ -83,6 +113,15 @@ class FewShot(Dataset):
 			for k in range(self.shot):
 				img_s_list[k], mask_s_list[k] = crop(img_s_list[k], mask_s_list[k], self.size)
 				img_s_list[k], mask_s_list[k] = hflip(img_s_list[k], mask_s_list[k])
+
+		elif self.eval_resize is not None:
+			# Deterministic eval-time resize. Center-crop / center-pad both query
+			# and support images to `eval_resize` × `eval_resize`. This keeps the
+			# eval forward pass bounded (matters on 4 GB GPUs with DeepCrack val
+			# images at 384×544) while staying reproducible across runs.
+			img_q, mask_q = center_crop_pil(img_q, mask_q, self.eval_resize)
+			for k in range(self.shot):
+				img_s_list[k], mask_s_list[k] = center_crop_pil(img_s_list[k], mask_s_list[k], self.eval_resize)
 
 		img_q, hiseq_q, mask_q = normalize(img_q, mask_q)
 

@@ -39,6 +39,12 @@ def parse_args():
     parser.add_argument('--num-workers', type=int, default=4)
     parser.add_argument('--save-predictions', action='store_true',
                         help='save per-sample prediction PNGs under --savepath/seed0/')
+    parser.add_argument('--eval-resize', type=int, default=None,
+                        help='square center-crop size for eval. If unset, read from '
+                             'train_config.json (sidecar written by train_ablation.py), '
+                             'falling back to no resize (legacy behaviour). '
+                             'Recommended: set to the crop used at training time '
+                             '(256 for ablation_repro, 400 for ablation legacy).')
 
     parser.add_argument('--no-decomp', action='store_true')
     parser.add_argument('--no-aspp', action='store_true')
@@ -88,6 +94,39 @@ def git_hash():
         return 'unknown'
 
 
+def load_train_config(weight_path):
+    """Read train_config.json sidecar (written by train_ablation.py) next to the weight.
+
+    Falls back to inferring from the weight path layout if no sidecar exists
+    (legacy runs from before the sidecar was added).
+    """
+    weight_dir = os.path.dirname(weight_path.replace('\\', '/'))
+    # sidecar may live at <save_path>/train_config.json, but weights can be
+    # nested under a seed subdir. Try the parent of the immediate dir too.
+    candidates = [
+        os.path.join(weight_dir, 'train_config.json'),
+        os.path.join(os.path.dirname(weight_dir), 'train_config.json'),
+    ]
+    for c in candidates:
+        if os.path.exists(c):
+            try:
+                with open(c) as f:
+                    return json.load(f)
+            except Exception:
+                return None
+    # Legacy fallback from path only
+    p = weight_path.replace('\\', '/')
+    if 'outdir/ablation_repro/' in p:
+        return {'crop': 256, 'episode': 600, 'layout': 'ablation_repro',
+                'snapshot': 100, 'num_workers': 0, 'fp16': False,
+                'source_note': 'inferred from path (no sidecar)'}
+    if 'outdir/ablation/' in p:
+        return {'crop': 400, 'episode': 6000, 'layout': 'ablation',
+                'snapshot': 1000, 'num_workers': 4, 'fp16': False,
+                'source_note': 'inferred from path (no sidecar)'}
+    return None
+
+
 def main():
     args = parse_args()
     print('\n' + str(args))
@@ -99,7 +138,38 @@ def main():
                         'CrackForest': 24, 'CHCrack5K': 501}
     val_episodes = val_episodes_map.get(args.dataset, 100)
 
-    testset = FewShot(args.data_root, None, 'val', args.shot, val_episodes, n_class=n_class)
+    # Resolve eval_resize: CLI > train_config sidecar > None (legacy).
+    # The sidecar value equals the train-time crop, so legacy (crop 400) and
+    # repro (crop 256) both get correct eval resolution automatically.
+    eval_resize = args.eval_resize
+    eval_resize_source = 'cli'
+    if eval_resize is None:
+        weight_dir = os.path.dirname(args.path.replace('\\', '/'))
+        for candidate in (os.path.join(weight_dir, 'train_config.json'),
+                          os.path.join(os.path.dirname(weight_dir), 'train_config.json')):
+            if os.path.exists(candidate):
+                try:
+                    with open(candidate) as f:
+                        sidecar = json.load(f)
+                    if sidecar.get('crop') is not None:
+                        eval_resize = int(sidecar['crop'])
+                        eval_resize_source = 'train_config sidecar'
+                    break
+                except Exception:
+                    pass
+    if eval_resize is None:
+        p = args.path.replace('\\', '/')
+        if 'outdir/ablation_repro/' in p:
+            eval_resize, eval_resize_source = 256, 'inferred from path (repro layout)'
+        elif 'outdir/ablation/' in p:
+            eval_resize, eval_resize_source = 400, 'inferred from path (legacy layout)'
+    if eval_resize is not None:
+        print('Eval resize: %d x %d (source: %s)' % (eval_resize, eval_resize, eval_resize_source))
+    else:
+        print('Eval resize: not set (legacy behaviour, no crop at eval)')
+
+    testset = FewShot(args.data_root, None, 'val', args.shot, val_episodes,
+                      n_class=n_class, eval_resize=eval_resize)
     testloader = DataLoader(testset, batch_size=1, shuffle=False,
                             pin_memory=True, num_workers=args.num_workers, drop_last=False)
 
@@ -142,6 +212,7 @@ def main():
 
     mean = sum(per_seed_miou) / len(per_seed_miou)
     std = float(np.std(per_seed_miou))
+    train_cfg = load_train_config(checkpoint_path)
     summary = {
         'weight': checkpoint_path,
         'dataset': args.dataset,
@@ -155,6 +226,11 @@ def main():
         'per_seed_miou': [round(x, 4) for x in per_seed_miou],
         'mean_miou': round(mean, 4),
         'std_miou': round(std, 4),
+        'eval_resolution': {
+            'size': eval_resize,
+            'source': eval_resize_source,
+        },
+        'training_config': train_cfg,
         'git': git_hash(),
         'command': ' '.join(sys.argv),
     }

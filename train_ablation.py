@@ -4,8 +4,10 @@ from util.utils import count_params, set_seed, calc_crack_pixel_weight, mIOU
 
 import argparse
 from copy import deepcopy
+import json
 import math
 import os
+import sys
 import time
 import torch
 from torch.cuda.amp import GradScaler, autocast
@@ -51,6 +53,47 @@ def parse_args():
     return args
 
 
+def save_training_config(args, out_dir):
+    """Write train_config.json next to the weight dir.
+
+    Evaluation (test_ablation.py) reads this sidecar to record crop / episode
+    / seed / git hash into summary.json. Without it, summary.json cannot tell
+    which training recipe produced the checkpoint.
+    """
+    import subprocess as _sp
+    import hashlib as _hl
+    try:
+        git = _sp.check_output(['git', 'rev-parse', '--short', 'HEAD'],
+                               stderr=_sp.DEVNULL).decode().strip()
+    except Exception:
+        git = 'unknown'
+    cfg = {
+        'crop': int(getattr(args, 'crop_size', 400)),
+        'episode': int(getattr(args, 'episode', 600)),
+        'snapshot': int(getattr(args, 'snapshot', 200)),
+        'num_workers': int(getattr(args, 'num_workers', 0)),
+        'fp16': bool(getattr(args, 'fp16', False)),
+        'seed': int(getattr(args, 'seed', 0)),
+        'dataset': getattr(args, 'dataset', ''),
+        'shot': int(getattr(args, 'shot', 1)),
+        'backbone': getattr(args, 'backbone', 'resnet50'),
+        'loss': getattr(args, 'loss', 'CE'),
+        'lr': float(getattr(args, 'lr', 0.001)),
+        'flags': {
+            'no_decomp': bool(getattr(args, 'no_decomp', False)),
+            'no_aspp': bool(getattr(args, 'no_aspp', False)),
+            'no_pfm': bool(getattr(args, 'no_pfm', False)),
+            'no_ssp': bool(getattr(args, 'no_ssp', False)),
+        },
+        'git': git,
+        'command': ' '.join(sys.argv),
+    }
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, 'train_config.json'), 'w') as f:
+        json.dump(cfg, f, indent=2, ensure_ascii=False)
+    return cfg
+
+
 def evaluate(model, dataloader, args):
     tbar = tqdm(dataloader)
     num_classes = 3
@@ -93,6 +136,7 @@ def main():
 
     save_path = args.out_dir or ('outdir/ablation/%s/%s' % (args.dataset, variant_tag))
     os.makedirs(save_path, exist_ok=True)
+    save_training_config(args, save_path)
 
     # Infer number of classes
     n_class_map = {'LCSD': 2, 'llCrackSeg9k': 2, 'DeepCrack': 1, 'CrackForest': 1}

@@ -163,8 +163,8 @@ def build_table(summary_dirs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--glob', nargs='+',
-                    default=['outdir/ablation_repro/*/*/*.pth',
-                             'outdir/ablation/*/*/*.pth'])
+                    default=['outdir/ablation_repro/**/*.pth',
+                             'outdir/ablation/**/*.pth'])
     ap.add_argument('--tag', default=None,
                     help='only evaluate this tag (A/B/C/D/E or canonical name)')
     ap.add_argument('--backbone', default='resnet50')
@@ -176,6 +176,7 @@ def main():
     args = ap.parse_args()
 
     weights = sorted(set(sum((glob.glob(p, recursive=True) for p in args.glob), [])))
+    weights = [w.replace('\\', '/') for w in weights]
     if args.tag:
         weights = [w for w in weights
                    if parse_weight_path(w)[1] == args.tag]

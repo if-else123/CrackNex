@@ -1,0 +1,30 @@
+{
+  "weight": "outdir/ablation_repro/DeepCrack/B/seed0/resnet50_1shot_decomp_ssp_final.pth",
+  "dataset": "DeepCrack",
+  "backbone": "resnet50",
+  "shot": 1,
+  "flags": {
+    "no_decomp": false,
+    "no_aspp": true,
+    "no_pfm": true,
+    "no_ssp": false
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_seed_miou": [
+    73.7316,
+    73.6198,
+    74.0838,
+    73.2736,
+    73.8134
+  ],
+  "mean_miou": 73.7044,
+  "std_miou": 0.2643,
+  "git": "cee0d74",
+  "command": "test_ablation.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --backbone resnet50 --shot 1 --path outdir/ablation_repro/DeepCrack/B/seed0/resnet50_1shot_decomp_ssp_final.pth --savepath results\\DeepCrack\\B\\seed0 --seed 0 --no-aspp --no-pfm"
+}
