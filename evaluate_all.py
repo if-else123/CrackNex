@@ -63,11 +63,12 @@ def parse_weight_path(p):
     if 'outdir' not in parts:
         return None, None, None, None
     i = parts.index('outdir')
-    if len(parts) < 5 or parts[i + 1] not in ('ablation_repro', 'ablation'):
+    if len(parts) < 5 or parts[i + 1] not in ('ablation_repro', 'ablation', 'ablation_6k'):
         return None, None, None, None
     layout = parts[i + 1]
     dataset = parts[i + 2]
-    if layout == 'ablation_repro' and parts[i + 3] in TAG_TO_MODULES:
+    # ablation_repro and ablation_6k share the same seed-layout: <tag>/seed<N>/
+    if layout in ('ablation_repro', 'ablation_6k') and parts[i + 3] in TAG_TO_MODULES:
         tag = parts[i + 3]
         seed_dir = parts[i + 4]
     elif layout == 'ablation' and parts[i + 3] in TAG_TO_MODULES:
@@ -104,6 +105,10 @@ def eval_one(weight_path, args):
         return None
 
     out_root = os.path.join('results', dataset, tag)
+    if layout == 'ablation_6k':
+        # B-run 6000ep crop 256 lands in results_b6k/ to avoid overwriting
+        # results/DeepCrack/{A..E}/seed0/ which holds the 600ep repro numbers.
+        out_root = out_root.replace('results/', 'results_b6k/', 1)
     seed_name = seed_dir if seed_dir else 'seed%s' % args.base_seed
     out_dir = os.path.join(out_root, seed_name)
     os.makedirs(out_dir, exist_ok=True)
@@ -117,6 +122,13 @@ def eval_one(weight_path, args):
         '--path', weight_path,
         '--savepath', out_dir,
         '--seed', str(args.base_seed),
+        # num_workers=0 is REQUIRED for reproducibility: with workers > 0,
+        # the val branch of fewshot.py calls random.choice in worker
+        # processes, and set_seed() in the main process cannot seed them.
+        # The "5 seeds" in test_ablation.py would then be RNG noise, not
+        # 5 controlled support-set configurations. Trade-off: ~2-3x slower
+        # but numbers are stable across pipeline reruns.
+        '--num-workers', '0',
     ] + flags
     print('\n=== %s ===' % weight_path)
     print(' '.join(cmd))

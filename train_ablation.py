@@ -1,5 +1,6 @@
 from dataset.fewshot import FewShot
 from model.CrackNex_ablation import CrackNex
+from model.CrackNex_ia_pfm import CrackNex_IA_PFM
 from util.utils import count_params, set_seed, calc_crack_pixel_weight, mIOU
 
 import argparse
@@ -49,6 +50,12 @@ def parse_args():
     parser.add_argument('--no-pfm', action='store_true', help='Disable PFM (use simple averaging)')
     parser.add_argument('--no-ssp', action='store_true', help='Disable SSP refinement')
 
+    # IA-PFM (variant G): adds a spatial gate conditioned on img_q
+    parser.add_argument('--ia-pfm', action='store_true', default=False,
+                        help='Use CrackNex_IA_PFM variant with an illumination-adaptive '
+                             'gate. Requires --no-decomp and --no-pfm both absent '
+                             '(i.e. decomp + pfm both on).')
+
     args = parser.parse_args()
     return args
 
@@ -84,6 +91,7 @@ def save_training_config(args, out_dir):
             'no_aspp': bool(getattr(args, 'no_aspp', False)),
             'no_pfm': bool(getattr(args, 'no_pfm', False)),
             'no_ssp': bool(getattr(args, 'no_ssp', False)),
+            'ia_pfm': bool(getattr(args, 'ia_pfm', False)),
         },
         'git': git,
         'command': ' '.join(sys.argv),
@@ -127,11 +135,13 @@ def main():
 
     # Build variant tag (canonical order matches ablation_scripts/log_variant_*.txt)
     # Variant A = 'ssp', B = 'decomp_ssp', C = 'decomp_pfm_ssp', D = 'decomp_aspp_pfm_ssp', E = 'decomp_aspp_pfm'
+    # Variant G = decomp+aspp+pfm+ssp+ia_pfm -> 'decomp_aspp_pfm_ssp_ia' (D + _ia suffix)
     variant_parts = []
     if not args.no_decomp: variant_parts.append('decomp')
     if not args.no_aspp: variant_parts.append('aspp')
     if not args.no_pfm: variant_parts.append('pfm')
     if not args.no_ssp: variant_parts.append('ssp')
+    if args.ia_pfm: variant_parts.append('ia')
     variant_tag = '_'.join(variant_parts) if variant_parts else 'baseline'
 
     save_path = args.out_dir or ('outdir/ablation/%s/%s' % (args.dataset, variant_tag))
@@ -152,13 +162,30 @@ def main():
     testloader = DataLoader(testset, batch_size=1, shuffle=False,
                             pin_memory=True, num_workers=args.num_workers, drop_last=False)
 
-    model = CrackNex(
-        args.backbone,
-        use_decomp=not args.no_decomp,
-        use_aspp=not args.no_aspp,
-        use_pfm=not args.no_pfm,
-        use_ssp=not args.no_ssp,
-    )
+    # Instantiate the right model class. IA-PFM adds an extra module but
+    # keeps all base modules, so DataParallel / state_dict save-load work
+    # identically to the ablation model.
+    if args.ia_pfm:
+        if args.no_pfm or args.no_decomp:
+            print('WARNING: --ia-pfm requires both decomp and pfm to be on; '
+                  'the IA gate is only defined for the full PFM path. '
+                  'Falling back to the base model (ia_gate=None).')
+        model = CrackNex_IA_PFM(
+            args.backbone,
+            use_decomp=not args.no_decomp,
+            use_aspp=not args.no_aspp,
+            use_pfm=not args.no_pfm,
+            use_ssp=not args.no_ssp,
+            ia_pfm=args.ia_pfm,
+        )
+    else:
+        model = CrackNex(
+            args.backbone,
+            use_decomp=not args.no_decomp,
+            use_aspp=not args.no_aspp,
+            use_pfm=not args.no_pfm,
+            use_ssp=not args.no_ssp,
+        )
     print('\nParams: %.1fM' % count_params(model))
     print('Ablation variant: %s' % variant_tag)
 

@@ -10,6 +10,7 @@ Writes to --savepath (default ./results/):
 """
 from dataset.fewshot import FewShot
 from model.CrackNex_ablation import CrackNex
+from model.CrackNex_ia_pfm import CrackNex_IA_PFM
 from util.utils import count_params, set_seed, mIOU
 
 import argparse
@@ -50,6 +51,8 @@ def parse_args():
     parser.add_argument('--no-aspp', action='store_true')
     parser.add_argument('--no-pfm', action='store_true')
     parser.add_argument('--no-ssp', action='store_true')
+    parser.add_argument('--ia-pfm', action='store_true',
+                        help='Load IA-PFM variant (requires matching train flags)')
 
     args = parser.parse_args()
     return args
@@ -120,6 +123,10 @@ def load_train_config(weight_path):
         return {'crop': 256, 'episode': 600, 'layout': 'ablation_repro',
                 'snapshot': 100, 'num_workers': 0, 'fp16': False,
                 'source_note': 'inferred from path (no sidecar)'}
+    if 'outdir/ablation_6k/' in p:
+        return {'crop': 256, 'episode': 6000, 'layout': 'ablation_6k',
+                'snapshot': 1000, 'num_workers': 0, 'fp16': False,
+                'source_note': 'inferred from path (no sidecar)'}
     if 'outdir/ablation/' in p:
         return {'crop': 400, 'episode': 6000, 'layout': 'ablation',
                 'snapshot': 1000, 'num_workers': 4, 'fp16': False,
@@ -173,7 +180,14 @@ def main():
     testloader = DataLoader(testset, batch_size=1, shuffle=False,
                             pin_memory=True, num_workers=args.num_workers, drop_last=False)
 
-    model = CrackNex(
+    model = CrackNex_IA_PFM(
+        args.backbone,
+        use_decomp=not args.no_decomp,
+        use_aspp=not args.no_aspp,
+        use_pfm=not args.no_pfm,
+        use_ssp=not args.no_ssp,
+        ia_pfm=args.ia_pfm,
+    ) if args.ia_pfm else CrackNex(
         args.backbone,
         use_decomp=not args.no_decomp,
         use_aspp=not args.no_aspp,
@@ -221,6 +235,7 @@ def main():
         'flags': {
             'no_decomp': args.no_decomp, 'no_aspp': args.no_aspp,
             'no_pfm': args.no_pfm, 'no_ssp': args.no_ssp,
+            'ia_pfm': args.ia_pfm,
         },
         'seeds': list(range(5)),
         'per_seed_miou': [round(x, 4) for x in per_seed_miou],
@@ -232,7 +247,10 @@ def main():
         },
         'training_config': train_cfg,
         'git': git_hash(),
+        # 'command' is the eval invocation (this script). 'training_config.command'
+        # is the training invocation. Kept both keys for backwards-compat.
         'command': ' '.join(sys.argv),
+        'eval_command': ' '.join(sys.argv),
     }
     summary_path = os.path.join(args.savepath, 'summary.json')
     with open(summary_path, 'w') as f:
