@@ -136,6 +136,14 @@ class CrackNex(nn.Module):
                 s_0_hiseq = self.rgb_layer0(hiseq_s_list[k])
                 s_0 = self.rgb_layer1(s_0)
                 s_0_hiseq = self.rgb_layer1(s_0_hiseq)
+                if not self.use_decomp:
+                    # ASPP needs a 256-channel low-level map; without DecompNet
+                    # there is no s_0_ref, so reuse the RGB branch's layer1
+                    # output (same channels and spatial size as s_0_ref).
+                    # Makes --no-decomp + ASPP runnable (was NameError).
+                    s_0_lowlevel = s_0
+                elif self.use_aspp:
+                    s_0_lowlevel = s_0_ref
 
             s_0 = self.rgb_layer2(torch.cat([s_0, s_0_hiseq], dim=1))
             s_0 = self.rgb_layer3(s_0)
@@ -152,7 +160,9 @@ class CrackNex(nn.Module):
                 feature_s_ref_list.append(s_0_ref)
             del s_0, s_0_hiseq
             if self.use_decomp:
-                del s_0_ref, s_0_lowlevel
+                del s_0_ref
+            if self.use_aspp:
+                del s_0_lowlevel
 
         # feature map of query image
         with torch.no_grad():
@@ -164,7 +174,11 @@ class CrackNex(nn.Module):
             if self.use_decomp:
                 q_0_ref = self.ref_layer0(reflectance_q)
                 q_0_ref = self.ref_layer1(q_0_ref)
-                q_0_lowlevel = q_0_ref
+                if self.use_aspp:
+                    q_0_lowlevel = q_0_ref
+            elif self.use_aspp:
+                # Query-side twin of the support-branch fallback above.
+                q_0_lowlevel = q_0
 
         q_0 = self.rgb_layer2(torch.cat([q_0, q_0_hiseq], dim=1))
         feature_q = self.rgb_layer3(q_0)
