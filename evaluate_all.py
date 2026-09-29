@@ -46,6 +46,18 @@ TAG_TO_MODULES = {
     'decomp_pfm_ssp':    {'decomp': True,  'aspp': False, 'pfm': True,  'ssp': True},
     'decomp_aspp_pfm_ssp': {'decomp': True, 'aspp': True,  'pfm': True,  'ssp': True},
     'decomp_aspp_pfm':   {'decomp': True,  'aspp': True,  'pfm': True,  'ssp': False},
+    # 6k-only variants. As these are missing, parse_weight_path silently
+    # returns None and the weight is skipped without error — this is why
+    # H was hand-evaluated via test_ablation.py on Day 5.
+    'aspp_ssp':                {'decomp': False, 'aspp': True,  'pfm': False, 'ssp': True},
+    'decomp_aspp_pfm_ssp_ia':  {'decomp': True,  'aspp': True,  'pfm': True,  'ssp': True},
+    'baseline':                {'decomp': False, 'aspp': False, 'pfm': False, 'ssp': False},
+    # A' uses dir name 'A_prime' (see run_a_prime_6k.sh). Same module set
+    # as 'baseline' — the two names refer to the same architecture, just
+    # two conventions: 'baseline' is what train_ablation.py:145 auto-
+    # generates when all four --no-* flags are set, 'A_prime' is the
+    # paper's spelling and is what --out-dir overrides the auto name to.
+    'A_prime':                 {'decomp': False, 'aspp': False, 'pfm': False, 'ssp': False},
 }
 
 
