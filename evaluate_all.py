@@ -120,7 +120,11 @@ def eval_one(weight_path, args):
     if layout == 'ablation_6k':
         # B-run 6000ep crop 256 lands in results_b6k/ to avoid overwriting
         # results/DeepCrack/{A..E}/seed0/ which holds the 600ep repro numbers.
-        out_root = out_root.replace('results/', 'results_b6k/', 1)
+        # Do NOT use out_root.replace('results/', 'results_b6k/') — os.path.join
+        # on Windows yields 'results\\<DS>\\<tag>', which has no forward slash
+        # for .replace to match, so it silently fails. Verified 2026-09-30:
+        # LCSD 6k eval landed in results/LCSD/ instead of results_b6k/LCSD/.
+        out_root = os.path.join('results_b6k', dataset, tag)
     seed_name = seed_dir if seed_dir else 'seed%s' % args.base_seed
     out_dir = os.path.join(out_root, seed_name)
     os.makedirs(out_dir, exist_ok=True)
