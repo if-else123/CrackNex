@@ -266,7 +266,9 @@ def git_hash():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--out', required=True, help='path for params.json')
+    ap.add_argument('--out', required=True,
+                    help='path for params.json; absolute or relative to CWD '
+                         '(not to the script location)')
     args = ap.parse_args()
 
     out_path = Path(args.out)
@@ -449,7 +451,10 @@ def main():
     result['native'] = native
 
     # --- Write JSON ------------------------------------------------------
-    out_path.write_text(json.dumps(result, indent=2, ensure_ascii=False))
+    out_path.write_text(
+        json.dumps(result, indent=2, ensure_ascii=False),
+        encoding='utf-8',
+    )
 
     # --- Print ------------------------------------------------------------
     print(f'\n== :243 assertion (A vs A\', expected {EXPECTED_N_KEYS} keys) ==')
