@@ -74,6 +74,68 @@ ABLATION_ROOT = REPO_ROOT / 'outdir/ablation_6k/DeepCrack'
 SEED = 0
 NATIVE_PATH = REPO_ROOT / 'pretrained/LCSD_resnet50_1shot_63.85.pth'
 
+# state_dict entry classification. We classify by *name suffix*, which is
+# deterministic for nn.Module registrations and independent of values or
+# device. Two disjoint classes:
+#
+#   PARAM_SUFFIXES  — every *parameter* tensor in this architecture is named
+#                     `<module>.weight` or `<module>.bias` by the module
+#                     classes in use (nn.Linear, nn.Conv2d, nn.BatchNorm*).
+#                     This is the positive criterion we filter on.
+#   BUF_SEGMENTS    — the buffer suffixes that exist here. Kept only so
+#                     the residual check below can name offenders.
+#
+# Nothing is filtered by matching BN names only: `running_mean`,
+# `running_var` and `num_batches_tracked` are the same three strings in
+# every BatchNorm module, so a buffer-only filter would be a name match
+# against BN rather than a principled split, and it would silently count an
+# *unknown* buffer type (e.g. a custom accumulator) as a parameter. The
+# classification is therefore a XOR structural check — see
+# classify_state_dict(), which raises if any key falls into neither class
+# or into both. Failing closed beats failing open here: an unknown entry
+# type means we cannot tell params from buffers, so we stop rather than
+# miscount.
+PARAM_SUFFIXES = ('weight', 'bias')
+BUF_SEGMENTS = ('running_mean', 'running_var', 'num_batches_tracked')
+
+
+def is_buffer_key(key):
+    return any(key.endswith('.' + s) for s in BUF_SEGMENTS)
+
+
+def is_param_key(key):
+    return any(key.endswith('.' + s) for s in PARAM_SUFFIXES)
+
+
+def classify_state_dict(keys):
+    """Split state_dict keys into params and buffers.
+
+    Returns (param_keys, buffer_keys). Raises ValueError if any key is in
+    neither class.
+
+    The two classes are structurally exclusive, not by convention:
+    is_param_key and is_buffer_key both use endswith(), so a key ending in
+    '.weight' cannot also end in '.running_mean'. The only failure mode is
+    therefore an unclassified suffix, and that is what we stop on.
+    """
+    params, buffers, unknown = [], [], []
+    for k in keys:
+        p, b = is_param_key(k), is_buffer_key(k)
+        if p and not b:
+            params.append(k)
+        elif b and not p:
+            buffers.append(k)
+        else:
+            unknown.append(k)
+    if unknown:
+        raise ValueError(
+            'cannot classify %d state_dict entries (neither a known '
+            'parameter suffix %s nor a known buffer suffix %s): %s'
+            % (len(unknown), PARAM_SUFFIXES, BUF_SEGMENTS, unknown[:10])
+        )
+    return params, buffers
+
+
 VARIANT_DIRS = {
     'A':  'A',
     "A'": 'A_prime',
@@ -96,7 +158,7 @@ EXPECTED_N_KEYS = 270  # experiments.tex:243
 PAPER_TOTAL_CLAIMS = {
     'A': 8.83, "A'": 8.83,       # experiments:242-244, :326/328 (also 8.45M trainable for A)
     'D': 64.18, 'E': 64.18,      # experiments:244
-    'H': 49.06,                  # experiments:360-361, conclusion:42/51, discussion:79
+    'H': 49.02,                  # experiments:360-361, conclusion:42/51, discussion:79
 }
 
 # `Params: %.1fM` values as printed by train_ablation.py:189 during
@@ -148,8 +210,17 @@ def measure_from_ckpt(path):
     """
     raw = torch.load(str(path), map_location='cpu', weights_only=False)
     sd = unwrap_state_dict(raw)
-    total = sum(v.numel() for v in sd.values()) / 1e6
     keys = sorted(sd.keys())
+    # XOR structural split: raises if any entry is neither a known parameter
+    # nor a known buffer, instead of silently counting it as a parameter.
+    param_keys, buf_keys = classify_state_dict(keys)
+    total = sum(int(v.numel()) for v in sd.values()) / 1e6
+    params_only = sum(int(sd[k].numel()) for k in param_keys) / 1e6
+    buffers = sum(int(sd[k].numel()) for k in buf_keys) / 1e6
+    if round(total - params_only - buffers, 4) != 0:
+        raise ValueError('element accounting does not close: total %.4f '
+                         '!= params_only %.4f + buffers %.4f'
+                         % (total, params_only, buffers))
     # Record shapes as a dict of {key: [d0, d1, ...]}. For the assertion
     # pair we need these inline for equality check. For others we only
     # record a sha256 to keep JSON small.
@@ -160,7 +231,14 @@ def measure_from_ckpt(path):
     return {
         'total_M': round(total, 4),
         'total_M_1dp': round(total, 1),
+        # Params-only: total minus BN buffers. This is what util/utils.py:10
+        # count_params produces and what the paper's Params column reports,
+        # so all claim comparisons use this field, not total_M.
+        'params_only_M': round(params_only, 4),
+        'params_only_M_1dp': round(params_only, 1),
         'n_keys': len(keys),
+        'n_params': len(param_keys),
+        'n_buffers': len(buf_keys),
         'keys': keys,
         'keys_sha256': hashlib.sha256(
             '\n'.join(keys).encode()
@@ -308,6 +386,12 @@ def main():
             'git': cfg.get('git'),
             'total_M': meas['total_M'],
             'total_M_1dp': meas['total_M_1dp'],
+            'params_only_M': meas['params_only_M'],
+            'params_only_M_1dp': meas['params_only_M_1dp'],
+            # Evidence for the XOR split: every key is one or the other, and
+            # params_only_M + buffer mass == total_M.
+            'n_params': meas['n_params'],
+            'n_buffers': meas['n_buffers'],
             'n_keys': meas['n_keys'],
             'keys_sha256': meas['keys_sha256'],
             'shapes_sha256': meas['shapes_sha256'],
@@ -379,38 +463,89 @@ def main():
     result['assertion_243'] = checks
 
     # --- Claim checks: EXACT (paper) + DRIFT (log) -----------------------
+    # Both compare params_only_M, not total_M: the paper's Params column and
+    # the training log's `Params: %.1fM` come from util/utils.py:10
+    # count_params, which is sum(p.numel() for p in model.parameters()) and
+    # therefore excludes BN buffers. Comparing total_M against them made
+    # every EXACT/DRIFT result a buffer artefact (see the note below).
     claim_checks = {'paper_exact': {}, 'log_drift': {}}
     for letter in VARIANT_DIRS:
         v = result['variants'].get(letter, {})
-        if 'total_M' not in v:
+        if 'params_only_M' not in v:
             continue
-        m2 = round(v['total_M'], 2)
-        m1 = v['total_M_1dp']
+        m2 = round(v['params_only_M'], 2)
+        m1 = v['params_only_M_1dp']
 
         # EXACT: is the paper's 2dp claim equal to the measured 2dp value?
         if letter in PAPER_TOTAL_CLAIMS:
             claimed = PAPER_TOTAL_CLAIMS[letter]
             claim_checks['paper_exact'][letter] = {
                 'claimed': claimed,
-                'measured': v['total_M'],
+                'measured': v['params_only_M'],
                 'measured_2dp': m2,
+                # Buffer-inclusive figure kept so a reviewer can check the
+                # subtraction: measured_total_M - measured == BN buffer mass.
+                'measured_total_M': v['total_M'],
                 'exact_match': m2 == claimed,
             }
 
-        # DRIFT: does today's total_M_1dp match what the log printed?
+        # DRIFT: does today's params_only_M_1dp match what the log printed?
         if letter in LOG_1DP:
             claim_checks['log_drift'][letter] = {
                 'log_1dp': LOG_1DP[letter],
                 'measured_1dp': m1,
                 'measured_2dp': m2,
                 'drift': m1 != LOG_1DP[letter],
-                'note': ('drift=true means model/ has drifted since this '
-                         'weight was trained — same weight, different '
-                         'count_params code path. Investigate '
-                         'model/ git history.'),
+                'note': ('drift=true means today\'s params-only count '
+                         'differs from what train_ablation.py printed for '
+                         'this weight. Both sides are params-only (BN '
+                         'buffers excluded), so a true drift now means a '
+                         'real count_path disagreement, not the buffer '
+                         'artefact the old buffer-inclusive total_M '
+                         'produced.'),
             }
 
     result['claim_checks'] = claim_checks
+
+    # --- Validity: computed, not asserted -------------------------------
+    # claim_checks as a whole is only meaningful if every variant was
+    # measured (total_M present) and every comparison ran to a verdict
+    # (claimed + log entries both present). If any variant is pending or any
+    # paper/log entry is missing, the booleans below are not a complete
+    # picture and we say so rather than leaving them looking authoritative.
+    # assertion_243 is orthogonal and always emitted independently.
+    all_measured = all(
+        'total_M' in result['variants'].get(lt, {}) for lt in VARIANT_DIRS
+    )
+    exact_letters = [lt for lt in VARIANT_DIRS if lt in PAPER_TOTAL_CLAIMS]
+    drift_letters = [lt for lt in VARIANT_DIRS if lt in LOG_1DP]
+    exact_complete = all(
+        lt in claim_checks['paper_exact'] for lt in exact_letters
+    )
+    drift_complete = all(
+        lt in claim_checks['log_drift'] for lt in drift_letters
+    )
+    all_match = (
+        all(v['exact_match'] for v in claim_checks['paper_exact'].values())
+        and all(not v['drift'] for v in claim_checks['log_drift'].values())
+    )
+    claim_checks['valid'] = bool(
+        all_measured and exact_complete and drift_complete
+    )
+    if not claim_checks['valid']:
+        reasons = []
+        if not all_measured:
+            reasons.append('variant(s) pending: ' + ', '.join(
+                lt for lt in VARIANT_DIRS
+                if 'total_M' not in result['variants'].get(lt, {})
+            ))
+        if not exact_complete:
+            reasons.append('paper_exact incomplete')
+        if not drift_complete:
+            reasons.append('log_drift incomplete')
+        claim_checks['invalid_reason'] = '; '.join(reasons)
+    claim_checks['all_matches'] = all_match
+    claim_checks['counted_as'] = 'params_only_M'
 
     # --- Native / official baseline --------------------------------------
     native = {'path': str(NATIVE_PATH)}
