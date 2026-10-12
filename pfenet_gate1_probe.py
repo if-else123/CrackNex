@@ -46,10 +46,18 @@ def load_pfenet(root):
 
 
 def build(PFENet, shot):
-    return PFENet(layers=50, classes=2, zoom_factor=8,
-                  criterion=CrossEntropyLoss(ignore_index=255),
-                  BatchNorm=BatchNorm2d, pretrained=False, sync_bn=False,
-                  shot=shot, ppm_scales=[60, 30, 15, 8], vgg=False).cuda()
+    """Frozen-backbone configuration, copied from their own train.py:100-112
+    (layer0..layer4 all get requires_grad=False and the optimizer only receives
+    the fusion/decoder heads). Their feature extractions additionally run under
+    torch.no_grad(). Probing the unfrozen variant would overstate the memory."""
+    model = PFENet(layers=50, classes=2, zoom_factor=8,
+                   criterion=CrossEntropyLoss(ignore_index=255),
+                   BatchNorm=BatchNorm2d, pretrained=False, sync_bn=False,
+                   shot=shot, ppm_scales=[60, 30, 15, 8], vgg=False).cuda()
+    for name in ('layer0', 'layer1', 'layer2', 'layer3', 'layer4'):
+        for p in getattr(model, name).parameters():
+            p.requires_grad = False
+    return model
 
 
 def dummy(size, batch, shot, device='cuda'):
@@ -131,6 +139,9 @@ def main():
 
     report = {'git': git_hash(), 'command': ' '.join(sys.argv),
               'pfenet_root': root, 'model_pkg': resolves,
+              'backbone': 'ResNet-50 layer0-4 frozen, copied from their '
+                          'train.py:100-112; only the fusion/decoder heads are '
+                          'trainable (params_trainable_M reports that set)',
               'weights': 'pretrained=False (random init): footprint is '
                         'weight-value independent, and their loader wants '
                         './initmodel/resnet50_v2.pth which we do not have',
