@@ -72,7 +72,27 @@ def evaluate(model, loader, save_dir=None):
 
         metric.add_batch(pred.cpu().numpy(), mask_q.cpu().numpy())
         tbar.set_description('mIOU: %.2f' % (metric.evaluate() * 100.0))
-    return metric.evaluate() * 100.0
+    return metric.evaluate() * 100.0, metric.hist.copy()
+
+
+def decompose(hist):
+    """Split the pooled mIoU into the parts that decide *why* it is low.
+
+    mIOU(3) averages the background and crack IoUs, so a single number cannot
+    tell "floods the image with false foreground" from "finds almost no crack".
+    Those two have opposite implications for whether the re-implementation or
+    the method is at fault, so the confusion matrix is reported alongside.
+    hist[true, pred]; rows/cols 0=background, 1=crack, 2=the ignore class.
+    """
+    valid = hist[:2, :2].sum()
+    iu = np.diag(hist) / (hist.sum(axis=1) + hist.sum(axis=0) - np.diag(hist))
+    return {
+        'background_iou': float(iu[0]) * 100.0,
+        'crack_iou': float(iu[1]) * 100.0,
+        'pred_crack_ratio': float(hist[:2, 1].sum()) / float(valid) * 100.0,
+        'gt_crack_ratio': float(hist[1, :2].sum()) / float(valid) * 100.0,
+        'valid_pixels': int(valid),
+    }
 
 
 def git_hash():
@@ -104,13 +124,19 @@ def main():
 
     t0 = time.time()
     scores = []
+    diags = []
+    hist_sum = np.zeros((3, 3))
     for seed in range(5):
         set_seed(args.seed + seed)
-        miou = evaluate(model, valloader,
-                        save_dir=os.path.join(out_dir, 'pred_seed0')
-                        if (args.save_predictions and seed == 0) else None)
+        miou, hist = evaluate(model, valloader,
+                              save_dir=os.path.join(out_dir, 'pred_seed0')
+                              if (args.save_predictions and seed == 0) else None)
         scores.append(miou)
-        print('Run %i mIoU: %.2f' % (seed + 1, miou))
+        diags.append(decompose(hist))
+        hist_sum += hist
+        print('Run %i mIoU: %.2f  (crack IoU %.2f, pred-crack %.2f%% vs GT %.2f%%)'
+              % (seed + 1, miou, diags[-1]['crack_iou'],
+                 diags[-1]['pred_crack_ratio'], diags[-1]['gt_crack_ratio']))
     mean = sum(scores) / len(scores)
     std = float(np.std(scores))
     result = {
@@ -124,6 +150,14 @@ def main():
         'scores': scores,
         'mean': mean,
         'std': std,
+        'diagnostics': {
+            'pooled_over_5_seeds': decompose(hist_sum),
+            'per_seed': diags,
+            'note': 'IoU values are percentages; pred/gt_crack_ratio are the share of '
+                    'valid pixels labelled crack by the model and by the ground truth. '
+                    'Added 2026-10-12 to decide whether a below-floor mIoU comes from '
+                    'false-positive flooding or from missing the crack class.',
+        },
         'model_meta': model.meta,
         'val_episodes': len(valset),
         'seed': args.seed,
