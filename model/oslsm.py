@@ -121,16 +121,22 @@ class OSLSM(nn.Module):
         return s
 
     def _ridge_head(self, feats, mask):
-        """Closed-form logistic head fitted on the query-resolution features of
-        the *masked* support (the support object occupies its own pixels).
+        """Closed-form ridge (least-squares) fit on the query-resolution features
+        of the *masked* support, targets = the support's own crack pixels.
         Our substitute for the unobtainable hashing weights: OSLSM learns
         {w, b} from the support too, just through a meta-trained hashing layer
-        instead of a per-episode solve. X includes a bias column."""
+        instead of a per-episode solve. X includes a bias column.
+        NB: this is an L2 solve on 0/1 targets, not the paper's logistic
+        classifier, and with 49 samples against 4097 unknowns the lambda term
+        dominates -- both are reasons to measure this head, not assume it."""
         b, c, fh, fw = feats.shape
         n = fh * fw
         x = feats.permute(0, 2, 3, 1).reshape(b, n, c)
         x = torch.cat([x, torch.ones(b, n, 1, device=x.device)], dim=2)   # (B,N,C+1)
-        y = F.interpolate(mask.float()[:, None], (fh, fw), mode='nearest')[:, 0]
+        # binarize BEFORE downsampling: raw crack masks carry 255 in the ignore
+        # band, and without this the solve would regress those pixels to 255.
+        y_bin = (mask == 1).float()[:, None]
+        y = F.interpolate(y_bin, (fh, fw), mode='nearest')[:, 0]
         y = y.reshape(b, n, 1)
         lam = self.ridge_lambda
         eye = torch.eye(c + 1, device=x.device)[None]
