@@ -173,11 +173,34 @@ def main():
             print('Run %i mIoU: %.2f' % (seed + 1, scores[-1]))
         mean = sum(scores) / len(scores)
         print('\nAveraged mIOU on 5 seeds: %.2f' % mean)
+
+        weight_name = '%s_final.pth' % args.baseline
+        provenance = {
+            'baseline': args.baseline,
+            'dataset': args.dataset,
+            'seed': args.seed,
+            'scores': scores,
+            'mean': mean,
+            'weight': os.path.join(save_path, weight_name),
+            'git': save_training_config(args, save_path)['git'],
+            'command': ' '.join(sys.argv),
+            'protocol': dict(crop=args.crop_size, updates=args.episode,
+                             batch_size=args.batch_size, lr=args.lr,
+                             loss='CE(ignore_index=255)', optimizer='SGD(m=0.9,wd=5e-4)',
+                             split='full training split, no small-object filter',
+                             eval_ids='identical to FewShot(mode=val) after _filter_ids'),
+            'note': 'fully-supervised model: eval is deterministic, '
+                    'the 5 seeds only re-seed an empty random path',
+        }
         with open(os.path.join(save_path, 'eval_5seed.json'), 'w') as f:
-            json.dump({'baseline': args.baseline, 'dataset': args.dataset,
-                       'seed': args.seed, 'scores': scores, 'mean': mean,
-                       'note': 'fully-supervised model: eval is deterministic, '
-                               'the 5 seeds only re-seed an empty random path'}, f, indent=2)
+            json.dump(provenance, f, indent=2, ensure_ascii=False)
+        # Per-seed files so the baseline data uses the same layout as the
+        # ablation grid (results/<DS>/<tag>/seed0/seed{N}.json).
+        for seed, miou in enumerate(scores):
+            one = dict(provenance)
+            one.update(mean_miou=miou, eval_seed=seed, scores=None)
+            with open(os.path.join(save_path, 'seed%d.json' % seed), 'w') as f:
+                json.dump(one, f, indent=2, ensure_ascii=False)
 
     rp = os.path.join(save_path, '_resume_latest.pth')
     if os.path.exists(rp):
