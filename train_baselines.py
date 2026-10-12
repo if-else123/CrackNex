@@ -61,7 +61,11 @@ def save_training_config(args, out_dir):
         'num_workers': int(args.num_workers),
         'loss': 'CE',
         'n_class': 2,
-        'backbone_pretrained_on_coco': args.baseline.endswith('_coco'),
+        'backbone_init': ('coco' if args.baseline.endswith('_coco')
+                          else 'scratch' if args.baseline.endswith('_scratch')
+                          else 'imagenet' if args.baseline in
+                               ('fcn_resnet50', 'deeplabv3_resnet50')
+                          else 'random (U-Net is trained from scratch by convention)'),
         'git': git,
         'command': ' '.join(sys.argv),
     }

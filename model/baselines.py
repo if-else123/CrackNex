@@ -67,11 +67,45 @@ class UNet(nn.Module):
 
 
 class _TorchvisionSeg(nn.Module):
-    """Return model(x)['out'], and optionally load COCO-pretrained weights."""
+    """Return model(x)['out'].
 
-    def __init__(self, factory, weights):
+    `init` picks the backbone initialisation:
+      'imagenet' -> torchvision ResNet-50 weights (ImageNet-1k) loaded into the
+                     segmentation backbone, classifier left random;
+      'coco'     -> torchvision's own segmentation checkpoint (ImageNet+COCO),
+                     so the head is pretrained too and only fine-tuned;
+      'scratch'  -> everything random.
+    The crack-segmentation literature and both few-shot baselines in group F
+    start from ImageNet-pretrained backbones, so 'scratch' would be a strawman
+    reference and is only exposed for debugging.
+    """
+
+    def __init__(self, factory, init):
         super().__init__()
+        weights = 'DEFAULT' if init == 'coco' else None
         self.m = factory(weights=weights, num_classes=2, progress=False)
+        if init == 'imagenet':
+            n = self._load_imagenet_backbone()
+            print('INFO: loaded %d ImageNet backbone tensors into %s'
+                  % (n, type(self.m.backbone).__name__))
+
+    def _load_imagenet_backbone(self):
+        from torchvision.models import get_model, ResNet50_Weights
+        pre = get_model('resnet50', weights=ResNet50_Weights.IMAGENET1K_V1).state_dict()
+        pre = {k: v for k, v in pre.items() if not k.startswith('fc.')}
+        target = self.m.backbone.state_dict()
+        # torchvision exposes the backbone either as a plain _ResNet or wrapped in
+        # an IntermediateLayerGetter (keys prefixed 'body.'); detect, then load once
+        # so a failed first attempt cannot leave a half-written model behind.
+        prefix = 'body.' if any(k.startswith('body.') for k in target) else ''
+        mapped = {prefix + k: v for k, v in pre.items()}
+        missing = [k for k in target if k not in mapped and 'aux' not in k]
+        unexpected = [k for k in mapped if k not in target]
+        if missing or unexpected:
+            raise RuntimeError('backbone key mismatch; missing=%s unexpected=%s'
+                               % (missing[:5], unexpected[:5]))
+        self.m.backbone.load_state_dict(mapped, strict=False)
+        return len(mapped)
 
     def forward(self, x):
         return self.m(x)['out']
@@ -79,10 +113,12 @@ class _TorchvisionSeg(nn.Module):
 
 BASELINES = {
     'unet': lambda: UNet(n_classes=2),
-    'fcn_resnet50': lambda: _TorchvisionSeg(tvseg.fcn_resnet50, None),
-    'fcn_resnet50_coco': lambda: _TorchvisionSeg(tvseg.fcn_resnet50, 'DEFAULT'),
-    'deeplabv3_resnet50': lambda: _TorchvisionSeg(tvseg.deeplabv3_resnet50, None),
-    'deeplabv3_resnet50_coco': lambda: _TorchvisionSeg(tvseg.deeplabv3_resnet50, 'DEFAULT'),
+    'fcn_resnet50': lambda: _TorchvisionSeg(tvseg.fcn_resnet50, 'imagenet'),
+    'fcn_resnet50_coco': lambda: _TorchvisionSeg(tvseg.fcn_resnet50, 'coco'),
+    'fcn_resnet50_scratch': lambda: _TorchvisionSeg(tvseg.fcn_resnet50, 'scratch'),
+    'deeplabv3_resnet50': lambda: _TorchvisionSeg(tvseg.deeplabv3_resnet50, 'imagenet'),
+    'deeplabv3_resnet50_coco': lambda: _TorchvisionSeg(tvseg.deeplabv3_resnet50, 'coco'),
+    'deeplabv3_resnet50_scratch': lambda: _TorchvisionSeg(tvseg.deeplabv3_resnet50, 'scratch'),
 }
 
 
