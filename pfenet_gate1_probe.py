@@ -158,8 +158,10 @@ def main():
                 report['probes'].append(r)
                 print(json.dumps(r))
             except Exception as e:
-                err = 'size=%d batch=%d -> %s: %s' % (
-                    size, batch, type(e).__name__, str(e).splitlines()[0][:200])
+                # AssertionError carries an empty message, so str(e).splitlines()
+                # is [] -- index it safely or one illegal size kills the whole run.
+                msg = (str(e).strip() or type(e).__name__).splitlines()[0][:200]
+                err = 'size=%d batch=%d -> %s' % (size, batch, msg)
                 report['errors'].append(err)
                 print('FAIL ' + err)
                 torch.cuda.empty_cache()
