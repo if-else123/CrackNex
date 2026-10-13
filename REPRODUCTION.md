@@ -46,18 +46,21 @@ What is *added* on top of upstream (all of it by the manuscript's authors):
 
 ## 1b. Commit authorship in the published history
 
-Of the 48 commits on `main`, 18 are upstream's (2023-08-30 onwards, from the official
-repository) and 30 are the manuscript authors'. 26 of those 30 carry the author fields
-that were configured on the machine when the experiments ran — as
-`nick_naiyou <nick_naiyou@noreply.gitcode.com>` — and 3 carry `sci <sci@local>`; they
+18 of the commits reachable from `main` are upstream's (2023-08-30 onwards, from
+the official repository); the rest are the manuscript authors'. The commits that
+carry the experiment history were authored under the git identity that happened
+to be configured on that machine when they ran — 26 as
+`nick_naiyou <nick_naiyou@noreply.gitcode.com>` and 3 as `sci <sci@local>`. They
 are stale local git identities, not a second contributor, and they are named as
 such here rather than quietly rewritten. Rewriting an author field changes the
 commit hash, and the hashes in §4 are the thing the manuscript's reproducibility
 claim points at, so the history is published exactly as it was produced. The
 corresponding author's real name and ORCID are on the manuscript's title page,
-and the commit that adds this reproduction package (`730a8c3`, pushed
-2026-10-13) is made under a repository-local git identity set to that name and
-address.
+and the release commit `730a8c3` — together with every commit made in this
+repository after it — is authored under a repository-local git identity set to
+that name and student address. Deliberately, no commit count is quoted here:
+the number of revisions on `main` is a property that changes every time this
+document is corrected, so it would go stale the moment it was written down.
 
 ---
 
@@ -204,8 +207,8 @@ the author's machine, including its Windows user folder. They are left exactly
 as written by the experiments. Rewriting a landed result file to make a
 directory listing prettier would destroy the property §4 depends on — that
 these files are what the experiments produced, unedited. Nothing else in the
-repository contains a credential of any kind: the full history (all 48 revisions,
-this one included)
+repository contains a credential of any kind: every revision reachable from
+`main`, this document's own correction commits included
 was scanned for private-key blocks, cloud and git-hosting token shapes,
 `password`/`secret`/`api_key` assignments and URLs carrying embedded
 `user:pass@` credentials, with planted positive controls in the same scan, and
