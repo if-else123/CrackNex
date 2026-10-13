@@ -46,17 +46,18 @@ What is *added* on top of upstream (all of it by the manuscript's authors):
 
 ## 1b. Commit authorship in the published history
 
-Of the 47 commits, 18 are upstream's (2023-08-30 onwards, from the official
-repository) and 29 are the manuscript authors'. Those 29 carry the author fields
-that were configured on the machine when the experiments ran — 26 as
-`nick_naiyou <nick_naiyou@noreply.gitcode.com>` and 3 as `sci <sci@local>`; they
+Of the 48 commits on `main`, 18 are upstream's (2023-08-30 onwards, from the official
+repository) and 30 are the manuscript authors'. 26 of those 30 carry the author fields
+that were configured on the machine when the experiments ran — as
+`nick_naiyou <nick_naiyou@noreply.gitcode.com>` — and 3 carry `sci <sci@local>`; they
 are stale local git identities, not a second contributor, and they are named as
 such here rather than quietly rewritten. Rewriting an author field changes the
 commit hash, and the hashes in §4 are the thing the manuscript's reproducibility
 claim points at, so the history is published exactly as it was produced. The
 corresponding author's real name and ORCID are on the manuscript's title page,
-and the commit that adds this reproduction package is made under a
-repository-local git identity set to that name and address.
+and the commit that adds this reproduction package (`730a8c3`, pushed
+2026-10-13) is made under a repository-local git identity set to that name and
+address.
 
 ---
 
@@ -99,10 +100,10 @@ Every committed result JSON carries, in the file itself:
 - `training_config` / `train_config.json` — crop, episode count, seed, shot,
   learning rate, loss, and which module flags were on.
 
-**All 15 distinct hashes recorded across the published JSONs
-(`059010e`, `08e55ef`, `35fed79`, `3d936c8`, `4a53c7a`, `5ebd42d`, `68c4730`,
+**All 16 distinct hashes recorded across the published JSONs
+(`059010e`, `08e55ef`, `35fed79`, `3d936c8`, `4a53c7a`, `5ebd42d`, `660b35a`, `68c4730`,
 `8e73c99`, `9fa3d7f`, `a3dbd0d`, `b1a5c94`, `cee0d74`, `d4684cf`, `f3b51a9`,
-`fc54d82`) resolve to commits inside this history.** That is why the history is
+`fc54d82`) resolve to exactly one commit inside this history.** That is why the history is
 published whole instead of as a squashed snapshot: a squashed tree would make
 every one of those fields unresolvable, and the word "reproducible" in the
 manuscript title would have no referent. No commit was rewritten, reordered or
@@ -203,7 +204,8 @@ the author's machine, including its Windows user folder. They are left exactly
 as written by the experiments. Rewriting a landed result file to make a
 directory listing prettier would destroy the property §4 depends on — that
 these files are what the experiments produced, unedited. Nothing else in the
-repository contains a credential of any kind: the full history (47 revisions)
+repository contains a credential of any kind: the full history (all 48 revisions,
+this one included)
 was scanned for private-key blocks, cloud and git-hosting token shapes,
 `password`/`secret`/`api_key` assignments and URLs carrying embedded
 `user:pass@` credentials, with planted positive controls in the same scan, and
