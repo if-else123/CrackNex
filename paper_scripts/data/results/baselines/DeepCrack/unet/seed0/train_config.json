@@ -1,0 +1,17 @@
+{
+  "kind": "fully_supervised_baseline",
+  "baseline": "unet",
+  "dataset": "DeepCrack",
+  "crop": 256,
+  "episode": 6000,
+  "snapshot": 1000,
+  "batch_size": 4,
+  "lr": 0.001,
+  "seed": 0,
+  "num_workers": 0,
+  "loss": "CE",
+  "n_class": 2,
+  "backbone_pretrained_on_coco": false,
+  "git": "fc54d82",
+  "command": "train_baselines.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --baseline unet --out-dir outdir/baselines/DeepCrack/unet/seed0 --crop-size 256 --episode 6000 --snapshot 1000 --batch-size 4 --lr 0.001 --seed 0 --num-workers 0"
+}

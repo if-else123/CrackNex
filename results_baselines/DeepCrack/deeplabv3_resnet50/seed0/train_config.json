@@ -1,0 +1,17 @@
+{
+  "kind": "fully_supervised_baseline",
+  "baseline": "deeplabv3_resnet50",
+  "dataset": "DeepCrack",
+  "crop": 256,
+  "episode": 6000,
+  "snapshot": 1000,
+  "batch_size": 4,
+  "lr": 0.001,
+  "seed": 0,
+  "num_workers": 0,
+  "loss": "CE",
+  "n_class": 2,
+  "backbone_init": "imagenet",
+  "git": "4a53c7a",
+  "command": "train_baselines.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --baseline deeplabv3_resnet50 --out-dir outdir/baselines/DeepCrack/deeplabv3_resnet50/seed0 --crop-size 256 --episode 6000 --snapshot 1000 --batch-size 4 --lr 0.001 --seed 0 --num-workers 0"
+}

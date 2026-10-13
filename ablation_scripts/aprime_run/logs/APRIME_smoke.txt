@@ -1,0 +1,15 @@
+2026-09-28 17:23:51 start
+
+Namespace(data_root='./Datasets_CrackNex/DeepCrack', dataset='DeepCrack', batch_size=1, lr=0.001, loss='CE', crop_size=256, backbone='resnet50', shot=1, episode=10, snapshot=5, seed=0, n_class=1, out_dir='outdir/ablation_smoke/A_prime_deepcrack', num_workers=0, skip_eval=True, fp16=False, no_decomp=True, no_aspp=True, no_pfm=True, no_ssp=True, ia_pfm=False)
+
+Params: 8.8M
+Ablation variant: baseline
+
+==> Epoch 0, learning rate = 0.00100				 Previous best = 0.00
+  0%|          | 0/5 [00:00<?, ?it/s]Loss: 0.003:   0%|          | 0/5 [00:01<?, ?it/s]Loss: 0.003:  20%|¨€¨€        | 1/5 [00:01<00:06,  1.73s/it]Loss: 0.669:  20%|¨€¨€        | 1/5 [00:01<00:06,  1.73s/it]Loss: 0.792:  20%|¨€¨€        | 1/5 [00:01<00:06,  1.73s/it]Loss: 0.792:  60%|¨€¨€¨€¨€¨€¨€    | 3/5 [00:01<00:01,  1.97it/s]Loss: 0.789:  60%|¨€¨€¨€¨€¨€¨€    | 3/5 [00:01<00:01,  1.97it/s]Loss: 0.826:  60%|¨€¨€¨€¨€¨€¨€    | 3/5 [00:02<00:01,  1.97it/s]Loss: 0.826: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 5/5 [00:02<00:00,  3.53it/s]Loss: 0.826: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 5/5 [00:02<00:00,  2.46it/s]
+
+==> Epoch 1, learning rate = 0.00010				 Previous best = 0.00
+  0%|          | 0/5 [00:00<?, ?it/s]Loss: 0.686:   0%|          | 0/5 [00:00<?, ?it/s]Loss: 0.716:   0%|          | 0/5 [00:00<?, ?it/s]Loss: 0.716:  40%|¨€¨€¨€¨€      | 2/5 [00:00<00:00, 14.04it/s]Loss: 0.745:  40%|¨€¨€¨€¨€      | 2/5 [00:00<00:00, 14.04it/s]Loss: 0.687:  40%|¨€¨€¨€¨€      | 2/5 [00:00<00:00, 14.04it/s]Loss: 0.687:  80%|¨€¨€¨€¨€¨€¨€¨€¨€  | 4/5 [00:00<00:00, 14.12it/s]Loss: 0.660:  80%|¨€¨€¨€¨€¨€¨€¨€¨€  | 4/5 [00:00<00:00, 14.12it/s]Loss: 0.660: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 5/5 [00:00<00:00, 14.09it/s]
+
+--skip-eval: saving final weights as resnet50_1shot_baseline_final.pth
+2026-09-28 17:24:08 done

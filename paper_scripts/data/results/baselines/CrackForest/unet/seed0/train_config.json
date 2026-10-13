@@ -1,0 +1,17 @@
+{
+  "kind": "fully_supervised_baseline",
+  "baseline": "unet",
+  "dataset": "CrackForest",
+  "crop": 256,
+  "episode": 6000,
+  "snapshot": 1000,
+  "batch_size": 4,
+  "lr": 0.001,
+  "seed": 0,
+  "num_workers": 0,
+  "loss": "CE",
+  "n_class": 2,
+  "backbone_init": "random (U-Net is trained from scratch by convention)",
+  "git": "4a53c7a",
+  "command": "train_baselines.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --baseline unet --out-dir outdir/baselines/CrackForest/unet/seed0 --crop-size 256 --episode 6000 --snapshot 1000 --batch-size 4 --lr 0.001 --seed 0 --num-workers 0"
+}

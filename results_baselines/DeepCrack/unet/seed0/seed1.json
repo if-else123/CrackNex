@@ -1,0 +1,22 @@
+{
+  "baseline": "unet",
+  "dataset": "DeepCrack",
+  "seed": 0,
+  "scores": null,
+  "mean": 84.13474189825465,
+  "note": "fully-supervised model: eval is deterministic, the 5 seeds only re-seed an empty random path",
+  "git": "fc54d82",
+  "command": "train_baselines.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --baseline unet --out-dir outdir/baselines/DeepCrack/unet/seed0 --crop-size 256 --episode 6000 --snapshot 1000 --batch-size 4 --lr 0.001 --seed 0 --num-workers 0",
+  "weight": "outdir/baselines\\DeepCrack\\unet\\seed0\\unet_final.pth",
+  "protocol": {
+    "crop": 256,
+    "episode": 6000,
+    "batch_size": 4,
+    "lr": 0.001,
+    "num_workers": 0,
+    "loss": "CE",
+    "kind": "fully_supervised_baseline"
+  },
+  "mean_miou": 84.13474189825465,
+  "eval_seed": 1
+}

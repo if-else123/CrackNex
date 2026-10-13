@@ -1,0 +1,12 @@
+{
+  "dataset": "CrackForest",
+  "protocol": "same FewShot(val) ids, deterministic center-crop and pooled mIOU(3) accumulation as the baseline grid; pred==1 -> cls remap, 255 ignored",
+  "val_images": 11,
+  "crack_ratio_mean": 0.031205610795454544,
+  "crack_ratio_min": 0.0147857666015625,
+  "crack_ratio_max": 0.0663604736328125,
+  "all_background_miou_pooled": 48.43971946022727,
+  "all_foreground_miou_pooled": 1.5602805397727273,
+  "all_background_miou_per_image_mean": 48.43971946022727,
+  "all_foreground_miou_per_image_mean": 1.5602805397727273
+}

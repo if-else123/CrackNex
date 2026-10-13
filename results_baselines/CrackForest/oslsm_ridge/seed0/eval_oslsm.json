@@ -1,0 +1,77 @@
+{
+  "method": "OSLSM (our PyTorch re-implementation)",
+  "head": "ridge",
+  "dataset": "CrackForest",
+  "shot": 1,
+  "crop": 256,
+  "protocol": "fully frozen ImageNet VGG16 backbones, no crack-domain training; 5 eval seeds over the same FewShot val ids as the 6k grid",
+  "scores": [
+    33.58441116636114,
+    21.694091047672835,
+    19.541259437847874,
+    6.04275735126027,
+    35.30584128785898
+  ],
+  "mean": 23.23367205820022,
+  "std": 10.624564359096611,
+  "diagnostics": {
+    "pooled_over_5_seeds": {
+      "background_iou": 43.93401401581995,
+      "crack_iou": 2.7889162816795667,
+      "pred_crack_ratio": 55.22394353693182,
+      "gt_crack_ratio": 3.1205610795454546,
+      "valid_pixels": 3604480
+    },
+    "per_seed": [
+      {
+        "background_iou": 65.20347757095244,
+        "crack_iou": 1.9653447617698334,
+        "pred_crack_ratio": 32.820406827059664,
+        "gt_crack_ratio": 3.1205610795454546,
+        "valid_pixels": 720896
+      },
+      {
+        "background_iou": 40.58145851411317,
+        "crack_iou": 2.8067235812325024,
+        "pred_crack_ratio": 58.66948908025568,
+        "gt_crack_ratio": 3.1205610795454546,
+        "valid_pixels": 720896
+      },
+      {
+        "background_iou": 36.679857599907585,
+        "crack_iou": 2.4026612757881662,
+        "pred_crack_ratio": 62.29747425426137,
+        "gt_crack_ratio": 3.1205610795454546,
+        "valid_pixels": 720896
+      },
+      {
+        "background_iou": 8.81731777033278,
+        "crack_iou": 3.2681969321877578,
+        "pred_crack_ratio": 91.31428111683239,
+        "gt_crack_ratio": 3.1205610795454546,
+        "valid_pixels": 720896
+      },
+      {
+        "background_iou": 67.55694008276333,
+        "crack_iou": 3.0547424929546207,
+        "pred_crack_ratio": 31.01806640625,
+        "gt_crack_ratio": 3.1205610795454546,
+        "valid_pixels": 720896
+      }
+    ],
+    "note": "IoU values are percentages; pred/gt_crack_ratio are the share of valid pixels labelled crack by the model and by the ground truth. Added 2026-10-12 to decide whether a below-floor mIoU comes from false-positive flooding or from missing the crack class."
+  },
+  "model_meta": {
+    "hash_seed": 0,
+    "pretrained": true,
+    "support_size": 224,
+    "head": "ridge",
+    "ridge_lambda": 0.1,
+    "frozen_backbones": true
+  },
+  "val_episodes": 11,
+  "seed": 0,
+  "git": "8e73c99",
+  "command": "eval_oslsm.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --head ridge --shot 1 --crop-size 256 --seed 0 --hash-seed 0 --num-workers 0 --out-dir outdir/baselines/CrackForest/oslsm_ridge/seed0",
+  "wall_min": 0.0817267894744873
+}

@@ -1,0 +1,5 @@
+{
+  "weight": "outdir/ablation_6k/LCSD/decomp_aspp_pfm/seed0/resnet50_1shot_decomp_aspp_pfm_final.pth",
+  "seed": 2,
+  "miou": 59.5601
+}

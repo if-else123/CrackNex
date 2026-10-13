@@ -23,3 +23,8 @@ generate_fig*.py
 # 日志
 *.log
 *.txt.bak
+
+# paper_scripts/ 的运行产物：tables/ 与 figures/ 随时可由脚本重新生成，
+# 其中 .md 还会把读取用的绝对路径打印出来，所以不入库（见 REPRODUCTION.md §5）
+paper_scripts/tables/
+paper_scripts/figures/

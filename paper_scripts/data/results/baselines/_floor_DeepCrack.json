@@ -1,0 +1,12 @@
+{
+  "dataset": "DeepCrack",
+  "protocol": "same FewShot(val) ids, deterministic center-crop and pooled mIOU(3) accumulation as the baseline grid; pred==1 -> cls remap, 255 ignored",
+  "val_images": 97,
+  "crack_ratio_mean": 0.05446774197607925,
+  "crack_ratio_min": 0.00653076171875,
+  "crack_ratio_max": 0.3262481689453125,
+  "all_background_miou_pooled": 47.27661290119604,
+  "all_foreground_miou_pooled": 2.7233870988039626,
+  "all_background_miou_per_image_mean": 47.27661290119604,
+  "all_foreground_miou_per_image_mean": 2.7233870988039626
+}

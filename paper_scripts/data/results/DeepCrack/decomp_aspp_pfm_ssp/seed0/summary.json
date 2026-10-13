@@ -1,0 +1,43 @@
+{
+  "weight": "outdir/ablation/DeepCrack/decomp_aspp_pfm_ssp/resnet50_1shot_81.54.pth",
+  "dataset": "DeepCrack",
+  "backbone": "resnet50",
+  "shot": 1,
+  "flags": {
+    "no_decomp": false,
+    "no_aspp": false,
+    "no_pfm": false,
+    "no_ssp": false
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_seed_miou": [
+    81.5289,
+    81.5432,
+    81.773,
+    81.6521,
+    81.2152
+  ],
+  "mean_miou": 81.5425,
+  "std_miou": 0.1857,
+  "git": "cee0d74",
+  "command": "test_ablation.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --backbone resnet50 --shot 1 --path outdir/ablation/DeepCrack/decomp_aspp_pfm_ssp/resnet50_1shot_81.54.pth --savepath results/DeepCrack/decomp_aspp_pfm_ssp/seed0 --seed 0 --num-workers 0",
+  "training_config": {
+    "layout": "ablation",
+    "crop": 400,
+    "episode": 6000,
+    "snapshot": 1000,
+    "num_workers": 4,
+    "fp16": false,
+    "source_note": "6000ep legacy (original CrackNex training)"
+  },
+  "eval_resolution": {
+    "size": null,
+    "source": "native (crop_size=None, original paper protocol)"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "git": "660b35a",
+  "command": "pfenet_gate1_probe.py --out outdir/baselines/_pfenet_gate1.json",
+  "pfenet_root": "C:\\Users\\DELL\\Desktop\\sci\\02-ÆÚ¿¯\\baselines_src\\PFENet",
+  "model_pkg": "C:\\Users\\DELL\\Desktop\\sci\\02-ÆÚ¿¯\\baselines_src\\PFENet\\model",
+  "backbone": "ResNet-50 layer0-4 frozen, copied from their train.py:100-112; only the fusion/decoder heads are trainable (params_trainable_M reports that set)",
+  "weights": "pretrained=False (random init): footprint is weight-value independent, and their loader wants ./initmodel/resnet50_v2.pth which we do not have",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "gpu_total_GiB": 4.0,
+  "note": "shape/memory gate only -- no accuracy number is produced or implied here",
+  "probes": [
+    {
+      "size": 257,
+      "batch": 1,
+      "shot": 1,
+      "params_trainable_M": 10.82,
+      "weights_MiB": 139.8,
+      "peak_allocated_GiB": 0.276,
+      "peak_reserved_GiB": 0.291,
+      "first_iter_s": 0.532,
+      "steady_iter_s": 0.062
+    },
+    {
+      "size": 257,
+      "batch": 4,
+      "shot": 1,
+      "params_trainable_M": 10.82,
+      "weights_MiB": 155.3,
+      "peak_allocated_GiB": 0.666,
+      "peak_reserved_GiB": 0.697,
+      "first_iter_s": 0.265,
+      "steady_iter_s": 0.202
+    }
+  ],
+  "errors": [
+    "size=256 batch=1 -> AssertionError",
+    "size=256 batch=4 -> AssertionError"
+  ]
+}

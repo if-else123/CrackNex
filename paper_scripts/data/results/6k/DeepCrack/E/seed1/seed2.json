@@ -1,0 +1,5 @@
+{
+  "weight": "outdir/ablation_6k/DeepCrack/E/seed1/resnet50_1shot_decomp_aspp_pfm_final.pth",
+  "seed": 2,
+  "miou": 84.1789
+}

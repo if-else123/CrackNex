@@ -1,0 +1,22 @@
+{
+  "baseline": "fcn_resnet50",
+  "dataset": "CrackForest",
+  "seed": 0,
+  "scores": null,
+  "mean": 58.65050531365971,
+  "weight": "outdir/baselines\\CrackForest\\fcn_resnet50\\seed0\\fcn_resnet50_final.pth",
+  "git": "5ebd42d",
+  "command": "train_baselines.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --baseline fcn_resnet50 --out-dir outdir/baselines/CrackForest/fcn_resnet50/seed0 --crop-size 256 --episode 6000 --snapshot 1000 --batch-size 4 --lr 0.001 --seed 0 --num-workers 0",
+  "protocol": {
+    "crop": 256,
+    "episode": 6000,
+    "batch_size": 4,
+    "lr": 0.001,
+    "num_workers": 0,
+    "loss": "CE",
+    "kind": "fully_supervised_baseline"
+  },
+  "note": "fully-supervised model: eval is deterministic, the 5 seeds only re-seed an empty random path",
+  "mean_miou": 58.65050531365971,
+  "eval_seed": 3
+}

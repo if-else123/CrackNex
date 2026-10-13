@@ -1,0 +1,30 @@
+{
+  "weight": "outdir/ablation/CrackForest/decomp_pfm_ssp/resnet50_1shot_63.68.pth",
+  "dataset": "CrackForest",
+  "backbone": "resnet50",
+  "shot": 1,
+  "flags": {
+    "no_decomp": false,
+    "no_aspp": true,
+    "no_pfm": false,
+    "no_ssp": false
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_seed_miou": [
+    62.8671,
+    63.9575,
+    63.8867,
+    63.8208,
+    62.7142
+  ],
+  "mean_miou": 63.4492,
+  "std_miou": 0.5417,
+  "git": "cee0d74",
+  "command": "test_ablation.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --backbone resnet50 --shot 1 --path outdir/ablation/CrackForest/decomp_pfm_ssp/resnet50_1shot_63.68.pth --savepath results\\CrackForest\\decomp_pfm_ssp\\seed0 --seed 0 --no-aspp"
+}

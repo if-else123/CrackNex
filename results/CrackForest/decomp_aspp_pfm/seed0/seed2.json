@@ -1,0 +1,5 @@
+{
+  "weight": "outdir/ablation/CrackForest/decomp_aspp_pfm/resnet50_1shot_69.41.pth",
+  "seed": 2,
+  "miou": 69.6837
+}

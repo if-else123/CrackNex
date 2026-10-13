@@ -1,0 +1,5 @@
+{
+  "weight": "outdir/ablation_6k/LCSD/A_prime/seed0/resnet50_1shot_baseline_final.pth",
+  "seed": 3,
+  "miou": 61.8916
+}

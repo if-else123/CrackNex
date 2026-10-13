@@ -1,4 +1,14 @@
 # [ICRA2024] CrackNex: a Few-shot Low-light Crack Segmentation Model Based on Retinex Theory for UAV Inspections
+
+> **This snapshot is a derivative, and it is not the upstream release.** It carries
+> the official code credited below, plus the ablation harness, the landed result
+> files and the table/figure generators for the manuscript *"A Reproducible
+> Ablation of CrackNex: Isolating the Load-Bearing Modules in Few-Shot Crack
+> Segmentation"* (submitted to *Signal, Image and Video Processing*). Read
+> **[REPRODUCTION.md](REPRODUCTION.md)** first: it records the lineage, what is
+> excluded from this repository and why (weights, third-party datasets), and how
+> every number in that paper is regenerated from this tree.
+
 [Zhen Yao](https://scholar.google.com/citations?user=8-IhrB0AAAAJ&hl=en&oi=sra), [Jiawei Xu](https://scholar.google.com/citations?user=b3XkcPkAAAAJ&hl=en&oi=ao), Shuhang Hou, [Mooi Choo Chuah](https://scholar.google.com/citations?hl=en&user=SZBKvksAAAAJ).
 
 
