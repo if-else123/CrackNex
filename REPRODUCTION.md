@@ -72,8 +72,8 @@ hidden; they are simply too large and too third-party to publish here.
 | Excluded | Measured size | Why, and how to get it |
 | --- | --- | --- |
 | `outdir/` | 15 GB | every `.pth` checkpoint the training scripts write. Reproduce them by running the commands recorded in §4; nothing in the manuscript depends on shipping them |
-| `pretrained/` | 1.6 GB | ImageNet-pretrained ResNet-50 / VGG-16 backbones (torchvision), plus the two LCSD checkpoints published by CrackNex's authors |
-| `Datasets_CrackNex/` | 309 MB | DeepCrack, CrackForest and LCSD, unchanged from their original releases. They belong to their own authors and are not redistributed here: LCSD is linked from `README.md` (Hugging Face), DeepCrack and CrackForest are released by their original authors (Fan et al., 2020; Vendrig & Nahap, 2021) |
+| `pretrained/` | 1.6 GB | Local ResNet-50 / ResNet-101 backbone files byte-identical (sha256) to the ResNet files published by CrackNex's authors in their Hugging Face release repo (https://huggingface.co/Chrisathy/CrackNex, commit d3eab2f2) — not torchvision exports (`resnet50.pth` carries 332 Sequential-style keys such as `conv1.0.weight`, not torchvision's 320-key layout; it loads into the repo model with `strict=False`, matching all 270 model keys and ignoring only the unused `layer4`/`fc`), plus the four LCSD checkpoints published by CrackNex's authors |
+| `Datasets_CrackNex/` | 309 MB | DeepCrack, CrackForest and LCSD, image and mask files unchanged from their original releases, but the DeepCrack and CrackForest train/val split lists were regenerated locally by `dataset/convert_datasets.py` (train_ratio=0.8, seed=42), giving DeepCrack 429/108 (official release: 300 train / 237 test) and CrackForest 94/24 — declared in the manuscript §4.2.1/§4.2.2, so results on these two datasets are not directly comparable with published numbers under other splits (LCSD follows the authors' dataset repo https://huggingface.co/datasets/Chrisathy/LCSD, verified file-by-file against its LFS pointers; the `LCSD.zip` bundled in the model repo differs from it in exactly one validation image, LCSD_0253.jpg — the dataset-repo version is the one used here). A local snapshot `Datasets_CrackNex/LCSD.zip` (7,661,828 bytes, sha256 prefix 6c6ffb3b, dated 2026-06-28) was verified 293/293 byte-identical to the working LCSD directory including its .git remnants — a time capsule of the dataset state at that date, not the authors' bundled zip. They belong to their own authors and are not redistributed here: LCSD is linked from `README.md` (Hugging Face), DeepCrack and CrackForest are released by their original authors (Fan et al., 2020; Vendrig & Nahap, 2021) |
 
 No file in the committed history is a weight, dataset image or log bigger than
 814 KB, and the whole repository is under 3 MB — which is itself the evidence
@@ -84,9 +84,11 @@ that the 15 GB of weights never entered version control.
 ## 3. Environment
 
 `README.md` §Requirements carries upstream's pinned environment (Python 3.7,
-`torch==1.9.1+cu111`, `torchvision==0.10.1+cu111`). The added ablation and
-baseline harness runs on that stack with torchvision's own ResNet-50 and
-VGG-16 weights. All runs were performed on a single consumer GPU; the device is
+`torch==1.9.1+cu111`, `torchvision==0.10.1+cu111`). The added ablation harness runs on that stack with the local
+`pretrained/resnet50.pth` file (see the table above); the torchvision-backed
+floor baselines (fcn_resnet50 / deeplabv3_resnet50, ImageNet- and COCO-initialized)
+pull torchvision weights at run time, and the OSLSM baseline uses torchvision's
+own ImageNet VGG-16 weights. All runs were performed on a single consumer GPU; the device is
 named explicitly in `results_baselines/_pfenet_gate1.json`
 (`NVIDIA GeForce RTX 3050 Laptop GPU`, 4.0 GiB total), which is the only machine
 any number in the manuscript was produced on.
