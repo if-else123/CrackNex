@@ -1,0 +1,75 @@
+{
+  "generated": "2026-11-14T16:49:31",
+  "eval_resize": 256,
+  "seed": 0,
+  "model": "CrackNex_ablation D (all modules on)",
+  "note": "与 test_ablation.py seed0 同口径；只前向不训练",
+  "samples": {
+    "DeepCrack": {
+      "weight": "outdir/ablation_6k/DeepCrack/D/seed0/resnet50_1shot_decomp_aspp_pfm_ssp_final.pth",
+      "items": {
+        "DC_0429": {
+          "crack_iou": 0.8822,
+          "size": [
+            256,
+            256
+          ]
+        },
+        "DC_0430": {
+          "crack_iou": 0.702,
+          "size": [
+            256,
+            256
+          ]
+        },
+        "DC_0431": {
+          "crack_iou": 0.5495,
+          "size": [
+            256,
+            256
+          ]
+        },
+        "DC_0432": {
+          "crack_iou": 0.4527,
+          "size": [
+            256,
+            256
+          ]
+        }
+      }
+    },
+    "CrackForest": {
+      "weight": "outdir/ablation_6k/CrackForest/D/seed0/resnet50_1shot_decomp_aspp_pfm_ssp_final.pth",
+      "items": {
+        "CF_094": {
+          "crack_iou": 0.4331,
+          "size": [
+            256,
+            256
+          ]
+        },
+        "CF_095": {
+          "crack_iou": 0.3716,
+          "size": [
+            256,
+            256
+          ]
+        },
+        "CF_096": {
+          "crack_iou": 0.5277,
+          "size": [
+            256,
+            256
+          ]
+        },
+        "CF_098": {
+          "crack_iou": 0.582,
+          "size": [
+            256,
+            256
+          ]
+        }
+      }
+    }
+  }
+}
