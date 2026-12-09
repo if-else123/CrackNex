@@ -1,0 +1,76 @@
+{
+  "weight": "outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+  "dataset": "CrackForest",
+  "shot": 5,
+  "condition": "clean",
+  "corruption": [
+    null,
+    null
+  ],
+  "backbone": "resnet50",
+  "n_class": 1,
+  "eval_resize": 256,
+  "num_workers": 0,
+  "flags": {
+    "no_decomp": true,
+    "no_aspp": false,
+    "no_pfm": true,
+    "no_ssp": false
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_seed_miou": {
+    "A": [
+      73.8443,
+      73.8586,
+      73.8977,
+      73.8154,
+      73.7305
+    ],
+    "B": [
+      73.541,
+      73.6278,
+      73.6244,
+      73.5378,
+      73.5595
+    ],
+    "C": [
+      73.4228,
+      73.6959,
+      73.5697,
+      73.5049,
+      73.5639
+    ],
+    "C2": [
+      73.8453,
+      73.4866,
+      73.9063,
+      73.8643,
+      73.7305
+    ]
+  },
+  "mean_miou": {
+    "A": 73.8293,
+    "B": 73.5781,
+    "C": 73.5515,
+    "C2": 73.7666
+  },
+  "std_miou": {
+    "A": 0.0561,
+    "B": 0.0399,
+    "C": 0.0895,
+    "C2": 0.1516
+  },
+  "rules": {
+    "A": "native pooled prototype (one call, all k supports)",
+    "B": "mean of per-support softmax maps",
+    "C": "per-support majority vote, ties to background",
+    "C2": "per-support OR (secondary)"
+  },
+  "command": "C:\\Users\\DELL\\Desktop\\sci\\01-\u6bd5\u8bbe\u539f\u59cb\u6750\u6599\\\u9879\u76ee\u4ee3\u7801-CrackNex\\paper2\\scripts\\p3_fusion_eval.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --backbone resnet50 --shot 5 --seed 0 --condition clean --path outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2\\results\\p3\\CrackForest\\k5\\clean --eval-resize 256 --num-workers 0"
+}

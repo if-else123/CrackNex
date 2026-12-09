@@ -1,0 +1,5 @@
+{
+  "weight": "pretrained/LCSD_resnet50_5shot_65.17.pth",
+  "seed": 0,
+  "miou": 64.6339
+}

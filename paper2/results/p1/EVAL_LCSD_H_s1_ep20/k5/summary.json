@@ -1,0 +1,103 @@
+{
+  "weight": "outdir/ablation_6k/LCSD/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+  "dataset": "LCSD",
+  "backbone": "resnet50",
+  "shot": 5,
+  "flags": {
+    "no_decomp": true,
+    "no_aspp": false,
+    "no_pfm": true,
+    "no_ssp": false,
+    "ia_pfm": false
+  },
+  "seeds": [
+    "block0+0",
+    "block0+1",
+    "block0+2",
+    "block0+3",
+    "block0+4",
+    "block5+0",
+    "block5+1",
+    "block5+2",
+    "block5+3",
+    "block5+4",
+    "block10+0",
+    "block10+1",
+    "block10+2",
+    "block10+3",
+    "block10+4",
+    "block15+0",
+    "block15+1",
+    "block15+2",
+    "block15+3",
+    "block15+4"
+  ],
+  "episode_blocks": [
+    0,
+    5,
+    10,
+    15
+  ],
+  "episodes_per_block": 5,
+  "n_episodes": 20,
+  "per_seed_miou": [
+    56.15,
+    56.1582,
+    56.7152,
+    55.6893,
+    56.7254,
+    56.9258,
+    56.0988,
+    55.5886,
+    56.2326,
+    56.6753,
+    55.881,
+    56.567,
+    56.6405,
+    56.5432,
+    56.7823,
+    55.3875,
+    57.1282,
+    55.8176,
+    55.997,
+    56.6331
+  ],
+  "mean_miou": 56.31683,
+  "std_miou": 0.4719872075596965,
+  "eval_resolution": {
+    "size": 256,
+    "source": "cli"
+  },
+  "training_config": {
+    "crop": 256,
+    "episode": 6000,
+    "snapshot": 1000,
+    "num_workers": 0,
+    "fp16": false,
+    "seed": 0,
+    "dataset": "LCSD",
+    "shot": 1,
+    "backbone": "resnet50",
+    "loss": "CE",
+    "lr": 0.001,
+    "flags": {
+      "no_decomp": true,
+      "no_aspp": false,
+      "no_pfm": true,
+      "no_ssp": false,
+      "ia_pfm": false
+    },
+    "git": "a3dbd0d",
+    "command": "train_ablation.py --dataset LCSD --data-root ./Datasets_CrackNex/LCSD --backbone resnet50 --shot 1 --episode 6000 --snapshot 1000 --n-class 2 --crop-size 256 --num-workers 0 --skip-eval --loss CE --seed 0 --out-dir outdir/ablation_6k/LCSD/aspp_ssp/seed0 --no-decomp --no-pfm"
+  },
+  "git": "f1c5f0d",
+  "command": "test_ablation.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --backbone resnet50 --shot 5 --seed 0 --n-class 2 --path outdir/ablation_6k/LCSD/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p1/EVAL_LCSD_H_s1/k5 --eval-resize 256 --num-workers 0 --no-decomp --no-pfm",
+  "extended_by": "paper2/scripts/extend_eval_episodes.py",
+  "source_summaries": [
+    "paper2/results/p1/EVAL_LCSD_H_s1/k5/summary.json",
+    "paper2/results/p1/EVAL_LCSD_H_s1_ep20/k5/s5/summary.json",
+    "paper2/results/p1/EVAL_LCSD_H_s1_ep20/k5/s10/summary.json",
+    "paper2/results/p1/EVAL_LCSD_H_s1_ep20/k5/s15/summary.json"
+  ],
+  "note": "Same evaluator, same checkpoint, disjoint 5-episode blocks obtained with --seed 5/10/15. Episode sampling is a function of (dataset, k, eval seed) only."
+}

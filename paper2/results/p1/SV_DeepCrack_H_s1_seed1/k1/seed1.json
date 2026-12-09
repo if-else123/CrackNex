@@ -1,0 +1,5 @@
+{
+  "weight": "paper2/outdir/p1/DeepCrack/SV_DeepCrack_H_s1_seed1\\resnet50_1shot_aspp_ssp_final.pth",
+  "seed": 1,
+  "miou": 85.1145
+}

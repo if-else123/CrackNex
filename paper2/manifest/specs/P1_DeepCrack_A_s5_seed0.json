@@ -1,0 +1,25 @@
+{
+  "episode": 6000,
+  "snapshot": 1000,
+  "crop": 256,
+  "batch": 1,
+  "num_workers": 0,
+  "backbone": "resnet50",
+  "fp16": false,
+  "loss": "CE",
+  "eval_resize": 256,
+  "eval_seeds": 5,
+  "run_id": "P1_DeepCrack_A_s5_seed0",
+  "dataset": "DeepCrack",
+  "data_root": "./Datasets_CrackNex/DeepCrack",
+  "shot": 5,
+  "seed": 0,
+  "n_class": 1,
+  "flags": [
+    "--no-decomp",
+    "--no-aspp",
+    "--no-pfm"
+  ],
+  "out_dir": "paper2/outdir/p1/DeepCrack/P1_DeepCrack_A_s5_seed0",
+  "note": "substitute architecture control for the D s=5 run cut by the VRAM rule"
+}

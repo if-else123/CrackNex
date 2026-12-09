@@ -1,0 +1,9 @@
+about to import train
+train imported, calling main...
+
+Namespace(data_root='./Datasets_CrackNex/DeepCrack', dataset='DeepCrack', batch_size=1, lr=0.001, loss='CE', crop_size=256, backbone='resnet50', n_class=1, shot=1, episode=3, snapshot=200, checkpoint_interval=200, resume=None, seed=0, skip_eval=True)
+DecompNet successfull loaded from ./model/backbone/DecompNet.tar
+
+Params: 64.2M
+
+==> Epoch 0, learning rate = 0.00100				 Previous best = 0.00

@@ -1,0 +1,66 @@
+{
+ "generated_by": "paper2/scripts/eval_official_kgrid.sh",
+ "addendum": "paper2/manifest/p1_plan_addendum_f.json",
+ "cells": [
+  {
+   "weight": "LCSD_resnet50_1shot_63.85",
+   "test_shot": 1,
+   "dir": "results_official/LCSD/LCSD_resnet50_1shot_63.85",
+   "source": "reused-legacy"
+  },
+  {
+   "weight": "LCSD_resnet50_1shot_63.85",
+   "test_shot": 2,
+   "dir": "results_official/LCSD/LCSD_resnet50_1shot_63.85_k2",
+   "source": "ran"
+  },
+  {
+   "weight": "LCSD_resnet50_1shot_63.85",
+   "test_shot": 3,
+   "dir": "results_official/LCSD/LCSD_resnet50_1shot_63.85_k3",
+   "source": "ran"
+  },
+  {
+   "weight": "LCSD_resnet50_1shot_63.85",
+   "test_shot": 5,
+   "dir": "results_official/LCSD/LCSD_resnet50_1shot_63.85_k5",
+   "source": "ran"
+  },
+  {
+   "weight": "LCSD_resnet50_1shot_63.85",
+   "test_shot": 10,
+   "dir": "results_official/LCSD/LCSD_resnet50_1shot_63.85_k10",
+   "source": "ran"
+  },
+  {
+   "weight": "LCSD_resnet50_5shot_65.17",
+   "test_shot": 1,
+   "dir": "results_official/LCSD/LCSD_resnet50_5shot_65.17_k1",
+   "source": "ran"
+  },
+  {
+   "weight": "LCSD_resnet50_5shot_65.17",
+   "test_shot": 2,
+   "dir": "results_official/LCSD/LCSD_resnet50_5shot_65.17_k2",
+   "source": "ran"
+  },
+  {
+   "weight": "LCSD_resnet50_5shot_65.17",
+   "test_shot": 3,
+   "dir": "results_official/LCSD/LCSD_resnet50_5shot_65.17_k3",
+   "source": "ran"
+  },
+  {
+   "weight": "LCSD_resnet50_5shot_65.17",
+   "test_shot": 5,
+   "dir": "results_official/LCSD/LCSD_resnet50_5shot_65.17",
+   "source": "reused-legacy"
+  },
+  {
+   "weight": "LCSD_resnet50_5shot_65.17",
+   "test_shot": 10,
+   "dir": "results_official/LCSD/LCSD_resnet50_5shot_65.17_k10",
+   "source": "ran"
+  }
+ ]
+}

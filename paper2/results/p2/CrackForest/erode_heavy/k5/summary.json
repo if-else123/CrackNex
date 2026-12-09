@@ -1,0 +1,58 @@
+{
+  "weight": "outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+  "dataset": "CrackForest",
+  "backbone": "resnet50",
+  "shot": 5,
+  "flags": {
+    "no_decomp": true,
+    "no_aspp": false,
+    "no_pfm": true,
+    "no_ssp": false,
+    "ia_pfm": false
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_seed_miou": [
+    73.5242,
+    73.5565,
+    73.5822,
+    73.4641,
+    73.4728
+  ],
+  "mean_miou": 73.52,
+  "std_miou": 0.046,
+  "eval_resolution": {
+    "size": 256,
+    "source": "cli"
+  },
+  "training_config": {
+    "crop": 256,
+    "episode": 6000,
+    "snapshot": 1000,
+    "num_workers": 0,
+    "fp16": false,
+    "seed": 0,
+    "dataset": "CrackForest",
+    "shot": 1,
+    "backbone": "resnet50",
+    "loss": "CE",
+    "lr": 0.001,
+    "flags": {
+      "no_decomp": true,
+      "no_aspp": false,
+      "no_pfm": true,
+      "no_ssp": false,
+      "ia_pfm": false
+    },
+    "git": "3d936c8",
+    "command": "train_ablation.py --dataset CrackForest --data-root ./Datasets_CrackNex/CrackForest --backbone resnet50 --shot 1 --episode 6000 --snapshot 1000 --n-class 1 --crop-size 256 --num-workers 0 --skip-eval --seed 0 --out-dir outdir/ablation_6k/CrackForest/aspp_ssp/seed0 --no-decomp --no-pfm"
+  },
+  "git": "f1c5f0d",
+  "command": "C:\\Users\\DELL\\Desktop\\sci\\01-\u6bd5\u8bbe\u539f\u59cb\u6750\u6599\\\u9879\u76ee\u4ee3\u7801-CrackNex\\test_ablation.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --backbone resnet50 --shot 5 --seed 0 --n-class 1 --no-decomp --no-pfm --path outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2\\results\\p2\\CrackForest\\erode_heavy\\k5 --eval-resize 256 --num-workers 0",
+  "eval_command": "C:\\Users\\DELL\\Desktop\\sci\\01-\u6bd5\u8bbe\u539f\u59cb\u6750\u6599\\\u9879\u76ee\u4ee3\u7801-CrackNex\\test_ablation.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --backbone resnet50 --shot 5 --seed 0 --n-class 1 --no-decomp --no-pfm --path outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2\\results\\p2\\CrackForest\\erode_heavy\\k5 --eval-resize 256 --num-workers 0"
+}

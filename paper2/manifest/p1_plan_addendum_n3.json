@@ -1,0 +1,136 @@
+{
+  "preregistered_utc": "2026-10-25T14:58:28Z",
+  "kind": "addendum (does not modify p1_plan.json)",
+  "parent_plan": "paper2/manifest/p1_plan.json",
+  "authorised_by": "user instruction 2026-10-25: fill the seed gap overnight without asking again",
+  "measured_before_registration": {
+    "DeepCrack_k1_seed_spread": {
+      "s1": [
+        84.75,
+        85.27
+      ],
+      "s5": [
+        85.1,
+        85.0
+      ],
+      "delta_range_over_4_pairings": [
+        -0.27,
+        0.36
+      ]
+    },
+    "DeepCrack_k5": {
+      "s1": [
+        85.58,
+        85.78
+      ],
+      "s5": [
+        86.04,
+        86.04
+      ],
+      "delta_range_over_4_pairings": [
+        0.26,
+        0.46
+      ]
+    },
+    "CrackForest_k5": {
+      "s1": [
+        73.83
+      ],
+      "s5": [
+        73.38
+      ],
+      "delta": -0.45
+    }
+  },
+  "base_config": {
+    "episode": 6000,
+    "snapshot": 1000,
+    "crop": 256,
+    "batch": 1,
+    "num_workers": 0,
+    "backbone": "resnet50",
+    "fp16": false,
+    "loss": "CE",
+    "eval_resize": 256,
+    "eval_seeds": 5
+  },
+  "data_roots": {
+    "DeepCrack": "./Datasets_CrackNex/DeepCrack",
+    "CrackForest": "./Datasets_CrackNex/CrackForest",
+    "LCSD": "./Datasets_CrackNex/LCSD"
+  },
+  "ks": [
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "runs": [
+    {
+      "run_id": "SV_CrackForest_H_s5_seed1",
+      "stage": "seed-variance",
+      "dataset": "CrackForest",
+      "arm": "H",
+      "shot": 5,
+      "seed": 1,
+      "n_class": 1,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "second training seed for CrackForest s=5; tests whether the negative shift survives a change of training seed"
+    },
+    {
+      "run_id": "SV_DeepCrack_H_s1_seed2",
+      "stage": "seed-variance",
+      "dataset": "DeepCrack",
+      "arm": "H",
+      "shot": 1,
+      "seed": 2,
+      "n_class": 1,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "third training seed for the s=1 arm (n=3)"
+    },
+    {
+      "run_id": "SV_DeepCrack_H_s5_seed2",
+      "stage": "seed-variance",
+      "dataset": "DeepCrack",
+      "arm": "H",
+      "shot": 5,
+      "seed": 2,
+      "n_class": 1,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "third training seed for the s=5 arm (n=3)"
+    }
+  ],
+  "decision_rules": {
+    "crackforest_seed_check": "Attribute the reversal to the dataset only if the s=5 seed1 value is also below BOTH s=1 seed0 values at k=5 (negative in both pairings) AND the two s=5 seeds agree within 2x the DeepCrack seed spread at k=5 (about 0.2). Otherwise report it as unresolved at one training seed per arm.",
+    "seed_robust_interaction": "The DeepCrack k=5 training-shot effect is called seed-robust if all 3x3 seed pairings are positive and the minimum gap exceeds 2x the larger training-seed std.",
+    "unchanged": "Configs are replicas of the existing runs; only the training seed changes. Crop, episodes, flags, splits and eval seeds are identical."
+  }
+}

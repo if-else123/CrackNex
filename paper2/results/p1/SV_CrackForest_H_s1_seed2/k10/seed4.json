@@ -1,0 +1,5 @@
+{
+  "weight": "paper2/outdir/p1/CrackForest/SV_CrackForest_H_s1_seed2\\resnet50_1shot_aspp_ssp_final.pth",
+  "seed": 4,
+  "miou": 73.676
+}

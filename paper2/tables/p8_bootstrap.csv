@@ -1,0 +1,30 @@
+kind,dataset,short,label,n_queries,base,test,base_points,test_points,delta,ci_lo,ci_hi,excludes_zero,sign_fraction,base_crack,test_crack
+endpoint,DeepCrack,k10${-}$k1 Pool,"Pool, $k{=}1$ to $k{=}10$",97,k1_clean/A,k10/A,84.83,85.58,0.75,0.26,1.28,True,0.999,71.5,72.93
+fusion,DeepCrack,Avg${-}$Pool $k{=}10$,Pool to Avg at $k{=}10$,97,k10/A,k10/B,85.58,85.26,-0.32,-0.55,-0.1,True,0.997,72.93,72.3
+fusion,DeepCrack,Avg${-}$Pool $k{=}5$,Pool to Avg at $k{=}5$,97,k5/A,k5/B,85.45,85.19,-0.27,-0.49,-0.06,True,0.998,72.69,72.16
+fusion,DeepCrack,Vote${-}$Pool $k{=}10$,Pool to Vote at $k{=}10$,97,k10/A,k10/C,85.58,85.17,-0.41,-0.73,-0.13,True,1.0,72.93,72.12
+fusion,DeepCrack,Vote${-}$Pool $k{=}5$,Pool to Vote at $k{=}5$,97,k5/A,k5/C,85.45,85.14,-0.31,-0.56,-0.09,True,0.999,72.69,72.08
+fusion,DeepCrack,Union${-}$Pool $k{=}10$,Pool to Union at $k{=}10$,97,k10/A,k10/C2,85.58,85.42,-0.16,-0.75,0.41,False,0.727,72.93,72.76
+fusion,DeepCrack,Union${-}$Pool $k{=}5$,Pool to Union at $k{=}5$,97,k5/A,k5/C2,85.45,85.73,0.28,-0.17,0.76,False,0.87,72.69,73.29
+corruption,DeepCrack,erode${-}$clean,clean to heavy erode at $k{=}1$,97,k1_clean/A,k1_erode_heavy/A,84.83,84.0,-0.83,-1.25,-0.4,True,1.0,71.5,69.9
+corruption,DeepCrack,dilate${-}$clean,clean to heavy dilate at $k{=}1$,97,k1_clean/A,k1_dilate_heavy/A,84.83,85.37,0.55,-0.26,1.5,False,0.882,71.5,72.62
+corruption,DeepCrack,jitter${-}$clean,clean to heavy jitter at $k{=}1$,97,k1_clean/A,k1_jitter_heavy/A,84.83,85.57,0.74,-0.05,1.76,False,0.96,71.5,72.96
+corruption,DeepCrack,dropout${-}$clean,clean to heavy dropout at $k{=}1$,97,k1_clean/A,k1_dropout_heavy/A,84.83,84.83,0.0,-0.02,0.03,False,0.656,71.5,71.51
+endpoint,CrackForest,k10${-}$k1 Pool,"Pool, $k{=}1$ to $k{=}10$",11,k1/A,k10/A,73.63,73.95,0.31,-0.64,1.14,False,0.736,49.57,50.18
+fusion,CrackForest,Avg${-}$Pool $k{=}10$,Pool to Avg at $k{=}10$,11,k10/A,k10/B,73.95,73.61,-0.33,-0.5,-0.08,True,0.998,50.18,49.5
+fusion,CrackForest,Avg${-}$Pool $k{=}5$,Pool to Avg at $k{=}5$,11,k5/A,k5/B,73.84,73.54,-0.3,-0.43,-0.15,True,1.0,49.98,49.36
+fusion,CrackForest,Vote${-}$Pool $k{=}10$,Pool to Vote at $k{=}10$,11,k10/A,k10/C,73.95,73.47,-0.48,-0.76,-0.13,True,1.0,50.18,49.21
+fusion,CrackForest,Vote${-}$Pool $k{=}5$,Pool to Vote at $k{=}5$,11,k5/A,k5/C,73.84,73.42,-0.42,-0.61,-0.23,True,1.0,49.98,49.14
+fusion,CrackForest,Union${-}$Pool $k{=}10$,Pool to Union at $k{=}10$,11,k10/A,k10/C2,73.95,73.75,-0.19,-1.1,0.51,False,0.702,50.18,50.08
+fusion,CrackForest,Union${-}$Pool $k{=}5$,Pool to Union at $k{=}5$,11,k5/A,k5/C2,73.84,73.85,0.0,-0.45,0.38,False,0.483,49.98,50.18
+endpoint,LCSD,k10${-}$k1 Pool,"Pool, $k{=}1$ to $k{=}10$",40,k1_clean/A,k10/A,55.96,56.05,0.1,-2.12,2.23,False,0.545,23.98,24.48
+fusion,LCSD,Avg${-}$Pool $k{=}10$,Pool to Avg at $k{=}10$,40,k10/A,k10/B,56.05,60.07,4.02,3.46,4.65,True,1.0,24.48,29.32
+fusion,LCSD,Avg${-}$Pool $k{=}5$,Pool to Avg at $k{=}5$,40,k5/A,k5/B,56.15,59.84,3.69,2.99,4.37,True,1.0,24.55,29.01
+fusion,LCSD,Vote${-}$Pool $k{=}10$,Pool to Vote at $k{=}10$,40,k10/A,k10/C,56.05,60.03,3.98,3.22,4.71,True,1.0,24.48,29.23
+fusion,LCSD,Vote${-}$Pool $k{=}5$,Pool to Vote at $k{=}5$,40,k5/A,k5/C,56.15,58.51,2.36,1.58,3.23,True,1.0,24.55,27.29
+fusion,LCSD,Union${-}$Pool $k{=}10$,Pool to Union at $k{=}10$,40,k10/A,k10/C2,56.05,48.24,-7.82,-8.91,-6.72,True,1.0,24.48,17.57
+fusion,LCSD,Union${-}$Pool $k{=}5$,Pool to Union at $k{=}5$,40,k5/A,k5/C2,56.15,49.92,-6.23,-7.32,-5.14,True,1.0,24.55,18.73
+corruption,LCSD,erode${-}$clean,clean to heavy erode at $k{=}1$,40,k1_clean/A,k1_erode_heavy/A,55.96,57.54,1.59,0.88,2.44,True,1.0,23.98,25.75
+corruption,LCSD,dilate${-}$clean,clean to heavy dilate at $k{=}1$,40,k1_clean/A,k1_dilate_heavy/A,55.96,54.36,-1.59,-2.07,-1.18,True,1.0,23.98,22.36
+corruption,LCSD,jitter${-}$clean,clean to heavy jitter at $k{=}1$,40,k1_clean/A,k1_jitter_heavy/A,55.96,54.71,-1.25,-1.69,-0.85,True,1.0,23.98,22.72
+corruption,LCSD,dropout${-}$clean,clean to heavy dropout at $k{=}1$,40,k1_clean/A,k1_dropout_heavy/A,55.96,55.86,-0.1,-0.19,0.0,False,0.973,23.98,23.87

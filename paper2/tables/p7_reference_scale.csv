@@ -1,0 +1,5 @@
+reading,DeepCrack,CrackForest,LCSD
+Constant background prediction,47.2766,48.4397,47.5031
+Constant crack prediction,2.7234,1.5603,2.4969
+"Audited recipe, one-shot, $k{=}1$",84.74798,73.42316,56.399739999999994
+"Audited recipe, one-shot, $k{=}10$",85.59456,73.9454,55.99206

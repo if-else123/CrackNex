@@ -1,0 +1,34 @@
+{
+  "weight": "pretrained/LCSD_resnet50_5shot_65.17.pth",
+  "dataset": "LCSD",
+  "backbone": "resnet50",
+  "shot": 2,
+  "n_class": 2,
+  "kept_val_images": 40,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_seed_miou": [
+    62.9214,
+    64.5879,
+    64.614,
+    62.7373,
+    64.8893
+  ],
+  "mean_miou": 63.95,
+  "std_miou": 0.9229,
+  "eval_resolution": {
+    "size": 256,
+    "source": "explicit --eval-resize"
+  },
+  "num_workers": 0,
+  "official_model_file": "C:\\Users\\DELL\\Desktop\\sci\\01-\u6bd5\u8bbe\u539f\u59cb\u6750\u6599\\\u9879\u76ee\u4ee3\u7801-CrackNex\\model.py",
+  "git": "f1c5f0d",
+  "command": "_official_eval_worker.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --backbone resnet50 --shot 2 --seed 0 --n-class 2 --path pretrained/LCSD_resnet50_5shot_65.17.pth --savepath results_official/LCSD/LCSD_resnet50_5shot_65.17_k2 --eval-resize 256 --num-workers 0",
+  "eval_command": "_official_eval_worker.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --backbone resnet50 --shot 2 --seed 0 --n-class 2 --path pretrained/LCSD_resnet50_5shot_65.17.pth --savepath results_official/LCSD/LCSD_resnet50_5shot_65.17_k2 --eval-resize 256 --num-workers 0",
+  "note": "Original CrackNex authors' pretrained weights, re-evaluated under our 6k eval protocol (same dataset filter, same 5-seed schedule, eval_resize=256, num_workers=0). Only eval crop differs from the paper's reported number (native vs 256)."
+}

@@ -1,0 +1,119 @@
+{
+  "preregistered_utc": "2026-10-25T16:25:45Z",
+  "kind": "addendum C (evaluation only, no training)",
+  "parent_plan": [
+    "paper2/manifest/p1_plan.json",
+    "paper2/manifest/p1_plan_addendum_n3.json",
+    "paper2/manifest/p1_plan_addendum_b.json"
+  ],
+  "authorised_by": "user instruction 2026-10-25: decide the remaining runs myself and use the night",
+  "measured_before_registration": {
+    "LCSD_delta_s5_minus_s1": {
+      "k1": 1.78,
+      "k2": 1.67,
+      "k3": 1.63,
+      "k5": 1.61,
+      "k10": 1.52
+    },
+    "LCSD_slope_k1_k10": {
+      "s1": [
+        -0.41,
+        -1.67,
+        0.86
+      ],
+      "s5": [
+        -0.67,
+        -1.84,
+        0.5
+      ],
+      "interval": "non-paired 95%, 5 episodes"
+    },
+    "note": "largest training-shot shift of the three datasets, but the slope interval spans zero because LCSD episode variance is about 0.9 pp versus 0.13 pp on DeepCrack at k=5"
+  },
+  "method": "test_ablation.py is unchanged; four invocations with --seed 0/5/10/15 (5 episodes each) give 20 disjoint episodes because sampling is a function of (dataset, k, eval seed).",
+  "runs": [
+    {
+      "run_id": "EXT_LCSD_H_s1_ep20",
+      "stage": "episodes",
+      "dataset": "LCSD",
+      "arm": "H",
+      "shot": 1,
+      "seed": 0,
+      "n_class": 2,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": false,
+      "ckpt": "outdir/ablation_6k/LCSD/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "20 episodes at k=1/5/10 for the LCSD s=1 arm",
+      "extend": {
+        "src_run_id": "EVAL_LCSD_H_s1",
+        "ks": [
+          1,
+          5,
+          10
+        ],
+        "blocks": [
+          5,
+          10,
+          15
+        ]
+      }
+    },
+    {
+      "run_id": "EXT_LCSD_H_s5_ep20",
+      "stage": "episodes",
+      "dataset": "LCSD",
+      "arm": "H",
+      "shot": 5,
+      "seed": 0,
+      "n_class": 2,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": false,
+      "ckpt": "paper2/outdir/p1/LCSD/P1_LCSD_H_s5_seed0/resnet50_5shot_aspp_ssp_final.pth",
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "20 episodes at k=1/5/10 for the LCSD s=5 arm",
+      "extend": {
+        "src_run_id": "P1_LCSD_H_s5_seed0",
+        "ks": [
+          1,
+          5,
+          10
+        ],
+        "blocks": [
+          5,
+          10,
+          15
+        ]
+      }
+    }
+  ],
+  "ks": [
+    1,
+    5,
+    10
+  ],
+  "blocks": [
+    5,
+    10,
+    15
+  ],
+  "decision_rules": {
+    "why_more_episodes": "Episode sampling depends only on (dataset, k, eval seed), so four invocations with --seed 0/5/10/15 give 20 disjoint episodes without touching test_ablation.py. No retraining.",
+    "lcsd_slope_decision": "The LCSD s=1 k=1 -> k=10 slope is reported as a real decline only if its 95% interval excludes 0 with 20 episodes; otherwise LCSD is written as \"slope not resolved\", never as a reversal.",
+    "lcsd_shift_decision": "The +1.5 training-shot shift is reported as the largest of the three datasets only if the narrower interval still sits above the DeepCrack value.",
+    "unchanged": "Same checkpoints, same evaluator, same crop and resize. Only the number of evaluation episodes increases, for LCSD only."
+  },
+  "expected_cost_min": 25
+}

@@ -1,0 +1,26 @@
+{
+  "registered_utc": "2026-10-26T05:28:21Z",
+  "kind": "correction to addendum E, registered before any addendum-E result was used",
+  "parent_plan": [
+    "paper2/manifest/p1_plan_addendum_e.json"
+  ],
+  "what_was_wrong": "addendum E decision_rules.spread_report said: 'If the spread collapses below 0.5, report that the earlier 2.91 was a two-point artefact'. That condition is unreachable: spread is max-min, and adding a third s=1 seed to 56.29 and 59.20 can only keep or increase it, never shrink it to 0.5.",
+  "consequence_that_must_be_stated": "Therefore addendum E cannot rescue R8. The registered decidable rule (smallest |pairing| at k=5 > s=1 spread over 3 seeds) can only become harder with a third seed. The value of the run is quantifying the spread and locating the third seed, not flipping the verdict.",
+  "replacement_rules": {
+    "position": "Report where the third s=1 seed lands relative to [56.29, 59.20], and the distance of each seed from the other two.",
+    "shape": "If two of the three s=1 seeds lie within 0.5 of each other and the third is separated by more than 1.5, report the s=1 arm as outlier-driven and quote median and the two-point gap as well as max-min; do not describe max-min as a standard deviation.",
+    "verdict": "R8 is re-judged exactly as registered: FAIL (undecidable) unless min |pairing| > max-min over the three s=1 seeds. The expected and accepted outcome is FAIL.",
+    "what_it_buys": "If the third seed lands inside [56.29, 59.20], the paper says 'LCSD 1-shot training spans a 2.9 pp range at three seeds'; if it lands outside, the range widens and the sentence stays a range with the new endpoint. Either way the test-side slope claim is untouched."
+  },
+  "measured_before_registration": {
+    "note": "s1 seed2 was still training when this correction was written; no addendum-E evaluation existed on disk.",
+    "s1_seeds_at_registration": [
+      56.29,
+      59.2
+    ],
+    "s5_seeds_at_registration": [
+      57.9,
+      58.02
+    ]
+  }
+}

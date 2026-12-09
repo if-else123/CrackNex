@@ -1,0 +1,9 @@
+variant,ia_pfm,modules_kept,audited,DeepCrack,CrackForest,LCSD,DeepCrack_n_train_seeds,CrackForest_n_train_seeds,LCSD_n_train_seeds
+A$^{\prime}$,False,none,False,80.91,63.49,63.76,1,1,1
+A,False,ssp,False,81.46,64.24,64.91,2,1,1
+B,False,decomp+ssp,False,80.73,61.56,,1,1,0
+C,False,decomp+pfm+ssp,False,81.38,64.29,,1,1,0
+D,False,decomp+aspp+pfm+ssp,False,84.24,71.62,61.40,1,1,1
+E,False,decomp+aspp+pfm,False,83.78,71.55,59.34,2,1,1
+G,True,decomp+aspp+pfm+ssp,False,84.14,71.53,,1,1,0
+H,False,aspp+ssp,True,84.75,73.42,56.40,1,1,1

@@ -1,0 +1,144 @@
+{
+ "addendum": "H",
+ "title": "P3: fusion rule (native prototype pooling vs prediction-level fusion), and whether it explains the P2 dropout result",
+ "preregistered_utc": "2026-10-26T10:53:49Z",
+ "status_at_registration": "P1 grid closed, addendum F landed, P2 69/69 landed with P2_report.md regenerated. No P3 cell beyond a 5-query harness smoke test has been run.",
+ "why_this_run": "P2's cleanest new result is that corrupting support masks leaves block dropout essentially inert (14 of 18 cells with an interval containing zero, largest point estimate 0.08) while 1-2 px of boundary thickness moves mIoU by 0.2-2.1. That was reported as a property of *mean-pooled prototypes*, but every P2 cell used one fusion rule - the model's native prototype average. This run replaces an interpretation with a test: if prediction-level fusion behaves the same way, the insensitivity belongs to the support annotation, not to the pooling; if it behaves differently, the mechanism sentence is about the pooling and gets a positive test.",
+ "measured_before_registration": {
+  "harness": "paper2/scripts/p3_fusion_eval.py. test_ablation.py is neither imported nor modified; its evaluate() loop is re-implemented (same pred[pred==1]=cls remapping, same mIOU(3), same set_seed(args.seed+seed) 5-seed loop, same eval_resize 256, num_workers 0, batch_size 1, shuffle False).",
+  "parity_smoke": "DeepCrack, shot=1, first 5 queries, condition clean: rule A/B/C/C2 all 84.4639 (seed 0) and all 84.4639..85.7073 across the 5 seeds, i.e. the four rules coincide exactly when there is one support, which is what they must do.",
+  "bug_found_and_fixed_before_any_cell": "the first smoke run gave C/C2 = 45.63 with std 0.0 because votes were taken with argmax(dim=1) on the stacked (k,1,2,H,W) tensor, which reduces the size-1 batch dim instead of the class dim. Fixed to argmax(dim=2) before any full cell ran; no P3 number from the broken pass is reported.",
+  "timing": "0.28 s per query at k=1 (2 model calls) on the 4 GB card, so a forward is ~0.14 s. Estimated cell cost: DeepCrack k=1 2.3 min, k=5 5.7 min, k=10 12 min; LCSD is 41/97 of that; CrackForest has 11 queries and is negligible. Whole 15-cell block ~35 min.",
+  "weights": "outdir/ablation_6k/{DeepCrack,CrackForest,LCSD}/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth - the same H s=1 seed0 weights P1 and P2 used, so no training is involved."
+ },
+ "rules_defined": {
+  "A": "native prototype pooling: one call with all k supports; the model averages the k fg/bg prototypes internally. This is the rule behind every P0/P1/P2 number.",
+  "B": "per-support prediction averaging: k single-support calls, softmax each, mean the probability maps, argmax.",
+  "C": "per-support majority vote: k single-support calls, argmax each, crack iff strictly more than half the supports call the pixel crack (ties, which only occur at even k, go to background).",
+  "C2": "per-support OR: crack iff any support calls the pixel crack. Recorded as secondary, not headlined."
+ },
+ "protocol": {
+  "paired_by_construction": "A/B/C/C2 are computed inside the same batch from the same support ids and the same query, so every cross-rule difference is a paired difference over 5 eval seeds; no assumption about the support draw is needed.",
+  "corruption": "block dropout and heavy erosion are applied through paper2/scripts/p2_hook.perturb_mask with the frozen addendum G parameters and the frozen per-annotation rng, so a P3 corruption cell sees the identical corrupted annotation the matching P2 cell saw.",
+  "clean_baseline_for_corruption_deltas": "the clean cell of the same dataset and k, run in this same batch set - not the P1 stored value, so that rule A and rules B/C share one baseline.",
+  "statistic": "paired mean difference with t(0.975,4)=2.776 from paper2/scripts/statutil.paired_ci; 5 eval seeds; no query-side variance (the evaluator walks the whole val split)."
+ },
+ "cells": [
+  {
+   "dataset": "DeepCrack",
+   "shot": 1,
+   "condition": "clean",
+   "block": 1
+  },
+  {
+   "dataset": "DeepCrack",
+   "shot": 5,
+   "condition": "clean",
+   "block": 1
+  },
+  {
+   "dataset": "DeepCrack",
+   "shot": 10,
+   "condition": "clean",
+   "block": 1
+  },
+  {
+   "dataset": "CrackForest",
+   "shot": 1,
+   "condition": "clean",
+   "block": 1
+  },
+  {
+   "dataset": "CrackForest",
+   "shot": 5,
+   "condition": "clean",
+   "block": 1
+  },
+  {
+   "dataset": "CrackForest",
+   "shot": 10,
+   "condition": "clean",
+   "block": 1
+  },
+  {
+   "dataset": "LCSD",
+   "shot": 1,
+   "condition": "clean",
+   "block": 1
+  },
+  {
+   "dataset": "LCSD",
+   "shot": 5,
+   "condition": "clean",
+   "block": 1
+  },
+  {
+   "dataset": "LCSD",
+   "shot": 10,
+   "condition": "clean",
+   "block": 1
+  },
+  {
+   "dataset": "DeepCrack",
+   "shot": 5,
+   "condition": "dropout_heavy",
+   "block": 2
+  },
+  {
+   "dataset": "CrackForest",
+   "shot": 5,
+   "condition": "dropout_heavy",
+   "block": 2
+  },
+  {
+   "dataset": "LCSD",
+   "shot": 5,
+   "condition": "dropout_heavy",
+   "block": 2
+  },
+  {
+   "dataset": "DeepCrack",
+   "shot": 5,
+   "condition": "erode_heavy",
+   "block": 2
+  },
+  {
+   "dataset": "CrackForest",
+   "shot": 5,
+   "condition": "erode_heavy",
+   "block": 2
+  },
+  {
+   "dataset": "LCSD",
+   "shot": 5,
+   "condition": "erode_heavy",
+   "block": 2
+  }
+ ],
+ "decision_rules": {
+  "rule_H1_parity_control": "Before any P3 number is interpreted: at k=1 rules A/B/C/C2 must be bit-identical, and rule A must reproduce the stored k=1 baselines (DeepCrack 84.75, CrackForest 73.42, LCSD 56.40). If either half fails the harness is wrong, every P3 cell is discarded and nothing from this addendum is reported.",
+  "rule_H2_does_fusion_matter": "For k>1, report paired Delta(B-A), Delta(C-A) and Delta(C2-A) with intervals. The sentence 'the fusion rule is a lever' may be written only where an interval excludes zero at k=5 or k=10 on at least two datasets. If no cell clears that, P3 is reported as a null and the wording becomes 'swapping prototype pooling for prediction-level fusion is not detectable at five eval seeds'.",
+  "rule_H3_mechanism_of_the_p2_dropout_result": "Compute Delta_dropout = corrupted(dropout_heavy) minus clean, separately for each rule, at k=5 on all three datasets. If A, B and C are all insensitive (intervals containing zero), the P2 finding belongs to the support annotation and the wording 'mean-pooled prototype' must be weakened to 'prototype-based inference', said out loud as a correction. If B or C shows a significant dropout effect where A does not, the pooling is what absorbs the loss and P2's mechanism sentence stands with a positive test behind it.",
+  "rule_H4_thickness_sensitivity_transfer": "Same for erode_heavy at k=5: if the large effects (P2 gave DeepCrack -0.88, LCSD +2.06, CrackForest -0.31) keep their sign and magnitude under B and C, boundary-thickness sensitivity is a property of the support annotation, not of the fusion; if they shrink or flip, say which rule they belong to.",
+  "rule_H5_no_retune_no_growth": "Cells, levels and thresholds are frozen here. If the machine runs out of time, cells are dropped from the tail of the list above in order, and the drop is reported in the paper rather than replaced with a cheaper condition. No dataset, k or condition may be added after the first full cell lands.",
+  "rule_H6_honest_cost": "Rules B/C cost k+1 forwards per query instead of 1. The comparison is not 'which rule is cheaper'; that is stated wherever the table appears."
+ },
+ "must_be_stated_in_the_paper": [
+  "Rule A is the published configuration; B/C/C2 are diagnostic inference variants and are not offered as a method contribution.",
+  "All cells use one training seed (H s=1 seed0), so these are support-sampling intervals, same caveat as P2.",
+  "Tie-breaking for majority vote at even k (background) is a choice; C2 OR is reported to show the finding does not hinge on it."
+ ],
+ "does_not_reopen": [
+  "R1",
+  "R2",
+  "R3",
+  "R8",
+  "R9",
+  "P2 rule_1",
+  "P2 rule_2",
+  "P2 rule_3",
+  "P2 rule_4"
+ ],
+ "estimated_cost": "15 cells, ~35 min wall clock, zero training, peak memory that of a single-support 256-crop forward (<1 GiB observed in P2).",
+ "batch_launched_local": "2026-10-26 18:54 (cell driver p3_eval3.py, nohup, log paper2/logs/p3/batch_20261026.log)"
+}

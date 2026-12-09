@@ -1,0 +1,3435 @@
+{
+  "dataset": "DeepCrack",
+  "shot": 1,
+  "base_seed": 0,
+  "eval_resize": 256,
+  "data_root": "./Datasets_CrackNex/DeepCrack",
+  "nesting_vs_k1": null,
+  "per_seed": [
+    {
+      "seed": 0,
+      "n_queries": 97,
+      "episodes": [
+        {
+          "i": 0,
+          "query": "DC_0429",
+          "supports": [
+            "DC_0487"
+          ]
+        },
+        {
+          "i": 1,
+          "query": "DC_0430",
+          "supports": [
+            "DC_0466"
+          ]
+        },
+        {
+          "i": 2,
+          "query": "DC_0431",
+          "supports": [
+            "DC_0485"
+          ]
+        },
+        {
+          "i": 3,
+          "query": "DC_0432",
+          "supports": [
+            "DC_0496"
+          ]
+        },
+        {
+          "i": 4,
+          "query": "DC_0433",
+          "supports": [
+            "DC_0509"
+          ]
+        },
+        {
+          "i": 5,
+          "query": "DC_0435",
+          "supports": [
+            "DC_0499"
+          ]
+        },
+        {
+          "i": 6,
+          "query": "DC_0436",
+          "supports": [
+            "DC_0469"
+          ]
+        },
+        {
+          "i": 7,
+          "query": "DC_0437",
+          "supports": [
+            "DC_0444"
+          ]
+        },
+        {
+          "i": 8,
+          "query": "DC_0438",
+          "supports": [
+            "DC_0503"
+          ]
+        },
+        {
+          "i": 9,
+          "query": "DC_0439",
+          "supports": [
+            "DC_0472"
+          ]
+        },
+        {
+          "i": 10,
+          "query": "DC_0440",
+          "supports": [
+            "DC_0534"
+          ]
+        },
+        {
+          "i": 11,
+          "query": "DC_0441",
+          "supports": [
+            "DC_0525"
+          ]
+        },
+        {
+          "i": 12,
+          "query": "DC_0443",
+          "supports": [
+            "DC_0495"
+          ]
+        },
+        {
+          "i": 13,
+          "query": "DC_0444",
+          "supports": [
+            "DC_0478"
+          ]
+        },
+        {
+          "i": 14,
+          "query": "DC_0445",
+          "supports": [
+            "DC_0473"
+          ]
+        },
+        {
+          "i": 15,
+          "query": "DC_0446",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 16,
+          "query": "DC_0447",
+          "supports": [
+            "DC_0490"
+          ]
+        },
+        {
+          "i": 17,
+          "query": "DC_0448",
+          "supports": [
+            "DC_0437"
+          ]
+        },
+        {
+          "i": 18,
+          "query": "DC_0449",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 19,
+          "query": "DC_0450",
+          "supports": [
+            "DC_0528"
+          ]
+        },
+        {
+          "i": 20,
+          "query": "DC_0451",
+          "supports": [
+            "DC_0513"
+          ]
+        },
+        {
+          "i": 21,
+          "query": "DC_0452",
+          "supports": [
+            "DC_0475"
+          ]
+        },
+        {
+          "i": 22,
+          "query": "DC_0453",
+          "supports": [
+            "DC_0534"
+          ]
+        },
+        {
+          "i": 23,
+          "query": "DC_0454",
+          "supports": [
+            "DC_0528"
+          ]
+        },
+        {
+          "i": 24,
+          "query": "DC_0455",
+          "supports": [
+            "DC_0456"
+          ]
+        },
+        {
+          "i": 25,
+          "query": "DC_0456",
+          "supports": [
+            "DC_0462"
+          ]
+        },
+        {
+          "i": 26,
+          "query": "DC_0457",
+          "supports": [
+            "DC_0504"
+          ]
+        },
+        {
+          "i": 27,
+          "query": "DC_0458",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 28,
+          "query": "DC_0459",
+          "supports": [
+            "DC_0473"
+          ]
+        },
+        {
+          "i": 29,
+          "query": "DC_0460",
+          "supports": [
+            "DC_0444"
+          ]
+        },
+        {
+          "i": 30,
+          "query": "DC_0461",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 31,
+          "query": "DC_0462",
+          "supports": [
+            "DC_0528"
+          ]
+        },
+        {
+          "i": 32,
+          "query": "DC_0464",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 33,
+          "query": "DC_0465",
+          "supports": [
+            "DC_0504"
+          ]
+        },
+        {
+          "i": 34,
+          "query": "DC_0466",
+          "supports": [
+            "DC_0512"
+          ]
+        },
+        {
+          "i": 35,
+          "query": "DC_0467",
+          "supports": [
+            "DC_0490"
+          ]
+        },
+        {
+          "i": 36,
+          "query": "DC_0468",
+          "supports": [
+            "DC_0511"
+          ]
+        },
+        {
+          "i": 37,
+          "query": "DC_0469",
+          "supports": [
+            "DC_0473"
+          ]
+        },
+        {
+          "i": 38,
+          "query": "DC_0470",
+          "supports": [
+            "DC_0469"
+          ]
+        },
+        {
+          "i": 39,
+          "query": "DC_0471",
+          "supports": [
+            "DC_0455"
+          ]
+        },
+        {
+          "i": 40,
+          "query": "DC_0472",
+          "supports": [
+            "DC_0433"
+          ]
+        },
+        {
+          "i": 41,
+          "query": "DC_0473",
+          "supports": [
+            "DC_0495"
+          ]
+        },
+        {
+          "i": 42,
+          "query": "DC_0474",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 43,
+          "query": "DC_0475",
+          "supports": [
+            "DC_0450"
+          ]
+        },
+        {
+          "i": 44,
+          "query": "DC_0476",
+          "supports": [
+            "DC_0440"
+          ]
+        },
+        {
+          "i": 45,
+          "query": "DC_0477",
+          "supports": [
+            "DC_0528"
+          ]
+        },
+        {
+          "i": 46,
+          "query": "DC_0478",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 47,
+          "query": "DC_0480",
+          "supports": [
+            "DC_0458"
+          ]
+        },
+        {
+          "i": 48,
+          "query": "DC_0481",
+          "supports": [
+            "DC_0509"
+          ]
+        },
+        {
+          "i": 49,
+          "query": "DC_0482",
+          "supports": [
+            "DC_0491"
+          ]
+        },
+        {
+          "i": 50,
+          "query": "DC_0483",
+          "supports": [
+            "DC_0520"
+          ]
+        },
+        {
+          "i": 51,
+          "query": "DC_0484",
+          "supports": [
+            "DC_0440"
+          ]
+        },
+        {
+          "i": 52,
+          "query": "DC_0485",
+          "supports": [
+            "DC_0513"
+          ]
+        },
+        {
+          "i": 53,
+          "query": "DC_0486",
+          "supports": [
+            "DC_0497"
+          ]
+        },
+        {
+          "i": 54,
+          "query": "DC_0487",
+          "supports": [
+            "DC_0455"
+          ]
+        },
+        {
+          "i": 55,
+          "query": "DC_0488",
+          "supports": [
+            "DC_0431"
+          ]
+        },
+        {
+          "i": 56,
+          "query": "DC_0489",
+          "supports": [
+            "DC_0445"
+          ]
+        },
+        {
+          "i": 57,
+          "query": "DC_0490",
+          "supports": [
+            "DC_0480"
+          ]
+        },
+        {
+          "i": 58,
+          "query": "DC_0491",
+          "supports": [
+            "DC_0474"
+          ]
+        },
+        {
+          "i": 59,
+          "query": "DC_0492",
+          "supports": [
+            "DC_0437"
+          ]
+        },
+        {
+          "i": 60,
+          "query": "DC_0494",
+          "supports": [
+            "DC_0449"
+          ]
+        },
+        {
+          "i": 61,
+          "query": "DC_0495",
+          "supports": [
+            "DC_0435"
+          ]
+        },
+        {
+          "i": 62,
+          "query": "DC_0496",
+          "supports": [
+            "DC_0432"
+          ]
+        },
+        {
+          "i": 63,
+          "query": "DC_0497",
+          "supports": [
+            "DC_0516"
+          ]
+        },
+        {
+          "i": 64,
+          "query": "DC_0498",
+          "supports": [
+            "DC_0512"
+          ]
+        },
+        {
+          "i": 65,
+          "query": "DC_0499",
+          "supports": [
+            "DC_0483"
+          ]
+        },
+        {
+          "i": 66,
+          "query": "DC_0500",
+          "supports": [
+            "DC_0480"
+          ]
+        },
+        {
+          "i": 67,
+          "query": "DC_0501",
+          "supports": [
+            "DC_0433"
+          ]
+        },
+        {
+          "i": 68,
+          "query": "DC_0502",
+          "supports": [
+            "DC_0455"
+          ]
+        },
+        {
+          "i": 69,
+          "query": "DC_0503",
+          "supports": [
+            "DC_0529"
+          ]
+        },
+        {
+          "i": 70,
+          "query": "DC_0504",
+          "supports": [
+            "DC_0495"
+          ]
+        },
+        {
+          "i": 71,
+          "query": "DC_0505",
+          "supports": [
+            "DC_0534"
+          ]
+        },
+        {
+          "i": 72,
+          "query": "DC_0506",
+          "supports": [
+            "DC_0522"
+          ]
+        },
+        {
+          "i": 73,
+          "query": "DC_0507",
+          "supports": [
+            "DC_0503"
+          ]
+        },
+        {
+          "i": 74,
+          "query": "DC_0508",
+          "supports": [
+            "DC_0514"
+          ]
+        },
+        {
+          "i": 75,
+          "query": "DC_0509",
+          "supports": [
+            "DC_0465"
+          ]
+        },
+        {
+          "i": 76,
+          "query": "DC_0510",
+          "supports": [
+            "DC_0459"
+          ]
+        },
+        {
+          "i": 77,
+          "query": "DC_0511",
+          "supports": [
+            "DC_0517"
+          ]
+        },
+        {
+          "i": 78,
+          "query": "DC_0512",
+          "supports": [
+            "DC_0476"
+          ]
+        },
+        {
+          "i": 79,
+          "query": "DC_0513",
+          "supports": [
+            "DC_0454"
+          ]
+        },
+        {
+          "i": 80,
+          "query": "DC_0514",
+          "supports": [
+            "DC_0498"
+          ]
+        },
+        {
+          "i": 81,
+          "query": "DC_0515",
+          "supports": [
+            "DC_0435"
+          ]
+        },
+        {
+          "i": 82,
+          "query": "DC_0516",
+          "supports": [
+            "DC_0527"
+          ]
+        },
+        {
+          "i": 83,
+          "query": "DC_0517",
+          "supports": [
+            "DC_0456"
+          ]
+        },
+        {
+          "i": 84,
+          "query": "DC_0519",
+          "supports": [
+            "DC_0477"
+          ]
+        },
+        {
+          "i": 85,
+          "query": "DC_0520",
+          "supports": [
+            "DC_0506"
+          ]
+        },
+        {
+          "i": 86,
+          "query": "DC_0521",
+          "supports": [
+            "DC_0527"
+          ]
+        },
+        {
+          "i": 87,
+          "query": "DC_0522",
+          "supports": [
+            "DC_0437"
+          ]
+        },
+        {
+          "i": 88,
+          "query": "DC_0525",
+          "supports": [
+            "DC_0451"
+          ]
+        },
+        {
+          "i": 89,
+          "query": "DC_0526",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 90,
+          "query": "DC_0527",
+          "supports": [
+            "DC_0446"
+          ]
+        },
+        {
+          "i": 91,
+          "query": "DC_0528",
+          "supports": [
+            "DC_0520"
+          ]
+        },
+        {
+          "i": 92,
+          "query": "DC_0529",
+          "supports": [
+            "DC_0430"
+          ]
+        },
+        {
+          "i": 93,
+          "query": "DC_0533",
+          "supports": [
+            "DC_0522"
+          ]
+        },
+        {
+          "i": 94,
+          "query": "DC_0534",
+          "supports": [
+            "DC_0506"
+          ]
+        },
+        {
+          "i": 95,
+          "query": "DC_0535",
+          "supports": [
+            "DC_0517"
+          ]
+        },
+        {
+          "i": 96,
+          "query": "DC_0536",
+          "supports": [
+            "DC_0482"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "n_queries": 97,
+      "episodes": [
+        {
+          "i": 0,
+          "query": "DC_0429",
+          "supports": [
+            "DC_0507"
+          ]
+        },
+        {
+          "i": 1,
+          "query": "DC_0430",
+          "supports": [
+            "DC_0465"
+          ]
+        },
+        {
+          "i": 2,
+          "query": "DC_0431",
+          "supports": [
+            "DC_0498"
+          ]
+        },
+        {
+          "i": 3,
+          "query": "DC_0432",
+          "supports": [
+            "DC_0495"
+          ]
+        },
+        {
+          "i": 4,
+          "query": "DC_0433",
+          "supports": [
+            "DC_0458"
+          ]
+        },
+        {
+          "i": 5,
+          "query": "DC_0435",
+          "supports": [
+            "DC_0497"
+          ]
+        },
+        {
+          "i": 6,
+          "query": "DC_0436",
+          "supports": [
+            "DC_0483"
+          ]
+        },
+        {
+          "i": 7,
+          "query": "DC_0437",
+          "supports": [
+            "DC_0512"
+          ]
+        },
+        {
+          "i": 8,
+          "query": "DC_0438",
+          "supports": [
+            "DC_0527"
+          ]
+        },
+        {
+          "i": 9,
+          "query": "DC_0439",
+          "supports": [
+            "DC_0467"
+          ]
+        },
+        {
+          "i": 10,
+          "query": "DC_0440",
+          "supports": [
+            "DC_0510"
+          ]
+        },
+        {
+          "i": 11,
+          "query": "DC_0441",
+          "supports": [
+            "DC_0473"
+          ]
+        },
+        {
+          "i": 12,
+          "query": "DC_0443",
+          "supports": [
+            "DC_0431"
+          ]
+        },
+        {
+          "i": 13,
+          "query": "DC_0444",
+          "supports": [
+            "DC_0519"
+          ]
+        },
+        {
+          "i": 14,
+          "query": "DC_0445",
+          "supports": [
+            "DC_0482"
+          ]
+        },
+        {
+          "i": 15,
+          "query": "DC_0446",
+          "supports": [
+            "DC_0488"
+          ]
+        },
+        {
+          "i": 16,
+          "query": "DC_0447",
+          "supports": [
+            "DC_0502"
+          ]
+        },
+        {
+          "i": 17,
+          "query": "DC_0448",
+          "supports": [
+            "DC_0490"
+          ]
+        },
+        {
+          "i": 18,
+          "query": "DC_0449",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 19,
+          "query": "DC_0450",
+          "supports": [
+            "DC_0477"
+          ]
+        },
+        {
+          "i": 20,
+          "query": "DC_0451",
+          "supports": [
+            "DC_0522"
+          ]
+        },
+        {
+          "i": 21,
+          "query": "DC_0452",
+          "supports": [
+            "DC_0492"
+          ]
+        },
+        {
+          "i": 22,
+          "query": "DC_0453",
+          "supports": [
+            "DC_0431"
+          ]
+        },
+        {
+          "i": 23,
+          "query": "DC_0454",
+          "supports": [
+            "DC_0506"
+          ]
+        },
+        {
+          "i": 24,
+          "query": "DC_0455",
+          "supports": [
+            "DC_0454"
+          ]
+        },
+        {
+          "i": 25,
+          "query": "DC_0456",
+          "supports": [
+            "DC_0446"
+          ]
+        },
+        {
+          "i": 26,
+          "query": "DC_0457",
+          "supports": [
+            "DC_0533"
+          ]
+        },
+        {
+          "i": 27,
+          "query": "DC_0458",
+          "supports": [
+            "DC_0499"
+          ]
+        },
+        {
+          "i": 28,
+          "query": "DC_0459",
+          "supports": [
+            "DC_0471"
+          ]
+        },
+        {
+          "i": 29,
+          "query": "DC_0460",
+          "supports": [
+            "DC_0510"
+          ]
+        },
+        {
+          "i": 30,
+          "query": "DC_0461",
+          "supports": [
+            "DC_0499"
+          ]
+        },
+        {
+          "i": 31,
+          "query": "DC_0462",
+          "supports": [
+            "DC_0510"
+          ]
+        },
+        {
+          "i": 32,
+          "query": "DC_0464",
+          "supports": [
+            "DC_0496"
+          ]
+        },
+        {
+          "i": 33,
+          "query": "DC_0465",
+          "supports": [
+            "DC_0536"
+          ]
+        },
+        {
+          "i": 34,
+          "query": "DC_0466",
+          "supports": [
+            "DC_0487"
+          ]
+        },
+        {
+          "i": 35,
+          "query": "DC_0467",
+          "supports": [
+            "DC_0480"
+          ]
+        },
+        {
+          "i": 36,
+          "query": "DC_0468",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 37,
+          "query": "DC_0469",
+          "supports": [
+            "DC_0520"
+          ]
+        },
+        {
+          "i": 38,
+          "query": "DC_0470",
+          "supports": [
+            "DC_0451"
+          ]
+        },
+        {
+          "i": 39,
+          "query": "DC_0471",
+          "supports": [
+            "DC_0481"
+          ]
+        },
+        {
+          "i": 40,
+          "query": "DC_0472",
+          "supports": [
+            "DC_0534"
+          ]
+        },
+        {
+          "i": 41,
+          "query": "DC_0473",
+          "supports": [
+            "DC_0495"
+          ]
+        },
+        {
+          "i": 42,
+          "query": "DC_0474",
+          "supports": [
+            "DC_0471"
+          ]
+        },
+        {
+          "i": 43,
+          "query": "DC_0475",
+          "supports": [
+            "DC_0517"
+          ]
+        },
+        {
+          "i": 44,
+          "query": "DC_0476",
+          "supports": [
+            "DC_0452"
+          ]
+        },
+        {
+          "i": 45,
+          "query": "DC_0477",
+          "supports": [
+            "DC_0430"
+          ]
+        },
+        {
+          "i": 46,
+          "query": "DC_0478",
+          "supports": [
+            "DC_0504"
+          ]
+        },
+        {
+          "i": 47,
+          "query": "DC_0480",
+          "supports": [
+            "DC_0485"
+          ]
+        },
+        {
+          "i": 48,
+          "query": "DC_0481",
+          "supports": [
+            "DC_0508"
+          ]
+        },
+        {
+          "i": 49,
+          "query": "DC_0482",
+          "supports": [
+            "DC_0492"
+          ]
+        },
+        {
+          "i": 50,
+          "query": "DC_0483",
+          "supports": [
+            "DC_0520"
+          ]
+        },
+        {
+          "i": 51,
+          "query": "DC_0484",
+          "supports": [
+            "DC_0482"
+          ]
+        },
+        {
+          "i": 52,
+          "query": "DC_0485",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 53,
+          "query": "DC_0486",
+          "supports": [
+            "DC_0488"
+          ]
+        },
+        {
+          "i": 54,
+          "query": "DC_0487",
+          "supports": [
+            "DC_0496"
+          ]
+        },
+        {
+          "i": 55,
+          "query": "DC_0488",
+          "supports": [
+            "DC_0507"
+          ]
+        },
+        {
+          "i": 56,
+          "query": "DC_0489",
+          "supports": [
+            "DC_0499"
+          ]
+        },
+        {
+          "i": 57,
+          "query": "DC_0490",
+          "supports": [
+            "DC_0497"
+          ]
+        },
+        {
+          "i": 58,
+          "query": "DC_0491",
+          "supports": [
+            "DC_0486"
+          ]
+        },
+        {
+          "i": 59,
+          "query": "DC_0492",
+          "supports": [
+            "DC_0429"
+          ]
+        },
+        {
+          "i": 60,
+          "query": "DC_0494",
+          "supports": [
+            "DC_0491"
+          ]
+        },
+        {
+          "i": 61,
+          "query": "DC_0495",
+          "supports": [
+            "DC_0460"
+          ]
+        },
+        {
+          "i": 62,
+          "query": "DC_0496",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 63,
+          "query": "DC_0497",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 64,
+          "query": "DC_0498",
+          "supports": [
+            "DC_0433"
+          ]
+        },
+        {
+          "i": 65,
+          "query": "DC_0499",
+          "supports": [
+            "DC_0440"
+          ]
+        },
+        {
+          "i": 66,
+          "query": "DC_0500",
+          "supports": [
+            "DC_0490"
+          ]
+        },
+        {
+          "i": 67,
+          "query": "DC_0501",
+          "supports": [
+            "DC_0467"
+          ]
+        },
+        {
+          "i": 68,
+          "query": "DC_0502",
+          "supports": [
+            "DC_0466"
+          ]
+        },
+        {
+          "i": 69,
+          "query": "DC_0503",
+          "supports": [
+            "DC_0514"
+          ]
+        },
+        {
+          "i": 70,
+          "query": "DC_0504",
+          "supports": [
+            "DC_0476"
+          ]
+        },
+        {
+          "i": 71,
+          "query": "DC_0505",
+          "supports": [
+            "DC_0438"
+          ]
+        },
+        {
+          "i": 72,
+          "query": "DC_0506",
+          "supports": [
+            "DC_0451"
+          ]
+        },
+        {
+          "i": 73,
+          "query": "DC_0507",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 74,
+          "query": "DC_0508",
+          "supports": [
+            "DC_0520"
+          ]
+        },
+        {
+          "i": 75,
+          "query": "DC_0509",
+          "supports": [
+            "DC_0517"
+          ]
+        },
+        {
+          "i": 76,
+          "query": "DC_0510",
+          "supports": [
+            "DC_0491"
+          ]
+        },
+        {
+          "i": 77,
+          "query": "DC_0511",
+          "supports": [
+            "DC_0497"
+          ]
+        },
+        {
+          "i": 78,
+          "query": "DC_0512",
+          "supports": [
+            "DC_0445"
+          ]
+        },
+        {
+          "i": 79,
+          "query": "DC_0513",
+          "supports": [
+            "DC_0471"
+          ]
+        },
+        {
+          "i": 80,
+          "query": "DC_0514",
+          "supports": [
+            "DC_0475"
+          ]
+        },
+        {
+          "i": 81,
+          "query": "DC_0515",
+          "supports": [
+            "DC_0455"
+          ]
+        },
+        {
+          "i": 82,
+          "query": "DC_0516",
+          "supports": [
+            "DC_0444"
+          ]
+        },
+        {
+          "i": 83,
+          "query": "DC_0517",
+          "supports": [
+            "DC_0534"
+          ]
+        },
+        {
+          "i": 84,
+          "query": "DC_0519",
+          "supports": [
+            "DC_0511"
+          ]
+        },
+        {
+          "i": 85,
+          "query": "DC_0520",
+          "supports": [
+            "DC_0431"
+          ]
+        },
+        {
+          "i": 86,
+          "query": "DC_0521",
+          "supports": [
+            "DC_0431"
+          ]
+        },
+        {
+          "i": 87,
+          "query": "DC_0522",
+          "supports": [
+            "DC_0449"
+          ]
+        },
+        {
+          "i": 88,
+          "query": "DC_0525",
+          "supports": [
+            "DC_0533"
+          ]
+        },
+        {
+          "i": 89,
+          "query": "DC_0526",
+          "supports": [
+            "DC_0490"
+          ]
+        },
+        {
+          "i": 90,
+          "query": "DC_0527",
+          "supports": [
+            "DC_0503"
+          ]
+        },
+        {
+          "i": 91,
+          "query": "DC_0528",
+          "supports": [
+            "DC_0514"
+          ]
+        },
+        {
+          "i": 92,
+          "query": "DC_0529",
+          "supports": [
+            "DC_0459"
+          ]
+        },
+        {
+          "i": 93,
+          "query": "DC_0533",
+          "supports": [
+            "DC_0483"
+          ]
+        },
+        {
+          "i": 94,
+          "query": "DC_0534",
+          "supports": [
+            "DC_0519"
+          ]
+        },
+        {
+          "i": 95,
+          "query": "DC_0535",
+          "supports": [
+            "DC_0437"
+          ]
+        },
+        {
+          "i": 96,
+          "query": "DC_0536",
+          "supports": [
+            "DC_0447"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "n_queries": 97,
+      "episodes": [
+        {
+          "i": 0,
+          "query": "DC_0429",
+          "supports": [
+            "DC_0443"
+          ]
+        },
+        {
+          "i": 1,
+          "query": "DC_0430",
+          "supports": [
+            "DC_0480"
+          ]
+        },
+        {
+          "i": 2,
+          "query": "DC_0431",
+          "supports": [
+            "DC_0535"
+          ]
+        },
+        {
+          "i": 3,
+          "query": "DC_0432",
+          "supports": [
+            "DC_0465"
+          ]
+        },
+        {
+          "i": 4,
+          "query": "DC_0433",
+          "supports": [
+            "DC_0512"
+          ]
+        },
+        {
+          "i": 5,
+          "query": "DC_0435",
+          "supports": [
+            "DC_0509"
+          ]
+        },
+        {
+          "i": 6,
+          "query": "DC_0436",
+          "supports": [
+            "DC_0489"
+          ]
+        },
+        {
+          "i": 7,
+          "query": "DC_0437",
+          "supports": [
+            "DC_0533"
+          ]
+        },
+        {
+          "i": 8,
+          "query": "DC_0438",
+          "supports": [
+            "DC_0504"
+          ]
+        },
+        {
+          "i": 9,
+          "query": "DC_0439",
+          "supports": [
+            "DC_0499"
+          ]
+        },
+        {
+          "i": 10,
+          "query": "DC_0440",
+          "supports": [
+            "DC_0433"
+          ]
+        },
+        {
+          "i": 11,
+          "query": "DC_0441",
+          "supports": [
+            "DC_0480"
+          ]
+        },
+        {
+          "i": 12,
+          "query": "DC_0443",
+          "supports": [
+            "DC_0473"
+          ]
+        },
+        {
+          "i": 13,
+          "query": "DC_0444",
+          "supports": [
+            "DC_0488"
+          ]
+        },
+        {
+          "i": 14,
+          "query": "DC_0445",
+          "supports": [
+            "DC_0506"
+          ]
+        },
+        {
+          "i": 15,
+          "query": "DC_0446",
+          "supports": [
+            "DC_0462"
+          ]
+        },
+        {
+          "i": 16,
+          "query": "DC_0447",
+          "supports": [
+            "DC_0432"
+          ]
+        },
+        {
+          "i": 17,
+          "query": "DC_0448",
+          "supports": [
+            "DC_0474"
+          ]
+        },
+        {
+          "i": 18,
+          "query": "DC_0449",
+          "supports": [
+            "DC_0448"
+          ]
+        },
+        {
+          "i": 19,
+          "query": "DC_0450",
+          "supports": [
+            "DC_0500"
+          ]
+        },
+        {
+          "i": 20,
+          "query": "DC_0451",
+          "supports": [
+            "DC_0491"
+          ]
+        },
+        {
+          "i": 21,
+          "query": "DC_0452",
+          "supports": [
+            "DC_0535"
+          ]
+        },
+        {
+          "i": 22,
+          "query": "DC_0453",
+          "supports": [
+            "DC_0510"
+          ]
+        },
+        {
+          "i": 23,
+          "query": "DC_0454",
+          "supports": [
+            "DC_0480"
+          ]
+        },
+        {
+          "i": 24,
+          "query": "DC_0455",
+          "supports": [
+            "DC_0451"
+          ]
+        },
+        {
+          "i": 25,
+          "query": "DC_0456",
+          "supports": [
+            "DC_0529"
+          ]
+        },
+        {
+          "i": 26,
+          "query": "DC_0457",
+          "supports": [
+            "DC_0519"
+          ]
+        },
+        {
+          "i": 27,
+          "query": "DC_0458",
+          "supports": [
+            "DC_0497"
+          ]
+        },
+        {
+          "i": 28,
+          "query": "DC_0459",
+          "supports": [
+            "DC_0498"
+          ]
+        },
+        {
+          "i": 29,
+          "query": "DC_0460",
+          "supports": [
+            "DC_0520"
+          ]
+        },
+        {
+          "i": 30,
+          "query": "DC_0461",
+          "supports": [
+            "DC_0494"
+          ]
+        },
+        {
+          "i": 31,
+          "query": "DC_0462",
+          "supports": [
+            "DC_0507"
+          ]
+        },
+        {
+          "i": 32,
+          "query": "DC_0464",
+          "supports": [
+            "DC_0497"
+          ]
+        },
+        {
+          "i": 33,
+          "query": "DC_0465",
+          "supports": [
+            "DC_0474"
+          ]
+        },
+        {
+          "i": 34,
+          "query": "DC_0466",
+          "supports": [
+            "DC_0513"
+          ]
+        },
+        {
+          "i": 35,
+          "query": "DC_0467",
+          "supports": [
+            "DC_0496"
+          ]
+        },
+        {
+          "i": 36,
+          "query": "DC_0468",
+          "supports": [
+            "DC_0471"
+          ]
+        },
+        {
+          "i": 37,
+          "query": "DC_0469",
+          "supports": [
+            "DC_0472"
+          ]
+        },
+        {
+          "i": 38,
+          "query": "DC_0470",
+          "supports": [
+            "DC_0497"
+          ]
+        },
+        {
+          "i": 39,
+          "query": "DC_0471",
+          "supports": [
+            "DC_0525"
+          ]
+        },
+        {
+          "i": 40,
+          "query": "DC_0472",
+          "supports": [
+            "DC_0476"
+          ]
+        },
+        {
+          "i": 41,
+          "query": "DC_0473",
+          "supports": [
+            "DC_0455"
+          ]
+        },
+        {
+          "i": 42,
+          "query": "DC_0474",
+          "supports": [
+            "DC_0437"
+          ]
+        },
+        {
+          "i": 43,
+          "query": "DC_0475",
+          "supports": [
+            "DC_0466"
+          ]
+        },
+        {
+          "i": 44,
+          "query": "DC_0476",
+          "supports": [
+            "DC_0525"
+          ]
+        },
+        {
+          "i": 45,
+          "query": "DC_0477",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 46,
+          "query": "DC_0478",
+          "supports": [
+            "DC_0466"
+          ]
+        },
+        {
+          "i": 47,
+          "query": "DC_0480",
+          "supports": [
+            "DC_0457"
+          ]
+        },
+        {
+          "i": 48,
+          "query": "DC_0481",
+          "supports": [
+            "DC_0488"
+          ]
+        },
+        {
+          "i": 49,
+          "query": "DC_0482",
+          "supports": [
+            "DC_0437"
+          ]
+        },
+        {
+          "i": 50,
+          "query": "DC_0483",
+          "supports": [
+            "DC_0478"
+          ]
+        },
+        {
+          "i": 51,
+          "query": "DC_0484",
+          "supports": [
+            "DC_0462"
+          ]
+        },
+        {
+          "i": 52,
+          "query": "DC_0485",
+          "supports": [
+            "DC_0440"
+          ]
+        },
+        {
+          "i": 53,
+          "query": "DC_0486",
+          "supports": [
+            "DC_0438"
+          ]
+        },
+        {
+          "i": 54,
+          "query": "DC_0487",
+          "supports": [
+            "DC_0435"
+          ]
+        },
+        {
+          "i": 55,
+          "query": "DC_0488",
+          "supports": [
+            "DC_0480"
+          ]
+        },
+        {
+          "i": 56,
+          "query": "DC_0489",
+          "supports": [
+            "DC_0447"
+          ]
+        },
+        {
+          "i": 57,
+          "query": "DC_0490",
+          "supports": [
+            "DC_0535"
+          ]
+        },
+        {
+          "i": 58,
+          "query": "DC_0491",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 59,
+          "query": "DC_0492",
+          "supports": [
+            "DC_0482"
+          ]
+        },
+        {
+          "i": 60,
+          "query": "DC_0494",
+          "supports": [
+            "DC_0462"
+          ]
+        },
+        {
+          "i": 61,
+          "query": "DC_0495",
+          "supports": [
+            "DC_0433"
+          ]
+        },
+        {
+          "i": 62,
+          "query": "DC_0496",
+          "supports": [
+            "DC_0476"
+          ]
+        },
+        {
+          "i": 63,
+          "query": "DC_0497",
+          "supports": [
+            "DC_0468"
+          ]
+        },
+        {
+          "i": 64,
+          "query": "DC_0498",
+          "supports": [
+            "DC_0496"
+          ]
+        },
+        {
+          "i": 65,
+          "query": "DC_0499",
+          "supports": [
+            "DC_0471"
+          ]
+        },
+        {
+          "i": 66,
+          "query": "DC_0500",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 67,
+          "query": "DC_0501",
+          "supports": [
+            "DC_0465"
+          ]
+        },
+        {
+          "i": 68,
+          "query": "DC_0502",
+          "supports": [
+            "DC_0514"
+          ]
+        },
+        {
+          "i": 69,
+          "query": "DC_0503",
+          "supports": [
+            "DC_0494"
+          ]
+        },
+        {
+          "i": 70,
+          "query": "DC_0504",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 71,
+          "query": "DC_0505",
+          "supports": [
+            "DC_0444"
+          ]
+        },
+        {
+          "i": 72,
+          "query": "DC_0506",
+          "supports": [
+            "DC_0490"
+          ]
+        },
+        {
+          "i": 73,
+          "query": "DC_0507",
+          "supports": [
+            "DC_0500"
+          ]
+        },
+        {
+          "i": 74,
+          "query": "DC_0508",
+          "supports": [
+            "DC_0496"
+          ]
+        },
+        {
+          "i": 75,
+          "query": "DC_0509",
+          "supports": [
+            "DC_0449"
+          ]
+        },
+        {
+          "i": 76,
+          "query": "DC_0510",
+          "supports": [
+            "DC_0465"
+          ]
+        },
+        {
+          "i": 77,
+          "query": "DC_0511",
+          "supports": [
+            "DC_0512"
+          ]
+        },
+        {
+          "i": 78,
+          "query": "DC_0512",
+          "supports": [
+            "DC_0519"
+          ]
+        },
+        {
+          "i": 79,
+          "query": "DC_0513",
+          "supports": [
+            "DC_0527"
+          ]
+        },
+        {
+          "i": 80,
+          "query": "DC_0514",
+          "supports": [
+            "DC_0521"
+          ]
+        },
+        {
+          "i": 81,
+          "query": "DC_0515",
+          "supports": [
+            "DC_0464"
+          ]
+        },
+        {
+          "i": 82,
+          "query": "DC_0516",
+          "supports": [
+            "DC_0447"
+          ]
+        },
+        {
+          "i": 83,
+          "query": "DC_0517",
+          "supports": [
+            "DC_0452"
+          ]
+        },
+        {
+          "i": 84,
+          "query": "DC_0519",
+          "supports": [
+            "DC_0491"
+          ]
+        },
+        {
+          "i": 85,
+          "query": "DC_0520",
+          "supports": [
+            "DC_0499"
+          ]
+        },
+        {
+          "i": 86,
+          "query": "DC_0521",
+          "supports": [
+            "DC_0462"
+          ]
+        },
+        {
+          "i": 87,
+          "query": "DC_0522",
+          "supports": [
+            "DC_0529"
+          ]
+        },
+        {
+          "i": 88,
+          "query": "DC_0525",
+          "supports": [
+            "DC_0439"
+          ]
+        },
+        {
+          "i": 89,
+          "query": "DC_0526",
+          "supports": [
+            "DC_0440"
+          ]
+        },
+        {
+          "i": 90,
+          "query": "DC_0527",
+          "supports": [
+            "DC_0513"
+          ]
+        },
+        {
+          "i": 91,
+          "query": "DC_0528",
+          "supports": [
+            "DC_0464"
+          ]
+        },
+        {
+          "i": 92,
+          "query": "DC_0529",
+          "supports": [
+            "DC_0467"
+          ]
+        },
+        {
+          "i": 93,
+          "query": "DC_0533",
+          "supports": [
+            "DC_0450"
+          ]
+        },
+        {
+          "i": 94,
+          "query": "DC_0534",
+          "supports": [
+            "DC_0482"
+          ]
+        },
+        {
+          "i": 95,
+          "query": "DC_0535",
+          "supports": [
+            "DC_0451"
+          ]
+        },
+        {
+          "i": 96,
+          "query": "DC_0536",
+          "supports": [
+            "DC_0499"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "n_queries": 97,
+      "episodes": [
+        {
+          "i": 0,
+          "query": "DC_0429",
+          "supports": [
+            "DC_0510"
+          ]
+        },
+        {
+          "i": 1,
+          "query": "DC_0430",
+          "supports": [
+            "DC_0481"
+          ]
+        },
+        {
+          "i": 2,
+          "query": "DC_0431",
+          "supports": [
+            "DC_0515"
+          ]
+        },
+        {
+          "i": 3,
+          "query": "DC_0432",
+          "supports": [
+            "DC_0512"
+          ]
+        },
+        {
+          "i": 4,
+          "query": "DC_0433",
+          "supports": [
+            "DC_0495"
+          ]
+        },
+        {
+          "i": 5,
+          "query": "DC_0435",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 6,
+          "query": "DC_0436",
+          "supports": [
+            "DC_0456"
+          ]
+        },
+        {
+          "i": 7,
+          "query": "DC_0437",
+          "supports": [
+            "DC_0504"
+          ]
+        },
+        {
+          "i": 8,
+          "query": "DC_0438",
+          "supports": [
+            "DC_0484"
+          ]
+        },
+        {
+          "i": 9,
+          "query": "DC_0439",
+          "supports": [
+            "DC_0461"
+          ]
+        },
+        {
+          "i": 10,
+          "query": "DC_0440",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 11,
+          "query": "DC_0441",
+          "supports": [
+            "DC_0535"
+          ]
+        },
+        {
+          "i": 12,
+          "query": "DC_0443",
+          "supports": [
+            "DC_0521"
+          ]
+        },
+        {
+          "i": 13,
+          "query": "DC_0444",
+          "supports": [
+            "DC_0452"
+          ]
+        },
+        {
+          "i": 14,
+          "query": "DC_0445",
+          "supports": [
+            "DC_0471"
+          ]
+        },
+        {
+          "i": 15,
+          "query": "DC_0446",
+          "supports": [
+            "DC_0467"
+          ]
+        },
+        {
+          "i": 16,
+          "query": "DC_0447",
+          "supports": [
+            "DC_0511"
+          ]
+        },
+        {
+          "i": 17,
+          "query": "DC_0448",
+          "supports": [
+            "DC_0529"
+          ]
+        },
+        {
+          "i": 18,
+          "query": "DC_0449",
+          "supports": [
+            "DC_0484"
+          ]
+        },
+        {
+          "i": 19,
+          "query": "DC_0450",
+          "supports": [
+            "DC_0448"
+          ]
+        },
+        {
+          "i": 20,
+          "query": "DC_0451",
+          "supports": [
+            "DC_0443"
+          ]
+        },
+        {
+          "i": 21,
+          "query": "DC_0452",
+          "supports": [
+            "DC_0448"
+          ]
+        },
+        {
+          "i": 22,
+          "query": "DC_0453",
+          "supports": [
+            "DC_0459"
+          ]
+        },
+        {
+          "i": 23,
+          "query": "DC_0454",
+          "supports": [
+            "DC_0522"
+          ]
+        },
+        {
+          "i": 24,
+          "query": "DC_0455",
+          "supports": [
+            "DC_0515"
+          ]
+        },
+        {
+          "i": 25,
+          "query": "DC_0456",
+          "supports": [
+            "DC_0487"
+          ]
+        },
+        {
+          "i": 26,
+          "query": "DC_0457",
+          "supports": [
+            "DC_0508"
+          ]
+        },
+        {
+          "i": 27,
+          "query": "DC_0458",
+          "supports": [
+            "DC_0503"
+          ]
+        },
+        {
+          "i": 28,
+          "query": "DC_0459",
+          "supports": [
+            "DC_0509"
+          ]
+        },
+        {
+          "i": 29,
+          "query": "DC_0460",
+          "supports": [
+            "DC_0476"
+          ]
+        },
+        {
+          "i": 30,
+          "query": "DC_0461",
+          "supports": [
+            "DC_0468"
+          ]
+        },
+        {
+          "i": 31,
+          "query": "DC_0462",
+          "supports": [
+            "DC_0527"
+          ]
+        },
+        {
+          "i": 32,
+          "query": "DC_0464",
+          "supports": [
+            "DC_0504"
+          ]
+        },
+        {
+          "i": 33,
+          "query": "DC_0465",
+          "supports": [
+            "DC_0529"
+          ]
+        },
+        {
+          "i": 34,
+          "query": "DC_0466",
+          "supports": [
+            "DC_0516"
+          ]
+        },
+        {
+          "i": 35,
+          "query": "DC_0467",
+          "supports": [
+            "DC_0469"
+          ]
+        },
+        {
+          "i": 36,
+          "query": "DC_0468",
+          "supports": [
+            "DC_0438"
+          ]
+        },
+        {
+          "i": 37,
+          "query": "DC_0469",
+          "supports": [
+            "DC_0516"
+          ]
+        },
+        {
+          "i": 38,
+          "query": "DC_0470",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 39,
+          "query": "DC_0471",
+          "supports": [
+            "DC_0438"
+          ]
+        },
+        {
+          "i": 40,
+          "query": "DC_0472",
+          "supports": [
+            "DC_0450"
+          ]
+        },
+        {
+          "i": 41,
+          "query": "DC_0473",
+          "supports": [
+            "DC_0469"
+          ]
+        },
+        {
+          "i": 42,
+          "query": "DC_0474",
+          "supports": [
+            "DC_0487"
+          ]
+        },
+        {
+          "i": 43,
+          "query": "DC_0475",
+          "supports": [
+            "DC_0435"
+          ]
+        },
+        {
+          "i": 44,
+          "query": "DC_0476",
+          "supports": [
+            "DC_0482"
+          ]
+        },
+        {
+          "i": 45,
+          "query": "DC_0477",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 46,
+          "query": "DC_0478",
+          "supports": [
+            "DC_0499"
+          ]
+        },
+        {
+          "i": 47,
+          "query": "DC_0480",
+          "supports": [
+            "DC_0433"
+          ]
+        },
+        {
+          "i": 48,
+          "query": "DC_0481",
+          "supports": [
+            "DC_0429"
+          ]
+        },
+        {
+          "i": 49,
+          "query": "DC_0482",
+          "supports": [
+            "DC_0444"
+          ]
+        },
+        {
+          "i": 50,
+          "query": "DC_0483",
+          "supports": [
+            "DC_0456"
+          ]
+        },
+        {
+          "i": 51,
+          "query": "DC_0484",
+          "supports": [
+            "DC_0469"
+          ]
+        },
+        {
+          "i": 52,
+          "query": "DC_0485",
+          "supports": [
+            "DC_0450"
+          ]
+        },
+        {
+          "i": 53,
+          "query": "DC_0486",
+          "supports": [
+            "DC_0475"
+          ]
+        },
+        {
+          "i": 54,
+          "query": "DC_0487",
+          "supports": [
+            "DC_0478"
+          ]
+        },
+        {
+          "i": 55,
+          "query": "DC_0488",
+          "supports": [
+            "DC_0481"
+          ]
+        },
+        {
+          "i": 56,
+          "query": "DC_0489",
+          "supports": [
+            "DC_0492"
+          ]
+        },
+        {
+          "i": 57,
+          "query": "DC_0490",
+          "supports": [
+            "DC_0517"
+          ]
+        },
+        {
+          "i": 58,
+          "query": "DC_0491",
+          "supports": [
+            "DC_0514"
+          ]
+        },
+        {
+          "i": 59,
+          "query": "DC_0492",
+          "supports": [
+            "DC_0488"
+          ]
+        },
+        {
+          "i": 60,
+          "query": "DC_0494",
+          "supports": [
+            "DC_0470"
+          ]
+        },
+        {
+          "i": 61,
+          "query": "DC_0495",
+          "supports": [
+            "DC_0465"
+          ]
+        },
+        {
+          "i": 62,
+          "query": "DC_0496",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 63,
+          "query": "DC_0497",
+          "supports": [
+            "DC_0430"
+          ]
+        },
+        {
+          "i": 64,
+          "query": "DC_0498",
+          "supports": [
+            "DC_0509"
+          ]
+        },
+        {
+          "i": 65,
+          "query": "DC_0499",
+          "supports": [
+            "DC_0431"
+          ]
+        },
+        {
+          "i": 66,
+          "query": "DC_0500",
+          "supports": [
+            "DC_0513"
+          ]
+        },
+        {
+          "i": 67,
+          "query": "DC_0501",
+          "supports": [
+            "DC_0437"
+          ]
+        },
+        {
+          "i": 68,
+          "query": "DC_0502",
+          "supports": [
+            "DC_0492"
+          ]
+        },
+        {
+          "i": 69,
+          "query": "DC_0503",
+          "supports": [
+            "DC_0522"
+          ]
+        },
+        {
+          "i": 70,
+          "query": "DC_0504",
+          "supports": [
+            "DC_0512"
+          ]
+        },
+        {
+          "i": 71,
+          "query": "DC_0505",
+          "supports": [
+            "DC_0535"
+          ]
+        },
+        {
+          "i": 72,
+          "query": "DC_0506",
+          "supports": [
+            "DC_0431"
+          ]
+        },
+        {
+          "i": 73,
+          "query": "DC_0507",
+          "supports": [
+            "DC_0522"
+          ]
+        },
+        {
+          "i": 74,
+          "query": "DC_0508",
+          "supports": [
+            "DC_0480"
+          ]
+        },
+        {
+          "i": 75,
+          "query": "DC_0509",
+          "supports": [
+            "DC_0515"
+          ]
+        },
+        {
+          "i": 76,
+          "query": "DC_0510",
+          "supports": [
+            "DC_0470"
+          ]
+        },
+        {
+          "i": 77,
+          "query": "DC_0511",
+          "supports": [
+            "DC_0453"
+          ]
+        },
+        {
+          "i": 78,
+          "query": "DC_0512",
+          "supports": [
+            "DC_0454"
+          ]
+        },
+        {
+          "i": 79,
+          "query": "DC_0513",
+          "supports": [
+            "DC_0480"
+          ]
+        },
+        {
+          "i": 80,
+          "query": "DC_0514",
+          "supports": [
+            "DC_0470"
+          ]
+        },
+        {
+          "i": 81,
+          "query": "DC_0515",
+          "supports": [
+            "DC_0444"
+          ]
+        },
+        {
+          "i": 82,
+          "query": "DC_0516",
+          "supports": [
+            "DC_0506"
+          ]
+        },
+        {
+          "i": 83,
+          "query": "DC_0517",
+          "supports": [
+            "DC_0471"
+          ]
+        },
+        {
+          "i": 84,
+          "query": "DC_0519",
+          "supports": [
+            "DC_0517"
+          ]
+        },
+        {
+          "i": 85,
+          "query": "DC_0520",
+          "supports": [
+            "DC_0461"
+          ]
+        },
+        {
+          "i": 86,
+          "query": "DC_0521",
+          "supports": [
+            "DC_0454"
+          ]
+        },
+        {
+          "i": 87,
+          "query": "DC_0522",
+          "supports": [
+            "DC_0517"
+          ]
+        },
+        {
+          "i": 88,
+          "query": "DC_0525",
+          "supports": [
+            "DC_0444"
+          ]
+        },
+        {
+          "i": 89,
+          "query": "DC_0526",
+          "supports": [
+            "DC_0474"
+          ]
+        },
+        {
+          "i": 90,
+          "query": "DC_0527",
+          "supports": [
+            "DC_0489"
+          ]
+        },
+        {
+          "i": 91,
+          "query": "DC_0528",
+          "supports": [
+            "DC_0440"
+          ]
+        },
+        {
+          "i": 92,
+          "query": "DC_0529",
+          "supports": [
+            "DC_0535"
+          ]
+        },
+        {
+          "i": 93,
+          "query": "DC_0533",
+          "supports": [
+            "DC_0506"
+          ]
+        },
+        {
+          "i": 94,
+          "query": "DC_0534",
+          "supports": [
+            "DC_0466"
+          ]
+        },
+        {
+          "i": 95,
+          "query": "DC_0535",
+          "supports": [
+            "DC_0446"
+          ]
+        },
+        {
+          "i": 96,
+          "query": "DC_0536",
+          "supports": [
+            "DC_0501"
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "n_queries": 97,
+      "episodes": [
+        {
+          "i": 0,
+          "query": "DC_0429",
+          "supports": [
+            "DC_0471"
+          ]
+        },
+        {
+          "i": 1,
+          "query": "DC_0430",
+          "supports": [
+            "DC_0533"
+          ]
+        },
+        {
+          "i": 2,
+          "query": "DC_0431",
+          "supports": [
+            "DC_0496"
+          ]
+        },
+        {
+          "i": 3,
+          "query": "DC_0432",
+          "supports": [
+            "DC_0443"
+          ]
+        },
+        {
+          "i": 4,
+          "query": "DC_0433",
+          "supports": [
+            "DC_0431"
+          ]
+        },
+        {
+          "i": 5,
+          "query": "DC_0435",
+          "supports": [
+            "DC_0505"
+          ]
+        },
+        {
+          "i": 6,
+          "query": "DC_0436",
+          "supports": [
+            "DC_0438"
+          ]
+        },
+        {
+          "i": 7,
+          "query": "DC_0437",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 8,
+          "query": "DC_0438",
+          "supports": [
+            "DC_0468"
+          ]
+        },
+        {
+          "i": 9,
+          "query": "DC_0439",
+          "supports": [
+            "DC_0445"
+          ]
+        },
+        {
+          "i": 10,
+          "query": "DC_0440",
+          "supports": [
+            "DC_0459"
+          ]
+        },
+        {
+          "i": 11,
+          "query": "DC_0441",
+          "supports": [
+            "DC_0517"
+          ]
+        },
+        {
+          "i": 12,
+          "query": "DC_0443",
+          "supports": [
+            "DC_0467"
+          ]
+        },
+        {
+          "i": 13,
+          "query": "DC_0444",
+          "supports": [
+            "DC_0453"
+          ]
+        },
+        {
+          "i": 14,
+          "query": "DC_0445",
+          "supports": [
+            "DC_0470"
+          ]
+        },
+        {
+          "i": 15,
+          "query": "DC_0446",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 16,
+          "query": "DC_0447",
+          "supports": [
+            "DC_0521"
+          ]
+        },
+        {
+          "i": 17,
+          "query": "DC_0448",
+          "supports": [
+            "DC_0499"
+          ]
+        },
+        {
+          "i": 18,
+          "query": "DC_0449",
+          "supports": [
+            "DC_0454"
+          ]
+        },
+        {
+          "i": 19,
+          "query": "DC_0450",
+          "supports": [
+            "DC_0495"
+          ]
+        },
+        {
+          "i": 20,
+          "query": "DC_0451",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 21,
+          "query": "DC_0452",
+          "supports": [
+            "DC_0429"
+          ]
+        },
+        {
+          "i": 22,
+          "query": "DC_0453",
+          "supports": [
+            "DC_0508"
+          ]
+        },
+        {
+          "i": 23,
+          "query": "DC_0454",
+          "supports": [
+            "DC_0500"
+          ]
+        },
+        {
+          "i": 24,
+          "query": "DC_0455",
+          "supports": [
+            "DC_0486"
+          ]
+        },
+        {
+          "i": 25,
+          "query": "DC_0456",
+          "supports": [
+            "DC_0511"
+          ]
+        },
+        {
+          "i": 26,
+          "query": "DC_0457",
+          "supports": [
+            "DC_0489"
+          ]
+        },
+        {
+          "i": 27,
+          "query": "DC_0458",
+          "supports": [
+            "DC_0451"
+          ]
+        },
+        {
+          "i": 28,
+          "query": "DC_0459",
+          "supports": [
+            "DC_0472"
+          ]
+        },
+        {
+          "i": 29,
+          "query": "DC_0460",
+          "supports": [
+            "DC_0435"
+          ]
+        },
+        {
+          "i": 30,
+          "query": "DC_0461",
+          "supports": [
+            "DC_0435"
+          ]
+        },
+        {
+          "i": 31,
+          "query": "DC_0462",
+          "supports": [
+            "DC_0515"
+          ]
+        },
+        {
+          "i": 32,
+          "query": "DC_0464",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 33,
+          "query": "DC_0465",
+          "supports": [
+            "DC_0527"
+          ]
+        },
+        {
+          "i": 34,
+          "query": "DC_0466",
+          "supports": [
+            "DC_0449"
+          ]
+        },
+        {
+          "i": 35,
+          "query": "DC_0467",
+          "supports": [
+            "DC_0438"
+          ]
+        },
+        {
+          "i": 36,
+          "query": "DC_0468",
+          "supports": [
+            "DC_0456"
+          ]
+        },
+        {
+          "i": 37,
+          "query": "DC_0469",
+          "supports": [
+            "DC_0467"
+          ]
+        },
+        {
+          "i": 38,
+          "query": "DC_0470",
+          "supports": [
+            "DC_0478"
+          ]
+        },
+        {
+          "i": 39,
+          "query": "DC_0471",
+          "supports": [
+            "DC_0536"
+          ]
+        },
+        {
+          "i": 40,
+          "query": "DC_0472",
+          "supports": [
+            "DC_0516"
+          ]
+        },
+        {
+          "i": 41,
+          "query": "DC_0473",
+          "supports": [
+            "DC_0474"
+          ]
+        },
+        {
+          "i": 42,
+          "query": "DC_0474",
+          "supports": [
+            "DC_0437"
+          ]
+        },
+        {
+          "i": 43,
+          "query": "DC_0475",
+          "supports": [
+            "DC_0467"
+          ]
+        },
+        {
+          "i": 44,
+          "query": "DC_0476",
+          "supports": [
+            "DC_0446"
+          ]
+        },
+        {
+          "i": 45,
+          "query": "DC_0477",
+          "supports": [
+            "DC_0453"
+          ]
+        },
+        {
+          "i": 46,
+          "query": "DC_0478",
+          "supports": [
+            "DC_0492"
+          ]
+        },
+        {
+          "i": 47,
+          "query": "DC_0480",
+          "supports": [
+            "DC_0435"
+          ]
+        },
+        {
+          "i": 48,
+          "query": "DC_0481",
+          "supports": [
+            "DC_0527"
+          ]
+        },
+        {
+          "i": 49,
+          "query": "DC_0482",
+          "supports": [
+            "DC_0468"
+          ]
+        },
+        {
+          "i": 50,
+          "query": "DC_0483",
+          "supports": [
+            "DC_0431"
+          ]
+        },
+        {
+          "i": 51,
+          "query": "DC_0484",
+          "supports": [
+            "DC_0468"
+          ]
+        },
+        {
+          "i": 52,
+          "query": "DC_0485",
+          "supports": [
+            "DC_0450"
+          ]
+        },
+        {
+          "i": 53,
+          "query": "DC_0486",
+          "supports": [
+            "DC_0514"
+          ]
+        },
+        {
+          "i": 54,
+          "query": "DC_0487",
+          "supports": [
+            "DC_0469"
+          ]
+        },
+        {
+          "i": 55,
+          "query": "DC_0488",
+          "supports": [
+            "DC_0490"
+          ]
+        },
+        {
+          "i": 56,
+          "query": "DC_0489",
+          "supports": [
+            "DC_0448"
+          ]
+        },
+        {
+          "i": 57,
+          "query": "DC_0490",
+          "supports": [
+            "DC_0481"
+          ]
+        },
+        {
+          "i": 58,
+          "query": "DC_0491",
+          "supports": [
+            "DC_0474"
+          ]
+        },
+        {
+          "i": 59,
+          "query": "DC_0492",
+          "supports": [
+            "DC_0478"
+          ]
+        },
+        {
+          "i": 60,
+          "query": "DC_0494",
+          "supports": [
+            "DC_0491"
+          ]
+        },
+        {
+          "i": 61,
+          "query": "DC_0495",
+          "supports": [
+            "DC_0478"
+          ]
+        },
+        {
+          "i": 62,
+          "query": "DC_0496",
+          "supports": [
+            "DC_0469"
+          ]
+        },
+        {
+          "i": 63,
+          "query": "DC_0497",
+          "supports": [
+            "DC_0489"
+          ]
+        },
+        {
+          "i": 64,
+          "query": "DC_0498",
+          "supports": [
+            "DC_0487"
+          ]
+        },
+        {
+          "i": 65,
+          "query": "DC_0499",
+          "supports": [
+            "DC_0445"
+          ]
+        },
+        {
+          "i": 66,
+          "query": "DC_0500",
+          "supports": [
+            "DC_0437"
+          ]
+        },
+        {
+          "i": 67,
+          "query": "DC_0501",
+          "supports": [
+            "DC_0535"
+          ]
+        },
+        {
+          "i": 68,
+          "query": "DC_0502",
+          "supports": [
+            "DC_0511"
+          ]
+        },
+        {
+          "i": 69,
+          "query": "DC_0503",
+          "supports": [
+            "DC_0512"
+          ]
+        },
+        {
+          "i": 70,
+          "query": "DC_0504",
+          "supports": [
+            "DC_0503"
+          ]
+        },
+        {
+          "i": 71,
+          "query": "DC_0505",
+          "supports": [
+            "DC_0509"
+          ]
+        },
+        {
+          "i": 72,
+          "query": "DC_0506",
+          "supports": [
+            "DC_0473"
+          ]
+        },
+        {
+          "i": 73,
+          "query": "DC_0507",
+          "supports": [
+            "DC_0446"
+          ]
+        },
+        {
+          "i": 74,
+          "query": "DC_0508",
+          "supports": [
+            "DC_0485"
+          ]
+        },
+        {
+          "i": 75,
+          "query": "DC_0509",
+          "supports": [
+            "DC_0495"
+          ]
+        },
+        {
+          "i": 76,
+          "query": "DC_0510",
+          "supports": [
+            "DC_0461"
+          ]
+        },
+        {
+          "i": 77,
+          "query": "DC_0511",
+          "supports": [
+            "DC_0485"
+          ]
+        },
+        {
+          "i": 78,
+          "query": "DC_0512",
+          "supports": [
+            "DC_0433"
+          ]
+        },
+        {
+          "i": 79,
+          "query": "DC_0513",
+          "supports": [
+            "DC_0486"
+          ]
+        },
+        {
+          "i": 80,
+          "query": "DC_0514",
+          "supports": [
+            "DC_0462"
+          ]
+        },
+        {
+          "i": 81,
+          "query": "DC_0515",
+          "supports": [
+            "DC_0458"
+          ]
+        },
+        {
+          "i": 82,
+          "query": "DC_0516",
+          "supports": [
+            "DC_0455"
+          ]
+        },
+        {
+          "i": 83,
+          "query": "DC_0517",
+          "supports": [
+            "DC_0433"
+          ]
+        },
+        {
+          "i": 84,
+          "query": "DC_0519",
+          "supports": [
+            "DC_0464"
+          ]
+        },
+        {
+          "i": 85,
+          "query": "DC_0520",
+          "supports": [
+            "DC_0501"
+          ]
+        },
+        {
+          "i": 86,
+          "query": "DC_0521",
+          "supports": [
+            "DC_0460"
+          ]
+        },
+        {
+          "i": 87,
+          "query": "DC_0522",
+          "supports": [
+            "DC_0465"
+          ]
+        },
+        {
+          "i": 88,
+          "query": "DC_0525",
+          "supports": [
+            "DC_0473"
+          ]
+        },
+        {
+          "i": 89,
+          "query": "DC_0526",
+          "supports": [
+            "DC_0472"
+          ]
+        },
+        {
+          "i": 90,
+          "query": "DC_0527",
+          "supports": [
+            "DC_0506"
+          ]
+        },
+        {
+          "i": 91,
+          "query": "DC_0528",
+          "supports": [
+            "DC_0517"
+          ]
+        },
+        {
+          "i": 92,
+          "query": "DC_0529",
+          "supports": [
+            "DC_0497"
+          ]
+        },
+        {
+          "i": 93,
+          "query": "DC_0533",
+          "supports": [
+            "DC_0441"
+          ]
+        },
+        {
+          "i": 94,
+          "query": "DC_0534",
+          "supports": [
+            "DC_0457"
+          ]
+        },
+        {
+          "i": 95,
+          "query": "DC_0535",
+          "supports": [
+            "DC_0475"
+          ]
+        },
+        {
+          "i": 96,
+          "query": "DC_0536",
+          "supports": [
+            "DC_0519"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "preregistered_utc": "2026-10-26T05:52:00Z",
+  "kind": "addendum F: zero-training anchor on the official weights (does not modify any earlier plan file)",
+  "parent_plan": [
+    "paper2/manifest/p1_plan.json",
+    "paper2/manifest/p1_plan_addendum_n3.json",
+    "paper2/manifest/p1_plan_addendum_b.json",
+    "paper2/manifest/p1_plan_addendum_d.json",
+    "paper2/manifest/p1_plan_addendum_e.json"
+  ],
+  "authorised_by": "user instruction 2026-10-26: \"你觉得哪个合适就做哪个，现在时间还是比较充裕的，严谨些\"; and 2026-10-26: \"那个跑出来之后如果你觉得没啥问题你就自己继续把后续的工作做了，不用询问我\"",
+  "why_this_run": [
+    "The spine of paper 2 says the test-side support budget has a dataset-dependent sign: positive on DeepCrack (six arms) and CrackForest (six arms), non-positive on LCSD (three of four of our H weights descending, one flat).",
+    "Every LCSD weight we own is arm H, which strips DecompNet and PFM. So the LCSD exception is confounded with the recipe: it could be a property of LCSD, or an artefact of our stripped architecture.",
+    "The four official CrackNex LCSD weights were trained by the original authors with the full recipe (614 keys, DecompNet included). Evaluating them on the same k grid needs zero training and separates the two explanations."
+  ],
+  "measured_before_registration": {
+    "official_r50_1shot_at_k1_6k_protocol": {
+      "mean_miou": 62.82,
+      "std": 1.75,
+      "source": "results_official/LCSD/LCSD_resnet50_1shot_63.85/summary.json (already on disk, paper-1 6k protocol, eval-resize 256, 5 eval seeds)"
+    },
+    "official_r50_5shot_at_k5_6k_protocol": {
+      "source": "results_official/LCSD/LCSD_resnet50_5shot_65.17/summary.json (already on disk)"
+    },
+    "our_H_test_side_slope_on_LCSD": {
+      "descending_weights": "3 of 4 (deltas k=10 minus k=1: -0.41 / -1.02 / -0.67)",
+      "flat_weight": "1 of 4 (+0.05)",
+      "note": "recorded in the plan doc section 7.1.5"
+    }
+  },
+  "base_config": {
+    "dataset": "LCSD",
+    "n_class": 2,
+    "backbone": "resnet50",
+    "eval_resize": 256,
+    "num_workers": 0,
+    "eval_seeds": 5,
+    "weights": [
+      "pretrained/LCSD_resnet50_1shot_63.85.pth",
+      "pretrained/LCSD_resnet50_5shot_65.17.pth"
+    ],
+    "note": "resnet101 weights are held back; they are only needed if the resnet50 pair is ambiguous"
+  },
+  "ks": [1, 2, 3, 5, 10],
+  "cost": {
+    "cells_already_on_disk": 2,
+    "cells_to_run": 8,
+    "est_minutes_per_cell": 4,
+    "est_total_minutes": 32
+  },
+  "protocol_caveat_that_must_be_stated": "The official weights carry the full model (DecompNet + PFM + ASPP + SSP, 614 state-dict keys) while every LCSD number we currently report is arm H (321 keys, no DecompNet, no PFM). Therefore the absolute k=1 value will not reproduce H's 56.40, and the two must never be placed in the same column without saying so. What is comparable is the SHAPE of the k curve within each weight.",
+  "decision_rules": {
+    "primary_quantity": "delta = miou(k=10) - miou(k=1) within one weight, unpaired over the 5 eval seeds (Welch-Satterthwaite, same convention as paper 2 section on k=1 vs k=10)",
+    "rule_1_dataset_level": "If BOTH official resnet50 weights have delta < 0 with a 95% CI excluding 0, then the negative test-side slope on LCSD is not an artefact of arm H; report it as a property that survives a recipe change on this dataset.",
+    "rule_2_recipe_level": "If AT LEAST ONE official resnet50 weight has delta > 0 with a 95% CI excluding 0, then the sign is recipe-dependent; the dataset-level sentence must be withdrawn on the spot and restated as recipe-specific, and the spine sentence becomes 'the sign is not stable across recipes either'.",
+    "rule_3_undecidable": "If neither rule fires, report 'no significant test-side slope in the official weights at 5 eval seeds' and say explicitly that this neither confirms nor refutes the H-arm result.",
+    "secondary_descriptive_only": "The official 1-shot vs 5-shot weights are two separate trainings with different training budgets, so their gap at matched k is descriptive, n=1 training seed each, and must be labelled as such; it is not a training-shot effect and must not be combined with the s=1 vs s=5 comparisons.",
+    "what_must_not_be_done": "Do not use these numbers to re-open R1-R9; they are a separate anchor line."
+  },
+  "outputs": {
+    "results_root": "results_official/LCSD/",
+    "new_dirs": "<tag>_k<k> for k in 2,3,10 on both weights, plus <tag>_k1 on the 5-shot weight and <tag>_k5 on the 1-shot weight",
+    "report": "paper2/results/p1/P1_official_anchor.md (generated)"
+  }
+}

@@ -1,0 +1,13 @@
+dataset,rule,clean_k10_seed0,clean_k10_seed1,clean_k10_seed2,erode_heavy_k5_seed0,erode_heavy_k5_seed1,erode_heavy_k5_seed2
+DeepCrack,Pool,85.5798,85.7385,85.8579,84.6,85.3417,85.3285
+DeepCrack,Avg,85.2575,85.6554,85.695,,,
+DeepCrack,Vote,85.1652,85.5893,85.6315,,,
+DeepCrack,Union,85.4233,85.0982,85.2241,,,
+CrackForest,Pool,73.9454,73.6653,73.676,73.5242,73.2355,73.2505
+CrackForest,Avg,73.6131,73.3017,73.226,,,
+CrackForest,Vote,73.469,73.2226,73.1103,,,
+CrackForest,Union,73.7504,73.4421,73.5454,,,
+LCSD,Pool,56.0532,58.972,58.1468,58.09,61.3942,60.2077
+LCSD,Avg,60.0732,63.8644,62.3017,,,
+LCSD,Vote,60.0342,63.4814,62.0822,,,
+LCSD,Union,48.2372,52.297,51.6819,,,

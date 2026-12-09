@@ -1,0 +1,107 @@
+{
+  "preregistered_utc": "2026-10-26T05:24:18Z",
+  "kind": "addendum E (does not modify any earlier plan file)",
+  "parent_plan": [
+    "paper2/manifest/p1_plan.json",
+    "paper2/manifest/p1_plan_addendum_n3.json",
+    "paper2/manifest/p1_plan_addendum_b.json",
+    "paper2/manifest/p1_plan_addendum_d.json"
+  ],
+  "authorised_by": "user instruction 2026-10-26: \"\u4f60\u89c9\u5f97\u54ea\u4e2a\u5408\u9002\u5c31\u505a\u54ea\u4e2a\uff0c\u73b0\u5728\u65f6\u95f4\u8fd8\u662f\u6bd4\u8f83\u5145\u88d5\u7684\uff0c\u4e25\u8c28\u4e9b\"",
+  "measured_before_registration": {
+    "LCSD_n2_k5": {
+      "s1": [
+        56.29,
+        59.2
+      ],
+      "s5": [
+        57.9,
+        58.02
+      ],
+      "delta_mean": 0.22,
+      "pairings": "+1.61 / +1.73 / -1.30 / -1.18",
+      "s1_spread": 2.91,
+      "s5_spread": 0.12,
+      "R8": "FAIL, reported as undecidable at two seeds"
+    }
+  },
+  "base_config": {
+    "episode": 6000,
+    "snapshot": 1000,
+    "crop": 256,
+    "batch": 1,
+    "num_workers": 0,
+    "backbone": "resnet50",
+    "fp16": false,
+    "loss": "CE",
+    "eval_resize": 256,
+    "eval_seeds": 5
+  },
+  "data_roots": {
+    "DeepCrack": "./Datasets_CrackNex/DeepCrack",
+    "CrackForest": "./Datasets_CrackNex/CrackForest",
+    "LCSD": "./Datasets_CrackNex/LCSD"
+  },
+  "ks": [
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "runs": [
+    {
+      "run_id": "SV_LCSD_H_s1_seed2",
+      "stage": "seed-variance",
+      "dataset": "LCSD",
+      "arm": "H",
+      "shot": 1,
+      "seed": 2,
+      "n_class": 2,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "third training seed for the LCSD s=1 arm; turns the 2.91 two-point spread into a three-point range",
+      "extend": null
+    },
+    {
+      "run_id": "SV_LCSD_H_s5_seed2",
+      "stage": "seed-variance",
+      "dataset": "LCSD",
+      "arm": "H",
+      "shot": 5,
+      "seed": 2,
+      "n_class": 2,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "third training seed for the LCSD s=5 arm; keeps the 3x3 pairing table symmetric",
+      "extend": null
+    }
+  ],
+  "decision_rules": {
+    "why_a_third_seed": "The LCSD training-shot effect is undecidable at two seeds because the s=1 arm alone spans 2.91 at k=5. A third s=1 seed is the only way to tell a dataset-level training instability from one high draw; the s=5 seed keeps the pairing table square.",
+    "lcsd_seed_robust": "With 3 s=1 and 3 s=5 seeds the LCSD training-shot effect is called decidable only if the smallest |pairing| at k=5 (all 9 pairings) exceeds the s=1 spread (max - min over 3 seeds). Otherwise report \"undecidable at three seeds\".",
+    "spread_report": "Report max-min and sd of the s=1 arm over 3 seeds, and say explicitly whether seed 2 falls inside [56.29, 59.20]. If the spread collapses below 0.5, report that the earlier 2.91 was a two-point artefact and re-judge R8 with this registered rule only; the test-side slope claim is unaffected either way.",
+    "if_it_stays_wide": "If the third seed lands inside the gap, the s=1 training instability is a property of the dataset at 3 seeds and the paper states it as a range, not a point.",
+    "unchanged": "Configs are replicas of the existing LCSD runs (n_class=2, 6000 episodes, crop 256, same flags); only the training seed changes."
+  },
+  "expected_cost_min": {
+    "SV_LCSD_H_s1_seed2": 50,
+    "SV_LCSD_H_s5_seed2": 100
+  }
+}

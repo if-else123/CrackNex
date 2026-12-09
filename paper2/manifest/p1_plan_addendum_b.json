@@ -1,0 +1,175 @@
+{
+  "preregistered_utc": "2026-10-25T15:03:45Z",
+  "kind": "addendum B (does not modify p1_plan.json or addendum_n3)",
+  "parent_plan": [
+    "paper2/manifest/p1_plan.json",
+    "paper2/manifest/p1_plan_addendum_n3.json"
+  ],
+  "authorised_by": "user instruction 2026-10-25: decide the remaining runs myself and use the night",
+  "measured_before_registration": {
+    "CrackForest_k5": {
+      "s1": [
+        73.83
+      ],
+      "s5": [
+        73.38
+      ],
+      "note": "s=5 below s=1 at every k; s=1 has one seed"
+    },
+    "DeepCrack_k5": {
+      "s1": [
+        85.58,
+        85.78
+      ],
+      "s5": [
+        86.04,
+        86.04
+      ]
+    },
+    "D_s5_cut": "peak reserved 3.895 GiB > 3.6 GiB rule, see p1_plan.json cut_runs",
+    "A_s1_published": "81.46 +/- 0.42 (DeepCrack, 6k, paper Table 1)"
+  },
+  "base_config": {
+    "episode": 6000,
+    "snapshot": 1000,
+    "crop": 256,
+    "batch": 1,
+    "num_workers": 0,
+    "backbone": "resnet50",
+    "fp16": false,
+    "loss": "CE",
+    "eval_resize": 256,
+    "eval_seeds": 5
+  },
+  "data_roots": {
+    "DeepCrack": "./Datasets_CrackNex/DeepCrack",
+    "CrackForest": "./Datasets_CrackNex/CrackForest",
+    "LCSD": "./Datasets_CrackNex/LCSD"
+  },
+  "ks": [
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "runs": [
+    {
+      "run_id": "SV_CrackForest_H_s1_seed1",
+      "stage": "seed-variance",
+      "dataset": "CrackForest",
+      "arm": "H",
+      "shot": 1,
+      "seed": 1,
+      "n_class": 1,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "second training seed for the CrackForest s=1 arm; completes the 2x2 seed pairing against the two existing s=5 seeds"
+    },
+    {
+      "run_id": "EVAL_DeepCrack_A_s1",
+      "stage": "arch-eval-only",
+      "dataset": "DeepCrack",
+      "arm": "A",
+      "shot": 1,
+      "seed": 0,
+      "n_class": 1,
+      "flags": [
+        "--no-decomp",
+        "--no-aspp",
+        "--no-pfm"
+      ],
+      "train": false,
+      "ckpt": "outdir/ablation_6k/DeepCrack/A/seed0/resnet50_1shot_ssp_final.pth",
+      "eval_flags": [
+        "--no-decomp",
+        "--no-aspp",
+        "--no-pfm"
+      ],
+      "note": "existing first-paper weight; gate for the A s=5 training below. k=1 must reproduce 81.46 +/- 0.42"
+    },
+    {
+      "run_id": "P1_DeepCrack_A_s5_seed0",
+      "stage": "arch-control",
+      "dataset": "DeepCrack",
+      "arm": "A",
+      "shot": 5,
+      "seed": 0,
+      "n_class": 1,
+      "flags": [
+        "--no-decomp",
+        "--no-aspp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-aspp",
+        "--no-pfm"
+      ],
+      "note": "substitute architecture control for the D s=5 run cut by the VRAM rule"
+    },
+    {
+      "run_id": "SV_LCSD_H_s1_seed1",
+      "stage": "seed-variance",
+      "dataset": "LCSD",
+      "arm": "H",
+      "shot": 1,
+      "seed": 1,
+      "n_class": 2,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "second training seed for the LCSD s=1 arm; gives the seed spread needed to read the single s=5 run"
+    },
+    {
+      "run_id": "SV_LCSD_H_s5_seed1",
+      "stage": "seed-variance",
+      "dataset": "LCSD",
+      "arm": "H",
+      "shot": 5,
+      "seed": 1,
+      "n_class": 2,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "second training seed for the LCSD s=5 arm; runs only if the clock allows"
+    }
+  ],
+  "decision_rules": {
+    "clarify_crackforest_rule": "The wording \"below BOTH s=1 seed0 values\" in p1_plan_addendum_n3.json meant \"below the s=1 seed0 value in both s=5 runs\". With the s=1 seed1 run added here it becomes stricter and unambiguous: the reversal counts as dataset-linked only if ALL FOUR (s1 x s5) pairings are negative at k=5. This tightening is registered before the new runs start.",
+    "architecture_control_gate": "The A s=5 arm is read only if EVAL_DeepCrack_A_s1 reproduces 81.46 within 0.05 pp at k=1. If it does not, stop the arm and treat the protocol as broken.",
+    "architecture_control_read": "Holds if the s=5 minus s=1 shift at k=5 on A has the same sign as on H. The size is not expected to match (A loses 3.3 pp of absolute accuracy at k=1).",
+    "lcsd_read": "With s=1 {seed0, seed1} and s=5 {seed0}, report the minimum of the two pairings and compare it with the s=1 seed spread; if the gap is smaller than the spread, LCSD is reported as unresolved."
+  },
+  "expected_cost_min": {
+    "SV_CrackForest_H_s1_seed1": 45,
+    "EVAL_DeepCrack_A_s1": 20,
+    "P1_DeepCrack_A_s5_seed0": 75,
+    "SV_LCSD_H_s1_seed1": 50,
+    "SV_LCSD_H_s5_seed1": 100
+  }
+}

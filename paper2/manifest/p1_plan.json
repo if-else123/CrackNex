@@ -1,0 +1,171 @@
+{
+  "preregistered_utc": "2026-10-25T09:44:15Z",
+  "env": {
+    "python": "3.13.7",
+    "torch": "2.10.0+cu126",
+    "cuda": "12.6",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "git": "f1c5f0d"
+  },
+  "base_config": {
+    "episode": 6000,
+    "snapshot": 1000,
+    "crop": 256,
+    "batch": 1,
+    "num_workers": 0,
+    "backbone": "resnet50",
+    "fp16": false,
+    "loss": "CE",
+    "eval_resize": 256,
+    "eval_seeds": 5
+  },
+  "data_roots": {
+    "DeepCrack": "./Datasets_CrackNex/DeepCrack",
+    "CrackForest": "./Datasets_CrackNex/CrackForest",
+    "LCSD": "./Datasets_CrackNex/LCSD"
+  },
+  "ks": [
+    1,
+    2,
+    3,
+    5,
+    10
+  ],
+  "runs": [
+    {
+      "run_id": "SV_DeepCrack_H_s1_seed1",
+      "stage": "seed-variance",
+      "dataset": "DeepCrack",
+      "arm": "H",
+      "shot": 1,
+      "seed": 1,
+      "n_class": 1,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "second training seed for the s=1 arm; with P0-A gives training-seed variance"
+    },
+    {
+      "run_id": "SV_DeepCrack_H_s5_seed1",
+      "stage": "seed-variance",
+      "dataset": "DeepCrack",
+      "arm": "H",
+      "shot": 5,
+      "seed": 1,
+      "n_class": 1,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "second training seed for the s=5 arm; with P0-B gives training-seed variance"
+    },
+    {
+      "run_id": "P1_CrackForest_H_s5_seed0",
+      "stage": "grid",
+      "dataset": "CrackForest",
+      "arm": "H",
+      "shot": 5,
+      "seed": 0,
+      "n_class": 1,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "second dataset for the training-shot axis"
+    },
+    {
+      "run_id": "P1_LCSD_H_s5_seed0",
+      "stage": "grid",
+      "dataset": "LCSD",
+      "arm": "H",
+      "shot": 5,
+      "seed": 0,
+      "n_class": 2,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": true,
+      "ckpt": null,
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "third dataset, native n_class=2 like the first paper; eval still mIOU(3)+cls reset"
+    },
+    {
+      "run_id": "EVAL_LCSD_H_s1",
+      "stage": "grid-eval-only",
+      "dataset": "LCSD",
+      "arm": "H",
+      "shot": 1,
+      "seed": 0,
+      "n_class": 2,
+      "flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "train": false,
+      "ckpt": "outdir/ablation_6k/LCSD/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+      "eval_flags": [
+        "--no-decomp",
+        "--no-pfm"
+      ],
+      "note": "existing first-paper weight; k=1 must reproduce 56.40 +/- 0.90"
+    },
+    {
+      "run_id": "EVAL_DeepCrack_D_s1",
+      "stage": "grid-eval-only",
+      "dataset": "DeepCrack",
+      "arm": "D",
+      "shot": 1,
+      "seed": 0,
+      "n_class": 1,
+      "flags": [],
+      "train": false,
+      "ckpt": "outdir/ablation_6k/DeepCrack/D/seed0/resnet50_1shot_decomp_aspp_pfm_ssp_final.pth",
+      "eval_flags": [],
+      "note": "existing first-paper weight; k=1 must reproduce 84.24 +/- 0.24"
+    }
+  ],
+  "cut_runs": [
+    {
+      "run_id": "P1_DeepCrack_D_s5_seed0",
+      "stage": "grid",
+      "status": "cut-vram",
+      "reason": "pre-flight peak reserved 3.895 GiB > 3.6 GiB rule on a 4.00 GiB card; no crop reduction allowed, so the architecture control is dropped",
+      "measured": {
+        "peak_reserved_gib": 3.895,
+        "iters": 2,
+        "shot": 5,
+        "fp32": true
+      }
+    }
+  ],
+  "decision_rules": {
+    "seed_variance": "Report mean and range over 2 training seeds per arm; a level shift smaller than the seed spread is not reportable.",
+    "architecture_control": "D s=5 at k=5 vs D s=1 at k=5 should move in the same direction as H; if it does not, the claim is H-specific.",
+    "dataset_replication": "CrackForest and LCSD s=5 must show a non-negative shift at k=5; the sign, not the size, is the replication criterion (CrackForest support pool = 11, LCSD val = 40).",
+    "sanity": "Every k=1 eval of an existing first-paper weight must reproduce the published mean within 0.05 pp; deviations are protocol errors, not findings."
+  },
+  "excluded": "No P2 (mask quality) or P3 (fusion rules) runs in this batch; they need new code in paper2/ and are launched separately."
+}

@@ -1,0 +1,144 @@
+{
+  "addendum": "G",
+  "title": "P2 mask-quality axis: support-mask corruption at eval time",
+  "preregistered_utc": "2026-10-26T08:15:00Z",
+  "status_at_registration": "no P2 cell has been run; the only P2 data on disk is the width pilot used to set the levels",
+  "why_this_run": [
+    "Section 7.3 of the plan makes P2 the only axis that can answer RQ3 (does a dirty 5-shot annotation beat a clean 1-shot annotation?), and says the light/heavy levels must be set from the measured crack-width distribution rather than guessed.",
+    "The pilot (paper2/scripts/p2_width_pilot.py) shows the three datasets are not comparable at a fixed erosion radius: at eval resolution (256x256 center crop) CrackForest cracks are 2.00 px wide at the median while DeepCrack and LCSD are 4.39 and 4.00. One pixel of erosion removes 32% of DeepCrack's crack pixels, 31% of LCSD's, but 60% of CrackForest's.",
+    "Therefore the level for each dataset is chosen by the measured surviving-crack fraction, and CrackForest has no usable light-erosion level at all."
+  ],
+  "measured_before_registration": {
+    "eval_resolution": 256,
+    "split": "val (the support pool of this evaluator is the same split the queries come from)",
+    "width_px_median_of_per_image_medians": {"DeepCrack": 4.39, "CrackForest": 2.00, "LCSD": 4.00},
+    "width_px_p90": {"DeepCrack": 8.40, "CrackForest": 4.00, "LCSD": 8.39},
+    "surviving_crack_share_after_erosion": {
+      "r1": {"DeepCrack": 0.68, "CrackForest": 0.40, "LCSD": 0.69},
+      "r2": {"DeepCrack": 0.43, "CrackForest": 0.07, "LCSD": 0.37},
+      "r3": {"DeepCrack": 0.30, "CrackForest": 0.02, "LCSD": 0.22}
+    },
+    "n_images": {"DeepCrack": 532, "CrackForest": 118, "LCSD": 41},
+    "pilot_files": [
+      "paper2/results/p2/width_pilot_DeepCrack_val.json",
+      "paper2/results/p2/width_pilot_CrackForest_val.json",
+      "paper2/results/p2/width_pilot_LCSD_val.json"
+    ],
+    "note_on_lcsd_class": "LCSD val carries only class 2, which is the novel class at n_class=2 / fold=0; the pilot therefore measures class 2."
+  },
+  "levels_decided_from_the_pilot": {
+    "rule": "light = the smallest erosion radius that leaves 0.55-0.75 of the crack pixels; heavy = the smallest radius that leaves 0.30-0.50. If no radius qualifies, the level is omitted for that dataset, never replaced by a guess.",
+    "applied": {
+      "DeepCrack": {"erode_light_r": 1, "erode_heavy_r": 2, "basis": "0.68 / 0.43"},
+      "LCSD": {"erode_light_r": 1, "erode_heavy_r": 2, "basis": "0.69 / 0.37"},
+      "CrackForest": {"erode_light_r": null, "erode_heavy_r": 1, "basis": "0.40 at r1; r2 leaves 0.07, which deletes the annotation rather than corrupting it, and no radius qualifies as light"}
+    },
+    "other_corruptions_keep_a_fixed_parameter_across_datasets": {
+      "dilate": {"light_r": 1, "heavy_r": 2},
+      "jitter": {"light_passes": 1, "heavy_passes": 2, "half_of_boundary_pixels_moved_per_pass": true},
+      "dropout": {"light_blocks": 2, "heavy_blocks": 4, "block_px": 32}
+    }
+  },
+  "protocol": {
+    "weights": "the same H (aspp_ssp) 1-shot seed0 6k checkpoints the P1 grid used, one per dataset; LCSD runs with n_class=2, DeepCrack and CrackForest with n_class=1",
+    "test_k": [1, 2, 5],
+    "eval_seeds": [0, 1, 2, 3, 4],
+    "eval_resize": 256,
+    "num_workers": 0,
+    "corruption_surface": "only the support mask, after binarization and after the center crop; the query mask and the query image are untouched, and no weight is retrained",
+    "rng_isolation": "the perturbation draws from numpy.random.default_rng keyed by (eval_seed, support_image_id, kind, level) and never touches the random module the evaluator uses to draw supports, so a corrupted cell at (k, seed) sees exactly the support images of the clean cell at (k, seed)",
+    "clean_baseline": "taken from P1 (paper2/results/p1/EVAL_*), not re-run"
+  },
+  "cells": [
+    {"dataset": "DeepCrack", "kind": "erode", "level": "light", "k": 1},
+    {"dataset": "DeepCrack", "kind": "erode", "level": "light", "k": 2},
+    {"dataset": "DeepCrack", "kind": "erode", "level": "light", "k": 5},
+    {"dataset": "DeepCrack", "kind": "erode", "level": "heavy", "k": 1},
+    {"dataset": "DeepCrack", "kind": "erode", "level": "heavy", "k": 2},
+    {"dataset": "DeepCrack", "kind": "erode", "level": "heavy", "k": 5},
+    {"dataset": "DeepCrack", "kind": "dilate", "level": "light", "k": 1},
+    {"dataset": "DeepCrack", "kind": "dilate", "level": "light", "k": 2},
+    {"dataset": "DeepCrack", "kind": "dilate", "level": "light", "k": 5},
+    {"dataset": "DeepCrack", "kind": "dilate", "level": "heavy", "k": 1},
+    {"dataset": "DeepCrack", "kind": "dilate", "level": "heavy", "k": 2},
+    {"dataset": "DeepCrack", "kind": "dilate", "level": "heavy", "k": 5},
+    {"dataset": "DeepCrack", "kind": "jitter", "level": "light", "k": 1},
+    {"dataset": "DeepCrack", "kind": "jitter", "level": "light", "k": 2},
+    {"dataset": "DeepCrack", "kind": "jitter", "level": "light", "k": 5},
+    {"dataset": "DeepCrack", "kind": "jitter", "level": "heavy", "k": 1},
+    {"dataset": "DeepCrack", "kind": "jitter", "level": "heavy", "k": 2},
+    {"dataset": "DeepCrack", "kind": "jitter", "level": "heavy", "k": 5},
+    {"dataset": "DeepCrack", "kind": "dropout", "level": "light", "k": 1},
+    {"dataset": "DeepCrack", "kind": "dropout", "level": "light", "k": 2},
+    {"dataset": "DeepCrack", "kind": "dropout", "level": "light", "k": 5},
+    {"dataset": "DeepCrack", "kind": "dropout", "level": "heavy", "k": 1},
+    {"dataset": "DeepCrack", "kind": "dropout", "level": "heavy", "k": 2},
+    {"dataset": "DeepCrack", "kind": "dropout", "level": "heavy", "k": 5},
+
+    {"dataset": "LCSD", "kind": "erode", "level": "light", "k": 1},
+    {"dataset": "LCSD", "kind": "erode", "level": "light", "k": 2},
+    {"dataset": "LCSD", "kind": "erode", "level": "light", "k": 5},
+    {"dataset": "LCSD", "kind": "erode", "level": "heavy", "k": 1},
+    {"dataset": "LCSD", "kind": "erode", "level": "heavy", "k": 2},
+    {"dataset": "LCSD", "kind": "erode", "level": "heavy", "k": 5},
+    {"dataset": "LCSD", "kind": "dilate", "level": "light", "k": 1},
+    {"dataset": "LCSD", "kind": "dilate", "level": "light", "k": 2},
+    {"dataset": "LCSD", "kind": "dilate", "level": "light", "k": 5},
+    {"dataset": "LCSD", "kind": "dilate", "level": "heavy", "k": 1},
+    {"dataset": "LCSD", "kind": "dilate", "level": "heavy", "k": 2},
+    {"dataset": "LCSD", "kind": "dilate", "level": "heavy", "k": 5},
+    {"dataset": "LCSD", "kind": "jitter", "level": "light", "k": 1},
+    {"dataset": "LCSD", "kind": "jitter", "level": "light", "k": 2},
+    {"dataset": "LCSD", "kind": "jitter", "level": "light", "k": 5},
+    {"dataset": "LCSD", "kind": "jitter", "level": "heavy", "k": 1},
+    {"dataset": "LCSD", "kind": "jitter", "level": "heavy", "k": 2},
+    {"dataset": "LCSD", "kind": "jitter", "level": "heavy", "k": 5},
+    {"dataset": "LCSD", "kind": "dropout", "level": "light", "k": 1},
+    {"dataset": "LCSD", "kind": "dropout", "level": "light", "k": 2},
+    {"dataset": "LCSD", "kind": "dropout", "level": "light", "k": 5},
+    {"dataset": "LCSD", "kind": "dropout", "level": "heavy", "k": 1},
+    {"dataset": "LCSD", "kind": "dropout", "level": "heavy", "k": 2},
+    {"dataset": "LCSD", "kind": "dropout", "level": "heavy", "k": 5},
+
+    {"dataset": "CrackForest", "kind": "erode", "level": "heavy", "k": 1},
+    {"dataset": "CrackForest", "kind": "erode", "level": "heavy", "k": 2},
+    {"dataset": "CrackForest", "kind": "erode", "level": "heavy", "k": 5},
+    {"dataset": "CrackForest", "kind": "dilate", "level": "light", "k": 1},
+    {"dataset": "CrackForest", "kind": "dilate", "level": "light", "k": 2},
+    {"dataset": "CrackForest", "kind": "dilate", "level": "light", "k": 5},
+    {"dataset": "CrackForest", "kind": "dilate", "level": "heavy", "k": 1},
+    {"dataset": "CrackForest", "kind": "dilate", "level": "heavy", "k": 2},
+    {"dataset": "CrackForest", "kind": "dilate", "level": "heavy", "k": 5},
+    {"dataset": "CrackForest", "kind": "jitter", "level": "light", "k": 1},
+    {"dataset": "CrackForest", "kind": "jitter", "level": "light", "k": 2},
+    {"dataset": "CrackForest", "kind": "jitter", "level": "light", "k": 5},
+    {"dataset": "CrackForest", "kind": "jitter", "level": "heavy", "k": 1},
+    {"dataset": "CrackForest", "kind": "jitter", "level": "heavy", "k": 2},
+    {"dataset": "CrackForest", "kind": "jitter", "level": "heavy", "k": 5},
+    {"dataset": "CrackForest", "kind": "dropout", "level": "light", "k": 1},
+    {"dataset": "CrackForest", "kind": "dropout", "level": "light", "k": 2},
+    {"dataset": "CrackForest", "kind": "dropout", "level": "light", "k": 5},
+    {"dataset": "CrackForest", "kind": "dropout", "level": "heavy", "k": 1},
+    {"dataset": "CrackForest", "kind": "dropout", "level": "heavy", "k": 2},
+    {"dataset": "CrackForest", "kind": "dropout", "level": "heavy", "k": 5}
+  ],
+  "statistics": {
+    "paired_within_k": "a corrupted cell and the clean cell at the same (dataset, k, eval seed) see identical support images and identical queries, so delta = corrupted minus clean is paired over the 5 eval seeds; interval via statutil.paired_ci (t 0.975, df=4)",
+    "unpaired_across_k": "clean k=1 versus corrupted k=5 is a different support set, so that comparison uses statutil.welch and is reported as an effect size with an interval, never as a paired test",
+    "unit": "mean pooled mIoU over the 5 eval seeds, per cell, matching P1"
+  },
+  "decision_rules": {
+    "rule_1_thinning_hurts": "If erode/heavy is negative with an interval excluding 0 at k=5 on all three datasets, write: 'at five supports, thinning the annotations is worse than a single clean support' and support it with the clean-k1-versus-corrupt-k5 Welch interval. This is the RQ3 result.",
+    "rule_2_fat_helped": "If any (kind, level) is positive with an interval excluding 0, report it plainly as an effect and do not claim annotation noise is uniformly harmful; identify which datasets it holds on.",
+    "rule_3_dose_response": "Within a kind, compare light and heavy at the same k. If the two intervals overlap, report the corruption as a single 'corrupted' condition and drop the dose language.",
+    "rule_4_null": "If no cell clears its interval, write 'undetectable at five eval seeds' and do not convert a point estimate into a claim, in the same way R8/R9 were handled.",
+    "rule_5_no_retune": "The perturbation parameters in levels_decided_from_the_pilot are frozen. If a level turns out degenerate after the run, it is reported as degenerate, not replaced."
+  },
+  "must_be_stated_in_the_paper": [
+    "Perturbation is applied at eval resolution (256) after the center crop, so the same nominal radius removes very different shares of each dataset's annotation; the measured shares are reported next to the levels.",
+    "CrackForest has no light-erosion cell because its annotations are 2 px wide; the absence is a measurement, not a missing run.",
+    "Only the support mask is corrupted. Training on noisy annotations is a different question and stays in Limitations."
+  ],
+  "does_not_reopen": ["R1", "R2", "R3", "R8", "R9"],
+  "estimated_cost": "69 cells x 5 eval seeds, about 3.7 min per cell on the 4 GB GPU, a little under 4.5 h; no training"
+}

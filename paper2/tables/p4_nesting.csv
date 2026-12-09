@@ -1,0 +1,4 @@
+dataset,seeds_used,support_pairs,contained,containment_share,eligible_support_pool,k10_draw_size,chance_share_if_independent,nested_by_construction
+DeepCrack,5,485,42,0.0866,97,10,0.1042,False
+CrackForest,5,55,55,1.0,11,10,1.0,True
+LCSD,1 (seed 0),40,11,0.275,40,10,0.2564,False

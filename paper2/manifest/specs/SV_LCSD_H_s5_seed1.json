@@ -1,0 +1,24 @@
+{
+  "episode": 6000,
+  "snapshot": 1000,
+  "crop": 256,
+  "batch": 1,
+  "num_workers": 0,
+  "backbone": "resnet50",
+  "fp16": false,
+  "loss": "CE",
+  "eval_resize": 256,
+  "eval_seeds": 5,
+  "run_id": "SV_LCSD_H_s5_seed1",
+  "dataset": "LCSD",
+  "data_root": "./Datasets_CrackNex/LCSD",
+  "shot": 5,
+  "seed": 1,
+  "n_class": 2,
+  "flags": [
+    "--no-decomp",
+    "--no-pfm"
+  ],
+  "out_dir": "paper2/outdir/p1/LCSD/SV_LCSD_H_s5_seed1",
+  "note": "second training seed for the LCSD s=5 arm; runs only if the clock allows"
+}

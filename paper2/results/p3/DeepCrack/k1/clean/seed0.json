@@ -1,0 +1,14 @@
+{
+  "weight": "outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+  "dataset": "DeepCrack",
+  "shot": 1,
+  "condition": "clean",
+  "seed": 0,
+  "n_queries": 97,
+  "miou": {
+    "A": 84.8275,
+    "B": 84.8275,
+    "C": 84.8275,
+    "C2": 84.8275
+  }
+}

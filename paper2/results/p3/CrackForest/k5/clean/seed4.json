@@ -1,0 +1,14 @@
+{
+  "weight": "outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+  "dataset": "CrackForest",
+  "shot": 5,
+  "condition": "clean",
+  "seed": 4,
+  "n_queries": 11,
+  "miou": {
+    "A": 73.7305,
+    "B": 73.5595,
+    "C": 73.5639,
+    "C2": 73.7305
+  }
+}

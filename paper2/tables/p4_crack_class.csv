@@ -1,0 +1,16 @@
+dataset,k,rule,n_queries_with_crack_iou,mean_crack_iou_pct
+DeepCrack,1,A,97,68.9268
+DeepCrack,10,A,97,70.0607
+DeepCrack,10,B,97,69.5276
+DeepCrack,10,C,97,69.3121
+DeepCrack,10,C2,97,69.9306
+CrackForest,1,A,11,50.6427
+CrackForest,10,A,11,50.9809
+CrackForest,10,B,11,50.4945
+CrackForest,10,C,11,50.3291
+CrackForest,10,C2,11,50.3618
+LCSD,1,A,40,24.0885
+LCSD,10,A,40,23.6485
+LCSD,10,B,40,28.1363
+LCSD,10,C,40,28.2623
+LCSD,10,C2,40,17.2640

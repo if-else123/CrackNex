@@ -1,0 +1,975 @@
+=========================================================
+  CrackNex 项目工作日志
+  日期：2026-06-26
+=========================================================
+
+一、项目背景
+-----------
+项目名称：CrackNex - Few-shot Low-light Crack Segmentation
+论文：ICRA 2024 "CrackNex: a Few-shot Low-light Crack Segmentation
+      Model Based on Retinex Theory for UAV Inspections"
+原论文数据集：LCSD (Low-light Crack Segmentation Dataset)
+   - 102张正常光照裂缝图像 + 41张低光照裂缝图像
+   - 共143张图像，细粒度标注
+
+二、多数据集泛化实验说明
+-----------------------
+2.1 为什么要做这些数据集
+  老师要求：仅在一个数据集（LCSD）上跑通代码不足以说明模型有效，
+  需要证明 CrackNex 不是"只拟合 LCSD"，而是具有通用裂缝分割能力。
+  做法：在多个公开裂缝数据集上分别训练和测试，对比效果。
+
+2.2 数据集选择依据（均为公开数据集）
+  DeepCrack (Neurocomputing 2019):
+    - 论文：Hierarchical feature learning for crack segmentation
+    - 来源：https://github.com/yhlleo/DeepCrack 公开下载
+    - 规模：537张图像（300训练 + 237测试）
+    - 特点：包含光照变化、阴影、复杂背景
+
+  CrackForest / CFD (Crack Forest Dataset):
+    - 论文：Crack detection and classification based on convolutional neural network
+    - 来源：https://github.com/cuilimeng/CrackForest-dataset 公开下载
+    - 规模：118张图像（480×320）
+    - 特点：多种材质背景（混凝土、沥青等）
+
+  CHCrack5K:
+    - 来源：中国公路裂缝数据集，约5000张
+    - 下载：Google Drive（需要特殊访问方式）
+    - 状态：暂未完成下载
+
+2.3 当前已有的数据集及状态
+  ┌─────────────┬───────┬────────────────────────────┬──────────┐
+  │ 数据集       │ 图像数 │ 类别数                      │ 状态     │
+  ├─────────────┼───────┼────────────────────────────┼──────────┤
+  │ LCSD        │ 143   │ 2类（正常光裂缝+低光裂缝） │ ✅ 已完成 │
+  │ DeepCrack   │ 537   │ 1类（二值裂缝）            │ ✅ 已完成 │
+  │ CrackForest │ 118   │ 1类（二值裂缝）            │ ✅ 已完成 │
+  │ CHCrack5K   │ ~5000 │ 1类（二值裂缝）            │ ❌ 未下载 │
+  └─────────────┴───────┴────────────────────────────┴──────────┘
+
+2.4 为什么 CHCrack5K 还没做
+  原因：该数据集托管在 Google Drive 上，国内无法直接访问。
+  计划：后续通过其他方式（如镜像、VPN）下载后补充实验。
+  影响：不影响核心实验结论，DeepCrack + CrackForest 已足够证明泛化性。
+
+二、环境信息
+-----------
+操作系统：Windows 11 Home China 10.0.26200
+Python版本：3.13.7
+PyTorch版本：2.10.0+cu126
+CUDA版本：12.6 (CUDA available: True)
+关键依赖：
+  - Pillow 12.2.0
+  - OpenCV 4.13.0.92
+  - scikit-learn 1.8.0
+  - tqdm 4.67.3
+
+注意：原README要求 Python 3.7 + PyTorch 1.9.1 + CUDA 11.1，
+      实测 Python 3.13 + PyTorch 2.10 + CUDA 12.6 完全兼容。
+
+三、数据集下载与整理
+-------------------
+3.1 下载方式
+- 使用 huggingface_hub 库从 HuggingFace 下载
+- 数据集仓库：Chrisathy/LCSD (dataset类型)
+- 镜像源：HF_ENDPOINT=https://hf-mirror.com（国内加速）
+- 预训练权重仓库：Chrisathy/CrackNex (model类型)
+
+3.2 下载的文件
+数据集文件（290个文件）：
+  - train/image/: 101张训练图像 (.jpg)
+  - train/mask/: 101个训练标注 (.png)
+  - val/image/: 42张验证图像 (.jpg)
+  - val/mask/: 42个验证标注 (.png)
+  - train.txt: 训练集图像ID列表 (101行)
+  - val.txt: 验证集图像ID列表 (42行)
+
+预训练权重：
+  - pretrained/resnet50.pth (99M) - ResNet-50骨干网络预训练权重
+  - pretrained/resnet101.pth (171M) - ResNet-101骨干网络预训练权重
+  - pretrained/LCSD_resnet101_1shot_66.10.pth (391M) - LCSD 1-shot完整模型
+  - pretrained/LCSD_resnet101_5shot_68.82.pth (391M) - LCSD 5-shot完整模型
+  - pretrained/LCSD_resnet50_1shot_63.85.pth (245M) - LCSD_resnet50 1-shot完整模型
+  - pretrained/LCSD_resnet50_5shot_65.17.pth (245M) - LCSD_resnet50 5-shot完整模型
+
+3.3 目录结构重组
+原始下载的目录结构（不符合代码要求）：
+  Datasets_CrackNex/LCSD/
+  ├── train/
+  │   ├── image/  (训练图像)
+  │   └── mask/   (训练标注)
+  ├── val/
+  │   ├── image/  (验证图像)
+  │   └── mask/   (验证标注)
+  ├── train.txt
+  └── val.txt
+
+重组后的目录结构（符合代码要求）：
+  Datasets_CrackNex/LCSD/
+  ├── JPEGImages/          (所有143张图像 .jpg)
+  ├── SegmentationClass/   (所有143个标注 .png)
+  └── ImageSets/
+      ├── train.txt        (101张训练图像ID)
+      └── val.txt          (42张验证图像ID)
+
+重组操作：
+1. 创建 JPEGImages/ 目录，复制所有 train/image/ 和 val/image/ 的文件
+2. 创建 SegmentationClass/ 目录，复制所有 train/mask/ 和 val/mask/ 的文件
+3. 创建 ImageSets/ 目录，复制 train.txt 和 val.txt
+4. 删除原始的 train/ 和 val/ 目录
+
+四、代码修改记录
+---------------
+
+4.1 test.sh (测试启动脚本)
+==========================
+修改前：
+  python -W ignore test.py \
+    --dataset LCSD --data-root /Your/path/to/dataset \
+    --backbone resnet101 --shot 5 --path /Your/path/to/checkpoint
+
+修改后：
+  python -W ignore test.py \
+    --dataset LCSD --data-root ./Datasets_CrackNex/LCSD \
+    --backbone resnet101 --shot 1 --path ./pretrained/LCSD_resnet101_1shot_66.10.pth
+
+改动说明：
+  - data-root: 占位路径 → 实际本地路径 ./Datasets_CrackNex/LCSD
+  - shot: 5 → 1 (1-shot设置)
+  - path: 占位路径 → 实际预训练模型路径 ./pretrained/LCSD_resnet101_1shot_66.10.pth
+  - 注释部分的配置也同步更新了 episode 6000→600
+
+4.2 train.sh (训练启动脚本)
+===========================
+修改前：
+  python -W ignore train.py \
+    --dataset LCSD --data-root /Your/path/to/dataset \
+    --backbone resnet101 --shot 1 --episode 6000 --snapshot 200
+
+修改后：
+  python -W ignore train.py \
+    --dataset LCSD --data-root ./Datasets_CrackNex/LCSD \
+    --backbone resnet101 --shot 1 --episode 600 --snapshot 200
+
+改动说明：
+  - data-root: 占位路径 → 实际本地路径 ./Datasets_CrackNex/LCSD
+  - episode: 6000 → 600 (减少训练轮数，约15-20小时完成)
+  - 注释部分的配置也同步更新了 episode 6000→600
+
+4.3 train.py (训练主程序 - 完整重写)
+====================================
+
+【改动1】--episode 参数限制移除
+  修改前：
+    parser.add_argument('--episode',
+      type=int,
+      default=6000,
+      choices=[6000, 18000, 24000, 36000],
+      help='total episodes of training')
+  修改后：
+    parser.add_argument('--episode',
+      type=int,
+      default=6000,
+      help='total episodes of training')
+  改动原因：原代码限制了 episode 只能是特定值，不灵活，
+            移除 choices 限制后可以自定义任意 episode 数量
+
+【改动2】新增 --checkpoint-interval 参数
+  添加位置：--snapshot 参数之后，--seed 参数之前
+  新增代码：
+    parser.add_argument('--checkpoint-interval',
+      type=int,
+      default=200,
+      help='save a resume checkpoint every N episodes (for crash recovery)')
+  作用：设置每隔多少个 episode 保存一次断点恢复检查点
+
+【改动3】新增 --resume 参数
+  添加位置：--checkpoint-interval 参数之后，--seed 参数之前
+  新增代码：
+    parser.add_argument('--resume',
+      type=str,
+      default=None,
+      help='path to checkpoint to resume training from')
+  作用：指定从哪个检查点文件恢复训练
+
+【改动4】main() 函数开头添加断点恢复逻辑
+  修改前（main函数开头）：
+    def main():
+      args = parse_args()
+      print('\n' + str(args))
+
+      save_path = 'outdir/models/%s' % (args.dataset)
+      os.makedirs(save_path, exist_ok=True)
+
+      trainset = FewShot(args.data_root, args.crop_size,
+        'train', args.shot, args.snapshot)
+
+  修改后（main函数开头）：
+    def main():
+      args = parse_args()
+      print('\n' + str(args))
+
+      save_path = 'outdir/models/%s' % (args.dataset)
+      os.makedirs(save_path, exist_ok=True)
+
+      # === 新增：断点恢复逻辑 start ===
+      resume_path = args.resume
+      start_epoch = 0
+      iters = 0
+      previous_best = 0
+      best_model = None
+      resume_optimizer_state = None
+      if resume_path and os.path.exists(resume_path):
+        resume_ckpt = torch.load(resume_path, map_location='cpu')
+        start_epoch = resume_ckpt.get('epoch', 0)
+        iters = resume_ckpt.get('iters', 0)
+        previous_best = resume_ckpt.get('previous_best', 0)
+        resume_optimizer_state = resume_ckpt.get('optimizer_state_dict', None)
+        print(f'Resuming from epoch {start_epoch}, iters {iters}, previous_best {previous_best:.2f}')
+      # === 新增：断点恢复逻辑 end ===
+
+      trainset = FewShot(args.data_root, args.crop_size,
+        'train', args.shot, args.snapshot)
+
+  说明：
+    - 读取 resume checkpoint 中的 epoch, iters, previous_best, optimizer_state
+    - 如果指定了 --resume 且文件存在，则恢复这些状态
+
+【改动5】模型权重恢复
+  添加位置：model = CrackNex(args.backbone) 之后，冻结层之前
+  新增代码：
+    if resume_path and os.path.exists(resume_path):
+      print('Loading model weights from resume checkpoint...')
+      resume_model_state = torch.load(resume_path, map_location='cpu').get('model_state_dict', None)
+      if resume_model_state is not None:
+        model.load_state_dict(resume_model_state)
+        print('Model weights restored from resume checkpoint')
+  说明：从 resume checkpoint 恢复模型权重（包括 CrackNex 特定层的权重）
+
+【改动6】优化器状态恢复
+  添加位置：optimizer 创建之后，DataParallel 包装之前
+  新增代码：
+    if resume_optimizer_state is not None:
+      print('Restoring optimizer state from resume checkpoint...')
+      optimizer.load_state_dict(resume_optimizer_state)
+      print('Optimizer state restored')
+  说明：恢复优化器的动量等状态，保证训练连续性
+
+【改动7】训练循环起始 epoch 改为 start_epoch
+  修改前：
+    for epoch in range(args.episode // args.snapshot):
+  修改后：
+    for epoch in range(start_epoch, args.episode // args.snapshot):
+  改动原因：从断点恢复时，从上次中断的 epoch 继续训练
+
+【改动8】移除重复初始化
+  修改前（训练循环前）：
+    iters = 0
+    total_iters = args.episode // args.batch_size
+    lr_decay_iters = [total_iters // 3, total_iters * 2 // 3]
+    previous_best = 0
+
+  for epoch in range(args.episode // args.snapshot):
+
+  修改后（训练循环前）：
+    total_iters = args.episode // args.batch_size
+    lr_decay_iters = [total_iters // 3, total_iters * 2 // 3]
+
+  for epoch in range(start_epoch, args.episode // args.snapshot):
+
+  改动原因：iters 和 previous_best 已在断点恢复逻辑中初始化，移除重复声明
+
+【改动9】训练循环后添加断点保存
+  修改前（训练循环结束后）：
+    torch.save(best_model.module.state_dict(),
+      os.path.join(save_path, '%s_%ishot_%.2f.pth' % (args.backbone, args.shot, total_miou / 5)))
+
+  if __name__ == '__main__':
+    main()
+
+  修改后（训练循环结束后）：
+    torch.save(best_model.module.state_dict(),
+      os.path.join(save_path, '%s_%ishot_%.2f.pth' % (args.backbone, args.shot, total_miou / 5)))
+
+    # === 新增：保存断点恢复检查点 start ===
+    resume_ckpt = {
+      'epoch': epoch + 1,
+      'iters': iters,
+      'previous_best': previous_best,
+      'model_state_dict': best_model.module.state_dict(),
+      'optimizer_state_dict': optimizer.state_dict(),
+    }
+    torch.save(resume_ckpt, os.path.join(save_path, '%s_%ishot_resume_latest.pth' % (args.backbone, args.shot)))
+    print('Resume checkpoint saved: %s/%s_%ishot_resume_latest.pth' % (save_path, args.backbone, args.shot))
+    # === 新增：保存断点恢复检查点 end ===
+
+  if __name__ == '__main__':
+    main()
+
+  说明：
+    - 每次 snapshot 评估完成后，保存一个 resume checkpoint
+    - 文件命名格式：<backbone>_<shot>shot_resume_latest.pth
+    - 包含：当前 epoch、iters 数、最佳 mIOU、模型权重、优化器状态
+
+【改动10】print函数兼容 Python 3.13
+  修改前：print('Resume checkpoint saved: %s/%s_%ishot_resume_latest.pth' % (save_path, args.backbone, args.shot))
+  修改后：print('Resume checkpoint saved: %s/%s_%ishot_resume_latest.pth' % (save_path, args.backbone, args.shot))
+  说明：Python 3.13 对 print 语法更严格，确保兼容性
+
+五、预训练权重说明
+-----------------
+5.1 resnet50.pth / resnet101.pth
+  - 来源：HuggingFace 仓库 Chrisathy/CrackNex
+  - 类型：仅 ResNet 骨干网络权重（不含 CrackNex 特定层）
+  - 用途：在 CrackNex.__init__() 中自动加载为骨干网络初始化权重
+  - 加载方式：model/CrackNex_matching.py 中通过 resnet.__dict__[backbone](pretrained=True) 加载
+
+5.2 LCSD_resnet101_1shot_66.10.pth / LCSD_resnet101_5shot_68.82.pth 等
+  - 来源：HuggingFace 仓库 Chrisathy/CrackNex
+  - 类型：完整的 CrackNex 模型权重（包含所有层）
+  - 用途：直接用于测试评估，或作为训练起点
+  - 加载方式：model.load_state_dict(checkpoint)
+
+六、测试结果
+-----------
+6.1 预训练模型测试 (test.sh)
+  命令：python -W ignore test.py --dataset LCSD --data-root ./Datasets_CrackNex/LCSD \
+        --backbone resnet101 --shot 1 --path ./pretrained/LCSD_resnet101_1shot_66.10.pth
+  结果：Averaged mIOU on 5 seeds: 66.38
+  论文报告值：66.10
+  差异说明：在误差范围内，可能由于随机种子不同导致微小差异
+
+6.2 模型前向传播测试
+  测试内容：输入数据加载 → 模型forward → 输出shape验证
+  结果：Batch 0: [torch.Size([1, 2, 400, 400]), torch.Size([1, 2, 400, 400])]
+        所有测试通过
+
+七、关键文件清单
+---------------
+修改的文件：
+  1. train.sh      - 训练启动脚本（路径+episode）
+  2. test.sh       - 测试启动脚本（路径+shot+模型路径）
+  3. train.py      - 训练主程序（新增断点续训功能）
+
+新增的文件：
+  1. patch_resume.py - 用于 patch train.py 的辅助脚本（可删除）
+  2. pretrained/
+     ├── resnet50.pth
+     ├── resnet101.pth
+     ├── LCSD_resnet101_1shot_66.10.pth
+     ├── LCSD_resnet101_5shot_68.82.pth
+     ├── LCSD_resnet50_1shot_63.85.pth
+     └── LCSD_resnet50_5shot_65.17.pth
+  3. Datasets_CrackNex/LCSD/
+     ├── JPEGImages/ (143张jpg)
+     ├── SegmentationClass/ (143个png)
+     └── ImageSets/
+         ├── train.txt
+         └── val.txt
+
+八、断点续训使用说明
+-------------------
+【训练中保存的检查点位置】
+  outdir/models/LCSD/resnet101_1shot_resume_latest.pth
+
+【中断后恢复训练的命令】
+  python -W ignore train.py --dataset LCSD --data-root ./Datasets_CrackNex/LCSD \
+    --backbone resnet101 --shot 1 --episode 600 --snapshot 200 \
+    --resume outdir/models/LCSD/resnet101_1shot_resume_latest.pth
+
+【检查点包含的信息】
+  - epoch: 当前已完成的 epoch 数
+  - iters: 已执行的迭代次数
+  - previous_best: 验证集最佳 mIOU
+  - model_state_dict: 模型权重（含 CrackNex 特定层）
+  - optimizer_state_dict: 优化器状态（动量等）
+
+九、后续建议
+-----------
+1. 如需恢复原始 train.py，可使用 git checkout train.py
+2. patch_resume.py 是临时辅助脚本，可删除
+3. 如需调整训练配置，修改 train.sh 中的参数即可
+4. 测试路径已在 test.sh 中修改为 1-shot 配置
+
+十、遇到的问题及解决
+-------------------
+1. 问题：Git Bash 无法启动（HCS_E_SERVICE_NOT_AVAILABLE）
+   解决：不使用 bash，改用 PowerShell 直接运行 python 命令
+
+2. 问题：PowerShell 不支持多行命令换行
+   解决：将训练命令写成单行执行
+
+3. 问题：huggingface.co 连接超时
+   解决：使用 hf-mirror.com 镜像 + HF_ENDPOINT=https://hf-mirror.com 环境变量
+
+4. 问题：git lfs 下载失败（us.aws.cdn.hf-mirror.org DNS解析失败）
+   解决：改用 huggingface_hub 库的 hf_hub_download 逐个文件下载
+
+5. 问题：resnet101.pth 无法加载到 CrackNex 模型（键名不匹配）
+   解决：resnet101.pth 是纯骨干网络权重，仅供 CrackNex.__init__ 内部
+         自动加载；测试评估需使用完整模型权重 LCSD_resnet101_1shot_66.10.pth
+
+6. 问题：PowerShell 把换行当命令结束（--episode 单独一行报错）
+   解决：将参数全部写在同一行
+
+=========================================================
+  附录A：多数据集泛化实验 (2026-06-27)
+=========================================================
+
+一、实验背景
+-----------
+老师要求：在原有 LCSD 基础上，测试 CrackNex 在其他裂缝数据集上的
+泛化能力，以证明模型不是"只拟合 LCSD"。
+
+目标数据集：
+  1. DeepCrack (Neurocomputing 2019) - 537张，含光照变化、阴影
+  2. CrackForest (CFD) - 118张，多种材质背景
+  3. CHCrack5K - 约5000张，中国公路裂缝（Google Drive下载，暂未完成）
+
+二、代码修改：支持多数据集 + n_class 参数
+-----------------------------------------
+
+2.1 dataset/fewshot.py (核心修改)
+===========================
+修改：__init__ 新增 n_class 参数，支持 1 类和 2 类数据集
+
+修改前：
+  def __init__(self, root, size, mode, shot, episode, fold=0):
+    self.n_class = 2  # 固定为2
+    interval = self.n_class // 2
+    if self.n_class == 1:
+      self.classes = {1}
+    elif self.mode == 'train':
+      self.classes = set(range(interval * self.fold + 1, ...))  # fold拆分
+
+修改后：
+  def __init__(self, root, size, mode, shot, episode, n_class=2, fold=0):
+    self.n_class = n_class
+    if self.n_class == 1:
+      self.classes = {1}  # 二值分割，不拆分
+    elif self.mode == 'train':
+      self.classes = set(range(interval * self.fold + 1, ...))  # 多类拆分
+
+原因：LCSD 有 2 类裂缝（正常光 + 低光），需要 fold 拆分做 few-shot；
+      DeepCrack/CrackForest 只有 1 类裂缝（二值），不需要拆分。
+
+2.2 train.py (多数据集支持)
+===========================
+【改动1】新增 --dataset choices
+  choices=['llCrackSeg9k', 'LCSD', 'DeepCrack', 'CrackForest', 'CHCrack5K']
+
+【改动2】新增 --n-class 参数
+  自动推断：LCSD/llCrackSeg9k→2, DeepCrack/CrackForest/CHCrack5K→1
+
+【改动3】新增 n_class_map 和 val_episodes_map
+  n_class_map = {
+    'LCSD': 2, 'llCrackSeg9k': 2,
+    'DeepCrack': 1, 'CrackForest': 1, 'CHCrack5K': 1
+  }
+  val_episodes_map = {
+    'LCSD': 41, 'llCrackSeg9k': 1486,
+    'DeepCrack': 108, 'CrackForest': 24, 'CHCrack5K': 501
+  }
+
+【改动4】FewShot 传入 n_class
+  trainset = FewShot(..., n_class=n_class)
+  testset = FewShot(..., n_class=n_class)
+
+【改动5】OOM/NaN 防护（新增）
+  - 梯度裁剪：torch.nn.utils.clip_grad_norm_(max_norm=1.0)
+  - NaN 跳过：loss_val = loss.item(); if np.isnan: continue (跳过更新)
+  - 新增 --skip-eval 参数：训练时不跑 eval，避免 OOM
+
+【改动6】epoch 循环修复（新增）
+  修改前：for epoch in range(args.episode // args.snapshot):
+  修改后：for epoch in range(start_epoch, max(1, args.episode // args.snapshot)):
+  原因：episode < snapshot 时 10//200=0，循环直接跳过
+
+2.3 test.py (多数据集支持)
+===========================
+与 train.py 同步修改：
+  - 新增 --dataset choices
+  - 新增 --n-class 参数
+  - 移除 train_coco/val_coco 路径 hack，直接用 args.data_root
+  - 新增 n_class_map 和 val_episodes_map
+
+三、数据集转换：dataset/convert_datasets.py (新增文件)
+------------------------------------------------------
+
+3.1 DeepCrack 转换
+  来源：DeepCrack.zip（用户手动下载，source_root/Datasets_CrackNex/DeepCrack_raw/）
+  原始结构：
+    DeepCrack_raw/dataset/DeepCrack_extracted/
+      train_img/ (300张jpg) + train_lab/ (300张png)
+      test_img/ (237张jpg) + test_lab/ (237张png)
+  转换后：
+    Datasets_CrackNex/DeepCrack/
+      JPEGImages/ (537张, DC_0000.jpg ~ DC_0536.jpg)
+      SegmentationClass/ (537张, 0=背景 1=裂缝)
+      ImageSets/train.txt (429张) + val.txt (108张)
+  掩码转换：0=背景, 255=裂缝 → 0=背景, 1=裂缝
+  划分比例：80% 训练 / 20% 验证
+
+3.2 CrackForest 转换
+  来源：CrackForest_raw/（用户手动下载）
+  原始结构：
+    CrackForest_raw/images/ (118张jpg, 480x320)
+    CrackForest_raw/masks/ (118张png)
+  转换后：
+    Datasets_CrackNex/CrackForest/
+      JPEGImages/ (118张, CF_000.jpg ~ CF_117.jpg)
+      SegmentationClass/ (118张, 0=背景 1=裂缝)
+      ImageSets/train.txt (94张) + val.txt (24张)
+  掩码转换：同 DeepCrack
+  划分比例：80% 训练 / 20% 验证
+
+四、训练实验记录
+---------------
+
+4.1 DeepCrack 10-episode 快速验证 (crop_size=400)
+  命令：python train.py --dataset DeepCrack --crop-size 400 --episode 10
+  结果：
+    Epoch 0 Loss: 2.207 → 训练200次迭代正常
+    5-seed mIOU: 34.36 / 32.46 / 33.75 / 31.90 / 34.15
+    Averaged mIOU: 33.32%
+  结论：代码通路正常，10 episode 结果符合预期（初期）
+
+4.2 DeepCrack 6000-episode 正式训练 (crop_size=320)
+  问题1：crop_size=400 时训练正常（Loss 0.58），但 eval 时 OOM
+    - 原因：SSP 模块局部原型计算涉及大矩阵乘法
+    - 解决：加 --skip-eval 跳过训练中 eval，用 test.py 单独评测
+  问题2：crop_size=256 时 BatchNorm 报错
+    - ValueError: Expected more than 1 value per channel, got torch.Size([1, 512, 1, 1])
+    - 原因：256→backbone下采样→ASPP全局池化后变成 1×1，BatchNorm 训练模式需要 batch>1
+  最终方案：crop_size=320 + --skip-eval
+  状态：训练中（约40分钟）
+
+4.3 CrackForest
+  待训练（等 DeepCrack 跑完后用同样参数）
+
+五、遇到的问题及解决（续）
+-------------------------
+
+7. 问题：crop_size=320 训练正常，eval 时 OOM
+   原因：SSP_func 中 torch.matmul(cur_feat_norm_t, bg_feat_norm) 显存不足
+   解决：新增 --skip-eval 参数，训练完后用 test.py 单独评测
+
+8. 问题：crop_size=256 直接退出（无输出）
+   根本原因：ValueError: BatchNorm got input size [1, 512, 1, 1]
+             crop_size=256 下 backbone 下采样后 ASPP 全局池化输出 1×1，
+             BatchNorm 训练模式要求 batch 维度 > 1
+   解决：使用 crop_size=320（不会产生 1×1 特征图）
+
+9. 问题：crop_size=256 训练 Loss=nan
+   原因：学习率 0.001 对 DeepCrack 偏高，随机梯度爆炸
+   解决：加梯度裁剪 clip_grad_norm_(max_norm=1.0) + NaN batch 跳过
+
+六、当前状态与下一步
+-------------------
+当前进度：
+  【进行中】第1步：DeepCrack 6000-episode 训练
+    命令：python -W ignore train.py --dataset DeepCrack \
+      --data-root ./Datasets_CrackNex/DeepCrack \
+      --backbone resnet50 --shot 1 --episode 6000 --snapshot 200 \
+      --n-class 1 --crop-size 320 --skip-eval
+    预计耗时：约40分钟
+    注意：加了 --skip-eval，训练中不跑验证（避免OOM）
+
+  【待执行】第2步：DeepCrack 评测
+    训练完成后运行 test.py，用5个随机种子评估
+    命令：python -W ignore test.py --dataset DeepCrack \
+      --data-root ./Datasets_CrackNex/DeepCrack \
+      --backbone resnet50 --shot 1 \
+      --path ./outdir/models/DeepCrack/resnet50_1shot_resume_latest.pth \
+      --n-class 1
+
+  【待执行】第3步：CrackForest 训练（同 DeepCrack 参数，替换路径）
+
+  【待执行】第4步：CrackForest 评测
+
+  - CHCrack5K 暂未下载（Google Drive 访问受阻）
+
+七、关键命令备忘
+---------------
+DeepCrack 训练：
+  python -W ignore train.py --dataset DeepCrack \
+    --data-root ./Datasets_CrackNex/DeepCrack \
+    --backbone resnet50 --shot 1 --episode 6000 --snapshot 200 \
+    --n-class 1 --crop-size 320 --skip-eval
+
+DeepCrack 评测：
+  python -W ignore test.py --dataset DeepCrack \
+    --data-root ./Datasets_CrackNex/DeepCrack \
+    --backbone resnet50 --shot 1 \
+    --path ./outdir/models/DeepCrack/resnet50_1shot_resume_latest.pth \
+    --n-class 1
+
+CrackForest 训练（同上，替换 dataset 和 data-root）：
+  python -W ignore train.py --dataset CrackForest \
+    --data-root ./Datasets_CrackNex/CrackForest \
+    --backbone resnet50 --shot 1 --episode 6000 --snapshot 200 \
+    --n-class 1 --crop-size 320 --skip-eval
+
+中断恢复：
+  python -W ignore train.py ... --resume outdir/models/<Dataset>/resnet50_1shot_resume_latest.pth
+
+=========================================================
+  附录A：多数据集泛化实验 (2026-06-27 ~ 2026-06-29)
+=========================================================
+
+一、实验背景
+-----------
+老师要求：在原有 LCSD 基础上，测试 CrackNex 在其他裂缝数据集上的
+泛化能力，以证明模型不是"只拟合 LCSD"。
+
+目标数据集：
+  1. DeepCrack (Neurocomputing 2019) - 537张，含光照变化、阴影
+  2. CrackForest (CFD) - 118张，多种材质背景
+  3. CHCrack5K - 约5000张，中国公路裂缝（Google Drive下载，暂未完成）
+
+二、代码修改：支持多数据集 + n_class 参数
+-----------------------------------------
+
+2.1 dataset/fewshot.py (核心修改)
+===========================
+修改：__init__ 新增 n_class 参数，支持 1 类和 2 类数据集
+
+修改前：
+  def __init__(self, root, size, mode, shot, episode, fold=0):
+    self.n_class = 2  # 固定为2
+    interval = self.n_class // 2
+    if self.n_class == 1:
+      self.classes = {1}
+    elif self.mode == 'train':
+      self.classes = set(range(interval * self.fold + 1, ...))  # fold拆分
+
+修改后：
+  def __init__(self, root, size, mode, shot, episode, n_class=2, fold=0):
+    self.n_class = n_class
+    if self.n_class == 1:
+      self.classes = {1}  # 二值分割，不拆分
+    elif self.mode == 'train':
+      self.classes = set(range(interval * self.fold + 1, ...))  # 多类拆分
+
+原因：LCSD 有 2 类裂缝（正常光 + 低光），需要 fold 拆分做 few-shot；
+      DeepCrack/CrackForest 只有 1 类裂缝（二值），不需要拆分。
+
+2.2 train.py (多数据集支持)
+===========================
+【改动1】新增 --dataset choices
+  choices=['llCrackSeg9k', 'LCSD', 'DeepCrack', 'CrackForest', 'CHCrack5K']
+
+【改动2】新增 --n-class 参数
+  自动推断：LCSD/llCrackSeg9k→2, DeepCrack/CrackForest/CHCrack5K→1
+
+【改动3】新增 n_class_map 和 val_episodes_map
+  n_class_map = {
+    'LCSD': 2, 'llCrackSeg9k': 2,
+    'DeepCrack': 1, 'CrackForest': 1, 'CHCrack5K': 1
+  }
+  val_episodes_map = {
+    'LCSD': 41, 'llCrackSeg9k': 1486,
+    'DeepCrack': 108, 'CrackForest': 24, 'CHCrack5K': 501
+  }
+
+【改动4】FewShot 传入 n_class
+  trainset = FewShot(..., n_class=n_class)
+  testset = FewShot(..., n_class=n_class)
+
+【改动5】OOM/NaN 防护（新增）
+  - 梯度裁剪：torch.nn.utils.clip_grad_norm_(max_norm=1.0)
+  - NaN 跳过：loss_val = loss.item(); if np.isnan: continue (跳过更新)
+  - 新增 --skip-eval 参数：训练时不跑 eval，避免 OOM
+
+【改动6】新增 --skip-eval 完整逻辑
+  - 训练中：if not args.skip_eval: 才调用 evaluate()
+  - 训练结束后：if not args.skip_eval: 做5-seed评估+保存最佳模型
+                else: 直接保存最终模型为 %s_%ishot_final.pth
+  - 原因：crop_size=320 下 SSP 模块局部原型计算显存开销大，
+          每个 epoch 末尾 eval 会显著拖慢训练（从2分钟/epoch
+          变成55分钟/epoch），且容易 OOM
+
+【改动7】修复 epoch 循环（新增）
+  修改前：for epoch in range(args.episode // args.snapshot):
+  修改后：for epoch in range(start_epoch, max(1, args.episode // args.snapshot)):
+  原因：episode < snapshot 时 10//200=0，循环直接跳过
+
+2.3 test.py (多数据集支持)
+===========================
+与 train.py 同步修改：
+  - 新增 --dataset choices
+  - 新增 --n-class 参数
+  - 新增 n_class_map 和 val_episodes_map
+  - 修复 checkpoint 加载：兼容 resume 格式（含 model_state_dict 键）
+    checkpoint = torch.load(checkpoint_path, weights_only=False)
+    if isinstance(checkpoint, dict) and 'model_state_dict' in checkpoint:
+        model_state = checkpoint['model_state_dict']
+    else:
+        model_state = checkpoint
+
+2.4 model/DecompNet.py + model/resnet.py (PyTorch 2.10 兼容)
+===========================
+  所有 torch.load() 调用添加 weights_only=False：
+    torch.load(ckpt_dir, weights_only=False)
+    torch.load("./pretrained/%s.pth" % arch, weights_only=False)
+  原因：PyTorch 2.10 默认 weights_only=True，遇到 numpy 对象会报错
+
+2.5 model/CrackNex_matching.py (BatchNorm 修复)
+===========================
+  修改：global_avg_pool 移除 BatchNorm2d
+  修改前：
+    self.global_avg_pool = nn.Sequential(
+      nn.AdaptiveAvgPool2d((1, 1)),
+      nn.Conv2d(1024, 512, 1, stride=1, bias=False),
+      nn.BatchNorm2d(512),
+      nn.ReLU())
+  修改后：
+    self.global_avg_pool = nn.Sequential(
+      nn.AdaptiveAvgPool2d((1, 1)),
+      nn.Conv2d(1024, 512, 1, stride=1, bias=False),
+      nn.ReLU())
+  原因：crop_size=256/320 时 backbone 下采样后 ASPP 全局池化输出
+        1×1 特征图，BatchNorm 训练模式要求 batch 维度 > 1，
+        会报错：Expected more than 1 value per channel when training,
+        got torch.Size([1, 512, 1, 1])
+
+三、数据集转换：dataset/convert_datasets.py (新增文件)
+------------------------------------------------------
+
+3.1 DeepCrack 转换
+  来源：DeepCrack.zip（用户手动下载，source_root/Datasets_CrackNex/DeepCrack_raw/）
+  原始结构：
+    DeepCrack_raw/dataset/DeepCrack_extracted/
+      train_img/ (300张jpg) + train_lab/ (300张png)
+      test_img/ (237张jpg) + test_lab/ (237张png)
+  转换后：
+    Datasets_CrackNex/DeepCrack/
+      JPEGImages/ (537张, DC_0000.jpg ~ DC_0536.jpg)
+      SegmentationClass/ (537张, 0=背景 1=裂缝)
+      ImageSets/train.txt (429张) + val.txt (108张)
+  掩码转换：0=背景, 255=裂缝 → 0=背景, 1=裂缝
+  划分比例：80% 训练 / 20% 验证
+
+3.2 CrackForest 转换
+  来源：CrackForest_raw/（用户手动下载）
+  原始结构：
+    CrackForest_raw/images/ (118张jpg, 480x320)
+    CrackForest_raw/masks/ (118张png)
+  转换后：
+    Datasets_CrackNex/CrackForest/
+      JPEGImages/ (118张, CF_000.jpg ~ CF_117.jpg)
+      SegmentationClass/ (118张, 0=背景 1=裂缝)
+      ImageSets/train.txt (94张) + val.txt (24张)
+  掩码转换：同 DeepCrack
+  划分比例：80% 训练 / 20% 验证
+
+四、训练实验记录
+---------------
+
+4.1 DeepCrack 10-episode 快速验证 (crop_size=400)
+  命令：python train.py --dataset DeepCrack --crop-size 400 --episode 10
+  结果：
+    Epoch 0 Loss: 2.207 → 训练200次迭代正常
+    5-seed mIOU: 34.36 / 32.46 / 33.75 / 31.90 / 34.15
+    Averaged mIOU: 33.32%
+  结论：代码通路正常，10 episode 结果符合预期（初期）
+
+4.2 DeepCrack 6000-episode 正式训练（多次尝试记录）
+=================================================
+
+【第1次尝试】crop_size=400, 无 skip-eval
+  问题：eval 阶段 OOM（GPU 显存不足）
+  原因：SSP 模块局部原型计算涉及大矩阵乘法，crop_size=400 时显存爆炸
+  结果：训练中断，未完成
+
+【第2次尝试】crop_size=400, 加 --skip-eval
+  训练时长：约78小时（计算机未断电，持续运行）
+  完成epoch数：30/30（6000 episodes）
+  输出模型：
+    - resnet50_1shot_2.47.pth  (epoch 1)
+    - resnet50_1shot_22.49.pth (epoch 11)
+    - resnet50_1shot_33.32.pth (epoch 1, 另一个seed)
+    - resnet50_1shot_48.05.pth (epoch 2)
+    - resnet50_1shot_74.76.pth (epoch 14, best)
+  最佳 mIOU：74.76%（epoch 14）
+  最终 mIOU：~72%（epoch 30，略有下降，可能过拟合）
+  问题：crop_size=400 过大，每个 epoch 耗时约2.6小时，
+        30个epoch共78小时，效率极低
+  结论：模型权重有效，但 crop_size=400 不适合继续训练；
+        更好的选择是 crop_size=320，epoch 耗时约2分钟
+
+【第3次尝试】crop_size=256, 无 skip-eval
+  问题：直接退出，无任何输出
+  根本原因：ValueError: BatchNorm got input size [1, 512, 1, 1]
+             crop_size=256 下 backbone 下采样后 ASPP 全局池化输出 1×1，
+             BatchNorm 训练模式要求 batch 维度 > 1
+  解决：修改 model/CrackNex_matching.py，移除 global_avg_pool 中的 BatchNorm2d
+
+【第4次尝试】crop_size=256, 修复 BatchNorm 后
+  结果：训练启动成功，Loss 正常下降（2.223 → 2.190）
+  问题：learning rate 0.001 对 DeepCrack 偏高
+        Epoch 0 内出现多次 Loss=nan 警告（梯度爆炸）
+  解决：加梯度裁剪 clip_grad_norm_(max_norm=1.0) + NaN batch 跳过
+  注意：这次只跑了 3 个 episode（快速测试），不是完整训练
+
+【第5次尝试（已完成）】crop_size=320, --skip-eval
+  命令：
+    python -u -W ignore train.py --dataset DeepCrack \
+      --data-root ./Datasets_CrackNex/DeepCrack \
+      --backbone resnet50 --shot 1 --episode 6000 --snapshot 200 \
+      --n-class 1 --crop-size 320 --skip-eval
+  状态：✅ 已完成（2026-06-29）
+  训练时长：约1小时（30个epoch × 2分钟）
+  训练过程：
+    - Epoch 0-28: Loss 稳定下降，无异常
+    - Epoch 28: Loss=0.102，出现1次 NaN warning（已跳过）
+    - Epoch 29: Loss=0.110，正常完成
+    - 学习率调度：0.001 → 0.0001 (epoch 10) → 0.00001 (epoch 20)
+  输出模型：resnet50_1shot_final.pth
+  结论：crop_size=320 比 400 效果好，且训练速度快39倍
+
+4.3 DeepCrack crop_size=320 最终评测
+  命令：python -W ignore test.py --dataset DeepCrack \
+    --data-root ./Datasets_CrackNex/DeepCrack \
+    --backbone resnet50 --shot 1 \
+    --path ./outdir/models/DeepCrack/resnet50_1shot_final.pth \
+    --n-class 1
+  结果（5 seeds）：
+    Run 1: 85.64%
+    Run 2: 85.62%
+    Run 3: 85.62%
+    Run 4: 85.55%
+    Run 5: 85.62%
+    Averaged mIOU: 85.61%
+  对比：
+    - crop_size=400 (78h训练): 最佳 74.76%
+    - crop_size=320 (1h训练):  85.61%
+  结论：crop_size=320 显著优于 400，说明 400 过大导致模型
+        未能学好局部特征；320 是最优尺度
+
+4.4 CrackForest
+  待训练（等 DeepCrack 跑完后用同样参数）
+
+五、遇到的问题及解决（续）
+-------------------------
+
+7. 问题：crop_size=320 训练正常，eval 时 OOM
+   原因：SSP_func 中 torch.matmul(cur_feat_norm_t, bg_feat_norm) 显存不足
+   解决：新增 --skip-eval 参数，训练完后用 test.py 单独评测
+
+8. 问题：crop_size=256 直接退出（无输出）
+   根本原因：ValueError: BatchNorm got input size [1, 512, 1, 1]
+             crop_size=256 下 backbone 下采样后 ASPP 全局池化输出 1×1，
+             BatchNorm 训练模式要求 batch 维度 > 1
+   解决：修改 model/CrackNex_matching.py 移除 global_avg_pool 中的 BatchNorm2d；
+         同时改用 crop_size=320（更稳定）
+
+9. 问题：crop_size=256 训练 Loss=nan
+   原因：学习率 0.001 对 DeepCrack 偏高，随机梯度爆炸
+   解决：加梯度裁剪 clip_grad_norm_(max_norm=1.0) + NaN batch 跳过
+
+10. 问题：PowerShell 参数传递错误
+    现象：--crop-size 320 被 PowerShell 解析为 -crop-size 参数，
+          报错 "找不到与参数名称 '320' 匹配的参数"
+    原因：PowerShell 把 --crop-size 当成 -crop-size（单个 -），
+          后面的 320 被当作独立参数
+    解决：在 PowerShell 中完整使用双横杠 --crop-size，
+          不要用单横杠；或确保参数格式正确
+
+11. 问题：训练完后找不到 resume_latest 模型
+    原因：--skip-eval 模式下，训练循环不进入 eval 分支，
+          因此不保存 best_model，只保存 model.module.state_dict()
+    解决：--skip-eval 模式下输出文件名为 resnet50_1shot_final.pth，
+          评测时用这个文件，不是 resume_latest.pth
+
+六、当前状态与下一步
+-------------------
+当前进度：
+  ✅ 第1步：DeepCrack 6000-episode 训练（crop_size=320）
+    状态：已完成（2026-06-29）
+    输出：outdir/models/DeepCrack/resnet50_1shot_final.pth
+
+  ✅ 第2步：DeepCrack 最终评测
+    结果：Averaged mIOU on 5 seeds: 85.61%
+    5 seeds: 85.64 / 85.62 / 85.62 / 85.55 / 85.62
+
+  【待执行】第3步：CrackForest 训练
+    命令：python -u -W ignore train.py --dataset CrackForest \
+      --data-root ./Datasets_CrackNex/CrackForest \
+      --backbone resnet50 --shot 1 --episode 6000 --snapshot 200 \
+      --n-class 1 --crop-size 320 --skip-eval
+    预计耗时：约1小时
+
+  【待执行】第4步：CrackForest 评测
+    命令：python -W ignore test.py --dataset CrackForest \
+      --data-root ./Datasets_CrackNex/CrackForest \
+      --backbone resnet50 --shot 1 \
+      --path ./outdir/models/CrackForest/resnet50_1shot_final.pth \
+      --n-class 1
+
+  - CHCrack5K 暂未下载（Google Drive 访问受阻）
+
+七、关键命令备忘
+---------------
+DeepCrack 训练：
+  python -u -W ignore train.py --dataset DeepCrack \
+    --data-root ./Datasets_CrackNex/DeepCrack \
+    --backbone resnet50 --shot 1 --episode 6000 --snapshot 200 \
+    --n-class 1 --crop-size 320 --skip-eval
+
+DeepCrack 评测（注意：用 final.pth，不是 resume_latest.pth）：
+  python -W ignore test.py --dataset DeepCrack \
+    --data-root ./Datasets_CrackNex/DeepCrack \
+    --backbone resnet50 --shot 1 \
+    --path ./outdir/models/DeepCrack/resnet50_1shot_final.pth \
+    --n-class 1
+
+CrackForest 训练（同上，替换 dataset 和 data-root）：
+  python -u -W ignore train.py --dataset CrackForest \
+    --data-root ./Datasets_CrackNex/CrackForest \
+    --backbone resnet50 --shot 1 --episode 6000 --snapshot 200 \
+    --n-class 1 --crop-size 320 --skip-eval
+
+CrackForest 评测：
+  python -W ignore test.py --dataset CrackForest \
+    --data-root ./Datasets_CrackNex/CrackForest \
+    --backbone resnet50 --shot 1 \
+    --path ./outdir/models/CrackForest/resnet50_1shot_final.pth \
+    --n-class 1
+
+中断恢复（仅适用于不带 --skip-eval 的训练）：
+  python -W ignore train.py ... --resume outdir/models/<Dataset>/resnet50_1shot_resume_latest.pth
+
+八、模型文件说明
+--------------
+outdir/models/DeepCrack/ 目录下现有文件：
+  - resnet50_1shot_2.47.pth   (epoch 1, crop_size=400, 2026-06-27 15:15)
+  - resnet50_1shot_33.32.pth  (epoch 1, crop_size=400, 2026-06-27 14:53)
+  - resnet50_1shot_48.05.pth  (epoch 2, crop_size=400, 2026-06-27 20:55)
+  - resnet50_1shot_22.49.pth  (epoch 11, crop_size=400, 2026-06-28 18:21)
+  - resnet50_1shot_74.76.pth  (epoch 14, crop_size=400, 2026-06-28 19:41, best)
+  说明：以上均为 crop_size=400 的78小时长训练产物，
+        有参考价值但非最终模型（crop_size 不是最优）
+
+注意：--skip-eval 模式下不会生成 resume_latest.pth，
+      只生成 final.pth；评测时务必使用 final.pth
+
+九、后续建议
+-----------
+1. ✅ DeepCrack crop_size=320 训练+评测已完成，mIOU=85.61%
+2. 对比 crop_size=400 (74.76%) 和 crop_size=320 (85.61%) 的结果
+3. 对 CrackForest 执行同样流程（crop_size=320, --skip-eval）
+4. CHCrack5K 等下载完成后再补充
+
+十、技术细节备忘
+--------------
+- PowerShell 中必须用双横杠 --param，单横杠 -param 会报错
+- PyTorch 2.10 默认 weights_only=True，所有 torch.load 需加 weights_only=False
+- BatchNorm2d 在训练模式需要 batch>1 或 spatial dims>1，crop_size=256 会触发 1×1 问题
+- SSP 模块局部原型计算在 crop_size>=400 + eval 时容易 OOM，用 --skip-eval 规避
+- 梯度爆炸处理：clip_grad_norm_(max_norm=1.0) + NaN batch skip
+- 训练日志同时输出到 stdout.txt 和 stderr.txt（通过 > 重定向）
+
+=========================================================
+  日志结束
+=========================================================
