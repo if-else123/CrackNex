@@ -66,6 +66,9 @@ def parse_args():
                    help='stored summary.json whose rule-A seed value must be reproduced')
     p.add_argument('--p5-ledger', type=str, default='',
                    help='matching P5 ledger for the per-query IoU cross-check')
+    p.add_argument('--no-filter', action='store_true',
+                   help='P10 unfiltered-sensitivity arm: keep every released image '
+                        'instead of applying the 2048-pixel small-object filter')
     p.add_argument('--eval-seed', type=int, default=0)
     p.add_argument('--base-seed', type=int, default=0)
     p.add_argument('--rules', type=str, default='A',
@@ -120,6 +123,7 @@ def main():
 
     n_class = N_CLASS[args.dataset]
     testset = FewShot(args.data_root, None, 'val', args.shot,
+                      apply_filter=not args.no_filter,
                       VAL_EPISODES[args.dataset], n_class=n_class,
                       eval_resize=args.eval_resize)
     if kind is not None:

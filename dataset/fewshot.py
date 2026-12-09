@@ -38,7 +38,7 @@ class FewShot(Dataset):
 	"""
 
 	def __init__(self, root, size, mode, shot, episode, n_class=2, fold=0,
-	             eval_resize=None, eval_pad_value=255):
+	             eval_resize=None, eval_pad_value=255, apply_filter=True):
 		super(FewShot, self).__init__()
 		self.size = size
 		self.mode = mode
@@ -46,6 +46,7 @@ class FewShot(Dataset):
 		self.shot = shot
 		self.episode = episode
 		self.n_class = n_class
+		self.apply_filter = apply_filter
 		# Eval-side resizing: when set (positive int), both train and val inputs are
 		# center-cropped (or center-padded) to this square size *before* normalization.
 		# This decouples eval resolution from the train-time crop size so that
@@ -74,7 +75,8 @@ class FewShot(Dataset):
 		with open(os.path.join(self.id_path, '%s.txt' % mode), 'r') as f:
 			self.ids = f.read().splitlines()
 
-		self._filter_ids()
+		if self.apply_filter:
+			self._filter_ids()  # P10 unfiltered arm sets apply_filter=False
 		self.cls_to_ids = self._map_cls_to_cls()
 
 	def __getitem__(self, item):
