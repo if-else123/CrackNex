@@ -1,0 +1,5 @@
+warm-up passes discarded: 5
+  pass: native 2182.2 ms  extra 5380.8 ms  (n=97)
+  pass: native 2183.5 ms  extra 5381.8 ms  (n=97)
+  pass: native 2184.4 ms  extra 5377.8 ms  (n=97)
+  pass: native 2187.3 ms  extra 5377.4 ms  (n=97)
