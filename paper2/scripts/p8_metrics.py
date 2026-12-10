@@ -123,8 +123,8 @@ def main():
 
     n_class = N_CLASS[args.dataset]
     testset = FewShot(args.data_root, None, 'val', args.shot,
-                      apply_filter=not args.no_filter,
                       VAL_EPISODES[args.dataset], n_class=n_class,
+                      apply_filter=not args.no_filter,
                       eval_resize=args.eval_resize)
     if kind is not None:
         p2_hook.install(kind, level, args.dataset,

@@ -86,16 +86,28 @@ def main():
     for ds in ('DeepCrack', 'CrackForest', 'LCSD'):
         # ---- B32-a unfiltered sensitivity: k=1 and k=10, no 2048 filter ----
         for shot in (1, 10):
+            tag = 'k%d_unfiltered' % shot
+            save = os.path.join('paper2', 'results', 'p10', ds, tag)
+            if os.path.exists(os.path.join(save, 'metrics.json')):
+                print('SKIP (already done): %s/%s' % (ds, tag), flush=True)
+                log.append({'cell': '%s/%s' % (ds, tag), 'rc': 0, 'note': 'skipped, already done'})
+                continue
             rc, save = run(ds, shot, RULES, './Datasets_CrackNex/%s' % ds,
-                           'clean', 'k%d_unfiltered' % shot,
+                           'clean', tag,
                            ['--no-filter'])
-            log.append({'cell': '%s/k%d_unfiltered' % (ds, shot), 'rc': rc,
+            log.append({'cell': '%s/%s' % (ds, tag), 'rc': rc,
                         'note': 'no 2048 filter'})
         # ---- B32-b official split: DeepCrack only (LCSD/CF have no official split) ----
         if ds == 'DeepCrack':
             for shot in (1, 10):
+                tag = 'k%d_official' % shot
+                save = os.path.join('paper2', 'results', 'p10', ds, tag)
+                if os.path.exists(os.path.join(save, 'metrics.json')):
+                    print('SKIP (already done): %s/%s' % (ds, tag), flush=True)
+                    log.append({'cell': '%s/%s' % (ds, tag), 'rc': 0, 'note': 'skipped, already done'})
+                    continue
                 rc, save = run(ds, shot, RULES,
-                               OFFICIAL_ROOT[ds], 'clean', 'k%d_official' % shot, [])
+                               OFFICIAL_ROOT[ds], 'clean', tag, [])
                 log.append({'cell': '%s/k%d_official' % (ds, shot), 'rc': rc,
                             'note': 'official test split, filtered'})
 

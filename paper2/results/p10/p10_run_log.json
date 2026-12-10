@@ -1,0 +1,47 @@
+[
+ {
+  "cell": "DeepCrack/official_test_build",
+  "rc": 0,
+  "n_images": 237
+ },
+ {
+  "cell": "DeepCrack/k1_unfiltered",
+  "rc": 0,
+  "note": "no 2048 filter"
+ },
+ {
+  "cell": "DeepCrack/k10_unfiltered",
+  "rc": 0,
+  "note": "no 2048 filter"
+ },
+ {
+  "cell": "DeepCrack/k1_official",
+  "rc": 0,
+  "note": "official test split, filtered"
+ },
+ {
+  "cell": "DeepCrack/k10_official",
+  "rc": 0,
+  "note": "official test split, filtered"
+ },
+ {
+  "cell": "CrackForest/k1_unfiltered",
+  "rc": 0,
+  "note": "no 2048 filter"
+ },
+ {
+  "cell": "CrackForest/k10_unfiltered",
+  "rc": 0,
+  "note": "no 2048 filter"
+ },
+ {
+  "cell": "LCSD/k1_unfiltered",
+  "rc": 0,
+  "note": "no 2048 filter"
+ },
+ {
+  "cell": "LCSD/k10_unfiltered",
+  "rc": 0,
+  "note": "no 2048 filter"
+ }
+]
