@@ -37,3 +37,6 @@
 
 ## git
 - 跑前已提交备份；origin 永不 push。
+
+## 12-11 追加：脚本与包内表不一致（用户连续只读复查抓出）
+- 我把 p9_geometry/p10_protocols 的 tex 用 heredoc 内联写（不经脚本），导致**重跑脚本会生成退化版**（geometry caption `k=10` 纯文本 vs 包内 `$k{=}10$` 数学模式；protocols caption 丢 `$+0.10$`/`$-0.20$` 正负号）。处置：新建 `paper2/scripts/p10_tables.py`（含 load_p9/tbl_p9_geometry/load_p10/tbl_p10_protocols/num/PROVENANCE），统一用数学模式 `$k{=}10$`、`$+0.10$`/`$-0.20$`，provenance 用规范 `Section~\ref{sec:provenance}`，并把两个表首行注释从错误的 `p4_tables.py` 改为 `p10_tables.py`。
