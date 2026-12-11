@@ -38,5 +38,16 @@
 ## git
 - 跑前已提交备份；origin 永不 push。
 
+## 12-11 追加 2：测试残留打进导师包（用户只读复查抓出）
+- 我做 P10 表隔离编译烟测时留下的 `_mintest_p10.tex`（只 \input p10 表的独立预览壳）+ 同批 .aux/.log/.pdf 留在 `latex_ci/` 根目录。`_package_review.py` 第 137 行无差别收集根目录所有 .tex，所以 `_mintest_p10.tex` 被打进包内 `latex/`（.pdf/.aux/.log 因后缀不在白名单未进包）。**它无害但脏**：老师解包会看到正文根本不引用的孤立文件。
+- 处置：① 删 4 个 `_mintest_p10.*` 残留 + 包内残留；② `_package_review.py` 收集逻辑加 `if name.startswith("_"): continue`（跳过 `_` 开头临时文件）；③ `_package_review.py` 门禁加"包内无 `_` 开头杂散 .tex/.aux/.log/.pdf"检查（`stray` 非空即 SystemExit）。
+- **教训**：`_final_check.py` 全绿没拦住这个残留，因为它查的是"表/图引用完整性"，不查"根目录有无未被引用的杂散 .tex"——又一个门禁盲区。凡做隔离编译烟测，烟测壳必须用 `_` 前缀（已加过滤）且跑完即删。
+
+
 ## 12-11 追加：脚本与包内表不一致（用户连续只读复查抓出）
-- 我把 p9_geometry/p10_protocols 的 tex 用 heredoc 内联写（不经脚本），导致**重跑脚本会生成退化版**（geometry caption `k=10` 纯文本 vs 包内 `$k{=}10$` 数学模式；protocols caption 丢 `$+0.10$`/`$-0.20$` 正负号）。处置：新建 `paper2/scripts/p10_tables.py`（含 load_p9/tbl_p9_geometry/load_p10/tbl_p10_protocols/num/PROVENANCE），统一用数学模式 `$k{=}10$`、`$+0.10$`/`$-0.20$`，provenance 用规范 `Section~\ref{sec:provenance}`，并把两个表首行注释从错误的 `p4_tables.py` 改为 `p10_tables.py`。
+- 我把 p9_geometry/p10_protocols 的 tex 用 heredoc 内联写（不经脚本），导致**重跑脚本会生成退化版**（geometry caption `k=10` 纯文本 vs 包内 `$k{=}10$` 数学模式；protocols caption 丢 `$+0.10$`/`$-0.20$` 正负号）。处置：新建 `paper2/scripts/p10_tables.py`（含 load_p9/tbl_p9_geometry/load_p10/tbl_p10_protocols/num/PROVENANCE），统一用数学模式 `$k{=}10$`、`$+0.10$`/`$-0.20$`，provenance 用规范 `Section~ef{sec:provenance}`，并把两个表首行注释从错误的 `p4_tables.py` 改为 `p10_tables.py`。
+
+## 12-11 追加 2：测试残留打进导师包（用户只读复查抓出）
+- 我做 P10 表隔离编译烟测时留下的 `_mintest_p10.tex`（只 \input p10 表的独立预览壳）+ 同批 .aux/.log/.pdf 留在 `latex_ci/` 根目录。`_package_review.py` 无差别收集根目录所有 .tex，所以 `_mintest_p10.tex` 被打进包内 `latex/`（.pdf/.aux/.log 因后缀不在白名单未进包）。**它无害但脏**：老师解包会看到正文根本不引用的孤立文件。
+- 处置：① 删 4 个 `_mintest_p10.*` 残留 + 包内残留；② `_package_review.py` 收集逻辑加 `if name.startswith("_"): continue`（跳过 `_` 开头临时文件）；③ 门禁加"包内无 `_` 开头杂散 .tex/.aux/.log/.pdf"检查。
+- **教训**：`_final_check.py` 全绿没拦住这个残留，因为它查的是"表/图引用完整性"，不查"根目录有无未被引用的杂散 .tex"——又一个门禁盲区。凡做隔离编译烟测，烟测壳必须用 `_` 前缀（已加过滤）且跑完即删。
