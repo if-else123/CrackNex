@@ -78,7 +78,24 @@ def parse_args():
                    help='clean, or <kind>_<level> from the P2 addendum G grid')
     p.add_argument('--limit', type=int, default=0,
                    help='evaluate only the first N queries (smoke test)')
+    # 2026-12-15 (CI evaluation 2026-12-14, B-class item 14): the fusion result
+    # was measured on H only. Re-running it on A (SSP only) and D (all four
+    # modules) checks whether "Avg/Vote beat Pool, Union trails" is a property
+    # of the fusion rule or an artefact of the weak H configuration. Default H
+    # keeps every earlier invocation bit-identical.
+    p.add_argument('--config', type=str, default='H', choices=['A', 'H', 'D'],
+                   help='module flags of the checkpoint being evaluated: '
+                        'A = SSP only, H = SSP+ASPP (default), D = all four')
     return p.parse_args()
+
+
+# module flags per configuration, matching the ablation variants of the
+# companion paper (A = SSP only; H = SSP + ASPP; D = Decomp + PFM + SSP + ASPP)
+CONFIG_FLAGS = {
+    'A': dict(use_decomp=False, use_aspp=False, use_pfm=False, use_ssp=True),
+    'H': dict(use_decomp=False, use_aspp=True, use_pfm=False, use_ssp=True),
+    'D': dict(use_decomp=True, use_aspp=True, use_pfm=True, use_ssp=True),
+}
 
 
 def split_condition(cond):
@@ -110,8 +127,7 @@ def main():
                             pin_memory=True, num_workers=args.num_workers,
                             drop_last=False)
 
-    model = CrackNex(args.backbone, use_decomp=False, use_aspp=True,
-                     use_pfm=False, use_ssp=True)
+    model = CrackNex(args.backbone, **CONFIG_FLAGS[args.config])
     ckpt = torch.load(args.path, weights_only=False)
     model.load_state_dict(ckpt['model_state_dict']
                           if isinstance(ckpt, dict) and 'model_state_dict' in ckpt
@@ -190,8 +206,11 @@ def main():
         'condition': args.condition, 'corruption': [kind, level],
         'backbone': args.backbone, 'n_class': n_class,
         'eval_resize': args.eval_resize, 'num_workers': args.num_workers,
-        'flags': {'no_decomp': True, 'no_aspp': False, 'no_pfm': True,
-                  'no_ssp': False},
+        'config': args.config,
+        'flags': {'no_decomp': not CONFIG_FLAGS[args.config]['use_decomp'],
+                  'no_aspp': not CONFIG_FLAGS[args.config]['use_aspp'],
+                  'no_pfm': not CONFIG_FLAGS[args.config]['use_pfm'],
+                  'no_ssp': not CONFIG_FLAGS[args.config]['use_ssp']},
         'seeds': list(range(5)),
         'per_seed_miou': {r: [round(x, 4) for x in per_rule[r]] for r in RULES},
         'mean_miou': {r: round(sum(per_rule[r]) / len(per_rule[r]), 4)

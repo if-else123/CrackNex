@@ -1,0 +1,77 @@
+{
+  "weight": "outdir/ablation_6k/LCSD/decomp_aspp_pfm_ssp/seed0/resnet50_1shot_decomp_aspp_pfm_ssp_final.pth",
+  "dataset": "LCSD",
+  "shot": 10,
+  "condition": "clean",
+  "corruption": [
+    null,
+    null
+  ],
+  "backbone": "resnet50",
+  "n_class": 2,
+  "eval_resize": 256,
+  "num_workers": 0,
+  "config": "D",
+  "flags": {
+    "no_decomp": false,
+    "no_aspp": false,
+    "no_pfm": false,
+    "no_ssp": false
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_seed_miou": {
+    "A": [
+      60.8844,
+      60.7243,
+      60.8715,
+      60.8808,
+      60.7833
+    ],
+    "B": [
+      64.0252,
+      63.8915,
+      64.0663,
+      64.2122,
+      63.8755
+    ],
+    "C": [
+      63.7116,
+      63.9214,
+      63.8039,
+      64.1507,
+      63.8073
+    ],
+    "C2": [
+      55.1486,
+      55.0187,
+      55.7676,
+      55.6314,
+      55.5504
+    ]
+  },
+  "mean_miou": {
+    "A": 60.8289,
+    "B": 64.0141,
+    "C": 63.879,
+    "C2": 55.4233
+  },
+  "std_miou": {
+    "A": 0.0642,
+    "B": 0.1235,
+    "C": 0.1513,
+    "C2": 0.2888
+  },
+  "rules": {
+    "A": "native pooled prototype (one call, all k supports)",
+    "B": "mean of per-support softmax maps",
+    "C": "per-support majority vote, ties to background",
+    "C2": "per-support OR (secondary)"
+  },
+  "command": "paper2/scripts/p3_fusion_eval.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --shot 10 --seed 0 --config D --path outdir/ablation_6k/LCSD/decomp_aspp_pfm_ssp/seed0/resnet50_1shot_decomp_aspp_pfm_ssp_final.pth --savepath paper2/results/p14_b/LCSD/D/k10 --num-workers 0"
+}
