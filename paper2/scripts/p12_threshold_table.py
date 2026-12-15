@@ -50,7 +50,10 @@ def main():
         'native rule (Pool), at $k{=}10$ on the filtered queries. The evaluation '
         'binarises with argmax, which for the two-class score is the same as a 0.5 '
         'threshold on the crack probability; this sweep replaces it with explicit '
-        'thresholds and reports the crack-class IoU, precision and recall. On LCSD the '
+        'thresholds and reports the pooled (micro) crack-class IoU, computed from the '
+        'summed crack-pixel true positives, false positives and false negatives, with '
+        'precision and recall; this is not the mean of the per-query crack-class IoU '
+        'of Table~' + BS + 'ref{tab:crack_class}. On LCSD the '
         'crack-class IoU rises monotonically from '
         + '%.2f at 0.3 to %.2f at 0.7' % (cell('LCSD', 0.3, 'crack_iou'),
                                           cell('LCSD', 0.7, 'crack_iou'))

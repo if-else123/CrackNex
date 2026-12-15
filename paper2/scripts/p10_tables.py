@@ -103,25 +103,23 @@ def tbl_p10_protocols(cells):
         rows.append('%s & unfiltered & %d & %s & %d & %s %s%s' % (
             ds, nq(ds, 'k1_unfiltered'), num(a(ds, 'k1_unfiltered')),
             nq(ds, 'k10_unfiltered'), num(a(ds, 'k10_unfiltered')), BS, BS))
-    rows.append('DeepCrack & official test split & %d & %s & %d & %s %s%s' % (
-        nq('DeepCrack', 'k1_official'), num(a('DeepCrack', 'k1_official')),
-        nq('DeepCrack', 'k10_official'), num(a('DeepCrack', 'k10_official')),
-        BS, BS))
 
     cap = (
-        'Two data-protocol controls on the audited H one-shot seed-0 weight, rule '
-        'Pool. The unfiltered rows disable the 2048-pixel small-object filter, so the '
-        'query set grows to every released image (DeepCrack 97 to 108, CrackForest 11 '
-        'to 24, LCSD 40 to 41); the single-draw endpoint stays positive on DeepCrack '
-        'and CrackForest with and without the filter, and on LCSD it moves from '
-        '$+0.10$ filtered to $-0.20$ unfiltered, a swing of under half a point. The '
-        'official-split row scores the same weight on the official DeepCrack test '
-        'split -- 237 released test images, of which 10 fall below the 2048-pixel '
-        'filter and 227 are scored, the same filter the main grid uses -- instead of '
-        'the local seed-42 re-split, and scores higher, so the local re-split costs a '
-        'fraction of a point rather than inflating the result. CrackForest and LCSD '
-        'have no official train/test split to compare against. Single-draw '
-        'descriptives, not added to any Holm family. ' + PROVENANCE)
+        'Unfiltered sensitivity of the audited H one-shot seed-0 weight, rule Pool. '
+        'Disabling the 2048-pixel small-object filter grows the query set to every '
+        'released image (DeepCrack 97 to 108, CrackForest 11 to 24, LCSD 40 to 41) and '
+        'also admits small objects into the support pool, so query set and support pool '
+        'move together and this is not a clean single-variable control. The single-draw '
+        'endpoint stays positive on DeepCrack and CrackForest with and without the '
+        'filter; on LCSD it flips sign, from $+0.10$ filtered to $-0.20$ unfiltered. '
+        'That flip is a change of at most half a point on a single draw with no '
+        'interval, so the filtered LCSD sign is not stable under this one perturbation. '
+        'An official-split comparison was run and is deliberately omitted here: the '
+        'local DeepCrack pool is an 80/20 re-split of the official train and test sets, '
+        'so most official test images were seen in training and scoring the same weight '
+        'on the official test set would not isolate the effect of the re-split. '
+        'CrackForest and LCSD have no official train/test split to compare against. '
+        'Single-draw descriptives, not added to any Holm family. ' + PROVENANCE)
     tex = (
         '%% Table: data-protocol controls. ' + PROVENANCE + '\n'
         + BS + 'begin{table*}[!t]\n' + BS + 'centering' + BS + 'small\n'
