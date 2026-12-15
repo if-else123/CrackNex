@@ -1,0 +1,14 @@
+{
+ "weight": "outdir/ablation_6k/LCSD/ssp/seed0/resnet50_1shot_ssp_final.pth",
+ "dataset": "LCSD",
+ "shot": 10,
+ "condition": "clean",
+ "seed": 3,
+ "n_queries": 2,
+ "miou": {
+  "A": 66.5679,
+  "B": 67.4477,
+  "C": 67.2596,
+  "C2": 56.9448
+ }
+}

@@ -1,0 +1,404 @@
+{
+ "phase": "p8",
+ "dataset": "CrackForest",
+ "shot": 5,
+ "condition": "clean",
+ "corruption": [
+  null,
+  null
+ ],
+ "rules": [
+  "A"
+ ],
+ "weight": "paper2/outdir/p1/CrackForest/SV_CrackForest_H_s1_seed1/resnet50_1shot_aspp_ssp_final.pth",
+ "backbone": "resnet50",
+ "n_class": 1,
+ "eval_resize": 256,
+ "num_workers": 0,
+ "flags": {
+  "no_decomp": true,
+  "no_aspp": false,
+  "no_pfm": true,
+  "no_ssp": false
+ },
+ "base_seed": 0,
+ "eval_seed": 0,
+ "n_queries": 11,
+ "aggregate_miou_pct": {
+  "A": 73.5691
+ },
+ "per_query_mean_miou_pct": {
+  "A": 74.0964
+ },
+ "crack_class_micro": {
+  "A": {
+   "precision": 0.6189,
+   "recall": 0.7111,
+   "f1": 0.6618,
+   "tp": 15998,
+   "fp": 9851,
+   "fn": 6498,
+   "predicted_crack_px": 25849,
+   "gt_crack_px": 22496
+  }
+ },
+ "control": {
+  "stored": null,
+  "recomputed": 73.5691,
+  "abs_diff": null,
+  "tol": 0.011,
+  "pass": false,
+  "source": ""
+ },
+ "p5_row_check": {
+  "source": "",
+  "rows_compared": 0,
+  "max_abs_diff": null,
+  "worst_query": null,
+  "tol": 0.0002,
+  "pass": false,
+  "skipped": "no --p5-ledger given"
+ },
+ "cost": {
+  "queries_scored": 11,
+  "native_forward_total_s": 5.178,
+  "per_support_forward_total_s": 0.0,
+  "per_support_forward_calls": 0,
+  "ms_per_native_forward": 470.7,
+  "ms_per_per_support_forward": null,
+  "k": 5,
+  "rule_forwards": {
+   "A": 1
+  }
+ },
+ "queries": [
+  {
+   "i": 0,
+   "query": "CF_094",
+   "supports": [
+    [
+     "CF_109"
+    ],
+    [
+     "CF_095"
+    ],
+    [
+     "CF_104"
+    ],
+    [
+     "CF_111"
+    ],
+    [
+     "CF_103"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 4349,
+   "iou_crack_A": 0.4439,
+   "iou_mean_A": 0.6941,
+   "pred_crack_px_A": 4704,
+   "tp_A": 2783,
+   "precision_A": 0.5916,
+   "recall_A": 0.6399
+  },
+  {
+   "i": 1,
+   "query": "CF_095",
+   "supports": [
+    [
+     "CF_103"
+    ],
+    [
+     "CF_112"
+    ],
+    [
+     "CF_109"
+    ],
+    [
+     "CF_104"
+    ],
+    [
+     "CF_096"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1404,
+   "iou_crack_A": 0.4065,
+   "iou_mean_A": 0.6931,
+   "pred_crack_px_A": 1710,
+   "tp_A": 900,
+   "precision_A": 0.5263,
+   "recall_A": 0.641
+  },
+  {
+   "i": 2,
+   "query": "CF_096",
+   "supports": [
+    [
+     "CF_103"
+    ],
+    [
+     "CF_098"
+    ],
+    [
+     "CF_095"
+    ],
+    [
+     "CF_111"
+    ],
+    [
+     "CF_104"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1802,
+   "iou_crack_A": 0.5493,
+   "iou_mean_A": 0.7651,
+   "pred_crack_px_A": 2392,
+   "tp_A": 1487,
+   "precision_A": 0.6217,
+   "recall_A": 0.8252
+  },
+  {
+   "i": 3,
+   "query": "CF_098",
+   "supports": [
+    [
+     "CF_103"
+    ],
+    [
+     "CF_095"
+    ],
+    [
+     "CF_096"
+    ],
+    [
+     "CF_113"
+    ],
+    [
+     "CF_112"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1389,
+   "iou_crack_A": 0.632,
+   "iou_mean_A": 0.8107,
+   "pred_crack_px_A": 1604,
+   "tp_A": 1159,
+   "precision_A": 0.7226,
+   "recall_A": 0.8344
+  },
+  {
+   "i": 4,
+   "query": "CF_102",
+   "supports": [
+    [
+     "CF_111"
+    ],
+    [
+     "CF_113"
+    ],
+    [
+     "CF_095"
+    ],
+    [
+     "CF_098"
+    ],
+    [
+     "CF_104"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1075,
+   "iou_crack_A": 0.4182,
+   "iou_mean_A": 0.7011,
+   "pred_crack_px_A": 1455,
+   "tp_A": 746,
+   "precision_A": 0.5127,
+   "recall_A": 0.694
+  },
+  {
+   "i": 5,
+   "query": "CF_103",
+   "supports": [
+    [
+     "CF_113"
+    ],
+    [
+     "CF_098"
+    ],
+    [
+     "CF_112"
+    ],
+    [
+     "CF_102"
+    ],
+    [
+     "CF_109"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1593,
+   "iou_crack_A": 0.5815,
+   "iou_mean_A": 0.7833,
+   "pred_crack_px_A": 1989,
+   "tp_A": 1317,
+   "precision_A": 0.6621,
+   "recall_A": 0.8267
+  },
+  {
+   "i": 6,
+   "query": "CF_104",
+   "supports": [
+    [
+     "CF_094"
+    ],
+    [
+     "CF_113"
+    ],
+    [
+     "CF_095"
+    ],
+    [
+     "CF_096"
+    ],
+    [
+     "CF_112"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 3476,
+   "iou_crack_A": 0.5156,
+   "iou_mean_A": 0.7408,
+   "pred_crack_px_A": 3264,
+   "tp_A": 2293,
+   "precision_A": 0.7025,
+   "recall_A": 0.6597
+  },
+  {
+   "i": 7,
+   "query": "CF_109",
+   "supports": [
+    [
+     "CF_094"
+    ],
+    [
+     "CF_112"
+    ],
+    [
+     "CF_104"
+    ],
+    [
+     "CF_096"
+    ],
+    [
+     "CF_113"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 969,
+   "iou_crack_A": 0.4652,
+   "iou_mean_A": 0.7262,
+   "pred_crack_px_A": 1302,
+   "tp_A": 721,
+   "precision_A": 0.5538,
+   "recall_A": 0.7441
+  },
+  {
+   "i": 8,
+   "query": "CF_111",
+   "supports": [
+    [
+     "CF_095"
+    ],
+    [
+     "CF_102"
+    ],
+    [
+     "CF_103"
+    ],
+    [
+     "CF_096"
+    ],
+    [
+     "CF_098"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1315,
+   "iou_crack_A": 0.5795,
+   "iou_mean_A": 0.784,
+   "pred_crack_px_A": 1457,
+   "tp_A": 1017,
+   "precision_A": 0.698,
+   "recall_A": 0.7734
+  },
+  {
+   "i": 9,
+   "query": "CF_112",
+   "supports": [
+    [
+     "CF_095"
+    ],
+    [
+     "CF_096"
+    ],
+    [
+     "CF_109"
+    ],
+    [
+     "CF_104"
+    ],
+    [
+     "CF_103"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1598,
+   "iou_crack_A": 0.5126,
+   "iou_mean_A": 0.7458,
+   "pred_crack_px_A": 2557,
+   "tp_A": 1408,
+   "precision_A": 0.5506,
+   "recall_A": 0.8811
+  },
+  {
+   "i": 10,
+   "query": "CF_113",
+   "supports": [
+    [
+     "CF_102"
+    ],
+    [
+     "CF_112"
+    ],
+    [
+     "CF_103"
+    ],
+    [
+     "CF_109"
+    ],
+    [
+     "CF_094"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 3526,
+   "iou_crack_A": 0.4539,
+   "iou_mean_A": 0.7064,
+   "pred_crack_px_A": 3415,
+   "tp_A": 2167,
+   "precision_A": 0.6346,
+   "recall_A": 0.6146
+  }
+ ],
+ "env": {
+  "python": "3.13.7",
+  "torch": "2.10.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "peak_reserved_gib": 0.812,
+  "wall_s": 7.2
+ },
+ "command": "paper2/scripts/p8_metrics.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --shot 5 --rules A --condition clean --path paper2/outdir/p1/CrackForest/SV_CrackForest_H_s1_seed1/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p9/CrackForest/k5_clean_seed1 --tol 0.011 --num-workers 0"
+}

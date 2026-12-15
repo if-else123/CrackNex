@@ -1,0 +1,666 @@
+{
+ "phase": "p5",
+ "dataset": "LCSD",
+ "shot": 1,
+ "condition": "dropout_heavy",
+ "corruption": [
+  "dropout",
+  "heavy"
+ ],
+ "rules": [
+  "A"
+ ],
+ "weight": "outdir/ablation_6k/LCSD/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+ "backbone": "resnet50",
+ "n_class": 2,
+ "eval_resize": 256,
+ "num_workers": 0,
+ "flags": {
+  "no_decomp": true,
+  "no_aspp": false,
+  "no_pfm": true,
+  "no_ssp": false
+ },
+ "base_seed": 0,
+ "eval_seed": 0,
+ "n_queries": 40,
+ "aggregate_miou_pct": {
+  "A": 55.8613
+ },
+ "per_query_mean_miou_pct": {
+  "A": 55.903
+ },
+ "control": {
+  "stored": 55.8613,
+  "recomputed": 55.8613,
+  "abs_diff": 0.0,
+  "tol": 0.011,
+  "pass": true,
+  "source": "paper2/results/p2/LCSD/dropout_heavy/k1/summary.json"
+ },
+ "selection_rule": "worst / median / best by rule A crack IoU among scored queries with a non-empty ground-truth crack",
+ "selected": {
+  "LCSD_0270": {
+   "role": "worst",
+   "rank": 1,
+   "n_candidates": 40
+  },
+  "LCSD_0238": {
+   "role": "median",
+   "rank": 21,
+   "n_candidates": 40
+  },
+  "LCSD_0250": {
+   "role": "best",
+   "rank": 40,
+   "n_candidates": 40
+  }
+ },
+ "panels": [
+  "paper2/results/p5/LCSD/k1_dropout_heavy/panels/LCSD_0270_k1_dropout_heavy.png",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/panels/LCSD_0238_k1_dropout_heavy.png",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/panels/LCSD_0250_k1_dropout_heavy.png",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/supports/LCSD_0262_s0_dropout_heavy.png",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/supports/LCSD_0251_s0_dropout_heavy.png",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/supports/LCSD_0261_s0_dropout_heavy.png",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/supports/LCSD_0267_s0_dropout_heavy.png",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/supports/LCSD_0284_s0_dropout_heavy.png",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/supports/LCSD_0269_s0_dropout_heavy.png"
+ ],
+ "tiles": [
+  "paper2/results/p5/LCSD/k1_dropout_heavy/tiles/LCSD_0270_k1_dropout_heavy.npz",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/tiles/LCSD_0238_k1_dropout_heavy.npz",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/tiles/LCSD_0250_k1_dropout_heavy.npz",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/tiles/support_LCSD_0227_k1_dropout_heavy.npz",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/tiles/support_LCSD_0229_k1_dropout_heavy.npz",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/tiles/support_LCSD_0230_k1_dropout_heavy.npz",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/tiles/support_LCSD_0231_k1_dropout_heavy.npz",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/tiles/support_LCSD_0232_k1_dropout_heavy.npz",
+  "paper2/results/p5/LCSD/k1_dropout_heavy/tiles/support_LCSD_0234_k1_dropout_heavy.npz"
+ ],
+ "queries": [
+  {
+   "i": 0,
+   "query": "LCSD_0227",
+   "supports": [
+    [
+     "LCSD_0262"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2926,
+   "support_ids": [
+    "LCSD_0262"
+   ],
+   "support_crack_px": [
+    1751
+   ],
+   "support_crack_px_clean": [
+    1751
+   ],
+   "iou_crack_A": 0.2643,
+   "iou_mean_A": 0.577
+  },
+  {
+   "i": 1,
+   "query": "LCSD_0229",
+   "supports": [
+    [
+     "LCSD_0251"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2159,
+   "support_ids": [
+    "LCSD_0251"
+   ],
+   "support_crack_px": [
+    1773
+   ],
+   "support_crack_px_clean": [
+    2047
+   ],
+   "iou_crack_A": 0.3016,
+   "iou_mean_A": 0.6122
+  },
+  {
+   "i": 2,
+   "query": "LCSD_0230",
+   "supports": [
+    [
+     "LCSD_0261"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2786,
+   "support_ids": [
+    "LCSD_0261"
+   ],
+   "support_crack_px": [
+    863
+   ],
+   "support_crack_px_clean": [
+    1206
+   ],
+   "iou_crack_A": 0.1574,
+   "iou_mean_A": 0.4598
+  },
+  {
+   "i": 3,
+   "query": "LCSD_0231",
+   "supports": [
+    [
+     "LCSD_0267"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 1325,
+   "support_ids": [
+    "LCSD_0267"
+   ],
+   "support_crack_px": [
+    2302
+   ],
+   "support_crack_px_clean": [
+    2345
+   ],
+   "iou_crack_A": 0.2816,
+   "iou_mean_A": 0.6145
+  },
+  {
+   "i": 4,
+   "query": "LCSD_0232",
+   "supports": [
+    [
+     "LCSD_0284"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 5645,
+   "support_ids": [
+    "LCSD_0284"
+   ],
+   "support_crack_px": [
+    4646
+   ],
+   "support_crack_px_clean": [
+    4646
+   ],
+   "iou_crack_A": 0.235,
+   "iou_mean_A": 0.5029
+  },
+  {
+   "i": 5,
+   "query": "LCSD_0234",
+   "supports": [
+    [
+     "LCSD_0269"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 1844,
+   "support_ids": [
+    "LCSD_0269"
+   ],
+   "support_crack_px": [
+    3330
+   ],
+   "support_crack_px_clean": [
+    3377
+   ],
+   "iou_crack_A": 0.1955,
+   "iou_mean_A": 0.5384
+  },
+  {
+   "i": 6,
+   "query": "LCSD_0235",
+   "supports": [
+    [
+     "LCSD_0253"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 4463,
+   "iou_crack_A": 0.5491,
+   "iou_mean_A": 0.7461
+  },
+  {
+   "i": 7,
+   "query": "LCSD_0236",
+   "supports": [
+    [
+     "LCSD_0235"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2963,
+   "iou_crack_A": 0.3317,
+   "iou_mean_A": 0.6324
+  },
+  {
+   "i": 8,
+   "query": "LCSD_0238",
+   "supports": [
+    [
+     "LCSD_0271"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2006,
+   "iou_crack_A": 0.2342,
+   "iou_mean_A": 0.5656
+  },
+  {
+   "i": 9,
+   "query": "LCSD_0241",
+   "supports": [
+    [
+     "LCSD_0254"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2602,
+   "iou_crack_A": 0.2126,
+   "iou_mean_A": 0.5353
+  },
+  {
+   "i": 10,
+   "query": "LCSD_0243",
+   "supports": [
+    [
+     "LCSD_0232"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 3994,
+   "iou_crack_A": 0.2762,
+   "iou_mean_A": 0.5531
+  },
+  {
+   "i": 11,
+   "query": "LCSD_0244",
+   "supports": [
+    [
+     "LCSD_0267"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 4341,
+   "iou_crack_A": 0.3794,
+   "iou_mean_A": 0.6354
+  },
+  {
+   "i": 12,
+   "query": "LCSD_0245",
+   "supports": [
+    [
+     "LCSD_0257"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 5058,
+   "iou_crack_A": 0.2479,
+   "iou_mean_A": 0.4973
+  },
+  {
+   "i": 13,
+   "query": "LCSD_0246",
+   "supports": [
+    [
+     "LCSD_0255"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 3906,
+   "iou_crack_A": 0.1893,
+   "iou_mean_A": 0.4589
+  },
+  {
+   "i": 14,
+   "query": "LCSD_0248",
+   "supports": [
+    [
+     "LCSD_0272"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 3474,
+   "iou_crack_A": 0.2081,
+   "iou_mean_A": 0.4978
+  },
+  {
+   "i": 15,
+   "query": "LCSD_0249",
+   "supports": [
+    [
+     "LCSD_0265"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 3825,
+   "iou_crack_A": 0.2602,
+   "iou_mean_A": 0.542
+  },
+  {
+   "i": 16,
+   "query": "LCSD_0250",
+   "supports": [
+    [
+     "LCSD_0231"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 4465,
+   "iou_crack_A": 0.5645,
+   "iou_mean_A": 0.758
+  },
+  {
+   "i": 17,
+   "query": "LCSD_0251",
+   "supports": [
+    [
+     "LCSD_0234"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2047,
+   "iou_crack_A": 0.2333,
+   "iou_mean_A": 0.574
+  },
+  {
+   "i": 18,
+   "query": "LCSD_0252",
+   "supports": [
+    [
+     "LCSD_0227"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 4079,
+   "iou_crack_A": 0.3167,
+   "iou_mean_A": 0.5964
+  },
+  {
+   "i": 19,
+   "query": "LCSD_0253",
+   "supports": [
+    [
+     "LCSD_0256"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 5230,
+   "iou_crack_A": 0.2687,
+   "iou_mean_A": 0.5175
+  },
+  {
+   "i": 20,
+   "query": "LCSD_0254",
+   "supports": [
+    [
+     "LCSD_0255"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 3569,
+   "iou_crack_A": 0.202,
+   "iou_mean_A": 0.4931
+  },
+  {
+   "i": 21,
+   "query": "LCSD_0255",
+   "supports": [
+    [
+     "LCSD_0245"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2697,
+   "iou_crack_A": 0.1567,
+   "iou_mean_A": 0.5584
+  },
+  {
+   "i": 22,
+   "query": "LCSD_0256",
+   "supports": [
+    [
+     "LCSD_0249"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 5274,
+   "iou_crack_A": 0.065,
+   "iou_mean_A": 0.4942
+  },
+  {
+   "i": 23,
+   "query": "LCSD_0257",
+   "supports": [
+    [
+     "LCSD_0271"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 3361,
+   "iou_crack_A": 0.2575,
+   "iou_mean_A": 0.5768
+  },
+  {
+   "i": 24,
+   "query": "LCSD_0259",
+   "supports": [
+    [
+     "LCSD_0234"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 3519,
+   "iou_crack_A": 0.2886,
+   "iou_mean_A": 0.5919
+  },
+  {
+   "i": 25,
+   "query": "LCSD_0260",
+   "supports": [
+    [
+     "LCSD_0254"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 4888,
+   "iou_crack_A": 0.2184,
+   "iou_mean_A": 0.5003
+  },
+  {
+   "i": 26,
+   "query": "LCSD_0261",
+   "supports": [
+    [
+     "LCSD_0235"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 1206,
+   "iou_crack_A": 0.0744,
+   "iou_mean_A": 0.5102
+  },
+  {
+   "i": 27,
+   "query": "LCSD_0262",
+   "supports": [
+    [
+     "LCSD_0272"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 1751,
+   "iou_crack_A": 0.1598,
+   "iou_mean_A": 0.5208
+  },
+  {
+   "i": 28,
+   "query": "LCSD_0264",
+   "supports": [
+    [
+     "LCSD_0236"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 3050,
+   "iou_crack_A": 0.2622,
+   "iou_mean_A": 0.5652
+  },
+  {
+   "i": 29,
+   "query": "LCSD_0265",
+   "supports": [
+    [
+     "LCSD_0271"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2549,
+   "iou_crack_A": 0.1786,
+   "iou_mean_A": 0.5563
+  },
+  {
+   "i": 30,
+   "query": "LCSD_0266",
+   "supports": [
+    [
+     "LCSD_0285"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 1783,
+   "iou_crack_A": 0.1107,
+   "iou_mean_A": 0.4511
+  },
+  {
+   "i": 31,
+   "query": "LCSD_0267",
+   "supports": [
+    [
+     "LCSD_0264"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2345,
+   "iou_crack_A": 0.4307,
+   "iou_mean_A": 0.6951
+  },
+  {
+   "i": 32,
+   "query": "LCSD_0268",
+   "supports": [
+    [
+     "LCSD_0285"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2406,
+   "iou_crack_A": 0.2109,
+   "iou_mean_A": 0.5478
+  },
+  {
+   "i": 33,
+   "query": "LCSD_0269",
+   "supports": [
+    [
+     "LCSD_0254"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 3377,
+   "iou_crack_A": 0.2537,
+   "iou_mean_A": 0.5754
+  },
+  {
+   "i": 34,
+   "query": "LCSD_0270",
+   "supports": [
+    [
+     "LCSD_0252"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2080,
+   "iou_crack_A": 0.0491,
+   "iou_mean_A": 0.485
+  },
+  {
+   "i": 35,
+   "query": "LCSD_0271",
+   "supports": [
+    [
+     "LCSD_0245"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 1934,
+   "iou_crack_A": 0.3142,
+   "iou_mean_A": 0.6335
+  },
+  {
+   "i": 36,
+   "query": "LCSD_0272",
+   "supports": [
+    [
+     "LCSD_0230"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 5610,
+   "iou_crack_A": 0.1938,
+   "iou_mean_A": 0.5587
+  },
+  {
+   "i": 37,
+   "query": "LCSD_0274",
+   "supports": [
+    [
+     "LCSD_0266"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2836,
+   "iou_crack_A": 0.1943,
+   "iou_mean_A": 0.5598
+  },
+  {
+   "i": 38,
+   "query": "LCSD_0284",
+   "supports": [
+    [
+     "LCSD_0234"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 4646,
+   "iou_crack_A": 0.1101,
+   "iou_mean_A": 0.52
+  },
+  {
+   "i": 39,
+   "query": "LCSD_0285",
+   "supports": [
+    [
+     "LCSD_0241"
+    ]
+   ],
+   "cls": 2,
+   "gt_crack_px": 2891,
+   "iou_crack_A": 0.1818,
+   "iou_mean_A": 0.553
+  }
+ ],
+ "env": {
+  "python": "3.13.7",
+  "torch": "2.10.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "peak_reserved_gib": 0.887,
+  "wall_s": 8.1
+ },
+ "command": "paper2/scripts/p5_vis.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --shot 1 --rules A --condition dropout_heavy --support-panels 6 --path outdir/ablation_6k/LCSD/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p5/LCSD/k1_dropout_heavy --control paper2/results/p2/LCSD/dropout_heavy/k1/summary.json"
+}

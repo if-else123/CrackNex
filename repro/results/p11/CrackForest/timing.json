@@ -1,0 +1,20 @@
+{
+ "dataset": "CrackForest",
+ "shot": 10,
+ "warmup_passes": 5,
+ "repeat_passes": 20,
+ "queries_per_pass": 11,
+ "native_ms_per_query": {
+  "mean": 658.8,
+  "std": 35.7,
+  "min": 619.7,
+  "max": 750.8
+ },
+ "diagnostic_extra_ms_per_query": {
+  "mean": 1595.4,
+  "std": 94.9,
+  "min": 1489.9,
+  "max": 1831.1
+ },
+ "note": "Pool costs one batched forward per query; a diagnostic rule costs k forwards, so the comparison is Pool total vs k per-support calls. Timing includes data transfer, warm-up discarded, N timed passes."
+}

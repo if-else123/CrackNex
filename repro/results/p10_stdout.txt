@@ -1,0 +1,51 @@
+official DeepCrack test images: 237
+
+$ ./<path> paper2/scripts/p8_metrics.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --shot 1 --rules A,B,C,C2 --condition clean --path outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p10/DeepCrack/k1_unfiltered --no-filter
+control: {"stored": null, "recomputed": 83.3509, "abs_diff": null, "tol": 0.011, "pass": false, "source": ""}
+p5 row check: {"source": "", "rows_compared": 0, "max_abs_diff": null, "worst_query": null, "tol": 0.0002, "pass": false, "skipped": "no --p5-ledger given"}
+cost: {"queries_scored": 108, "native_forward_total_s": 16.731, "per_support_forward_total_s": 14.572, "per_support_forward_calls": 108, "ms_per_native_forward": 154.9, "ms_per_per_support_forward": 134.9, "k": 1, "rule_forwards": {"A": 1, "B": 1, "C": 1, "C2": 1}}
+wrote paper2/results/p10/DeepCrack/k1_unfiltered/metrics.json (108 queries)
+
+$ ./<path> paper2/scripts/p8_metrics.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --shot 10 --rules A,B,C,C2 --condition clean --path outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p10/DeepCrack/k10_unfiltered --no-filter
+control: {"stored": null, "recomputed": 84.5967, "abs_diff": null, "tol": 0.011, "pass": false, "source": ""}
+p5 row check: {"source": "", "rows_compared": 0, "max_abs_diff": null, "worst_query": null, "tol": 0.0002, "pass": false, "skipped": "no --p5-ledger given"}
+cost: {"queries_scored": 108, "native_forward_total_s": 62.59, "per_support_forward_total_s": 155.484, "per_support_forward_calls": 1080, "ms_per_native_forward": 579.5, "ms_per_per_support_forward": 144.0, "k": 10, "rule_forwards": {"A": 1, "B": 10, "C": 10, "C2": 10}}
+wrote paper2/results/p10/DeepCrack/k10_unfiltered/metrics.json (108 queries)
+
+$ ./<path> paper2/scripts/p8_metrics.py --data-root paper2/results/p10/splits/DeepCrack_official --dataset DeepCrack --shot 1 --rules A,B,C,C2 --condition clean --path outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p10/DeepCrack/k1_official
+control: {"stored": null, "recomputed": 85.7427, "abs_diff": null, "tol": 0.011, "pass": false, "source": ""}
+p5 row check: {"source": "", "rows_compared": 0, "max_abs_diff": null, "worst_query": null, "tol": 0.0002, "pass": false, "skipped": "no --p5-ledger given"}
+cost: {"queries_scored": 227, "native_forward_total_s": 33.057, "per_support_forward_total_s": 31.202, "per_support_forward_calls": 227, "ms_per_native_forward": 145.6, "ms_per_per_support_forward": 137.5, "k": 1, "rule_forwards": {"A": 1, "B": 1, "C": 1, "C2": 1}}
+wrote paper2/results/p10/DeepCrack/k1_official/metrics.json (227 queries)
+
+$ ./<path> paper2/scripts/p8_metrics.py --data-root paper2/results/p10/splits/DeepCrack_official --dataset DeepCrack --shot 10 --rules A,B,C,C2 --condition clean --path outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p10/DeepCrack/k10_official
+control: {"stored": null, "recomputed": 86.5011, "abs_diff": null, "tol": 0.011, "pass": false, "source": ""}
+p5 row check: {"source": "", "rows_compared": 0, "max_abs_diff": null, "worst_query": null, "tol": 0.0002, "pass": false, "skipped": "no --p5-ledger given"}
+cost: {"queries_scored": 227, "native_forward_total_s": 122.818, "per_support_forward_total_s": 305.911, "per_support_forward_calls": 2270, "ms_per_native_forward": 541.1, "ms_per_per_support_forward": 134.8, "k": 10, "rule_forwards": {"A": 1, "B": 10, "C": 10, "C2": 10}}
+wrote paper2/results/p10/DeepCrack/k10_official/metrics.json (227 queries)
+
+$ ./<path> paper2/scripts/p8_metrics.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --shot 1 --rules A,B,C,C2 --condition clean --path outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p10/CrackForest/k1_unfiltered --no-filter
+control: {"stored": null, "recomputed": 73.344, "abs_diff": null, "tol": 0.011, "pass": false, "source": ""}
+p5 row check: {"source": "", "rows_compared": 0, "max_abs_diff": null, "worst_query": null, "tol": 0.0002, "pass": false, "skipped": "no --p5-ledger given"}
+cost: {"queries_scored": 24, "native_forward_total_s": 3.968, "per_support_forward_total_s": 3.28, "per_support_forward_calls": 24, "ms_per_native_forward": 165.3, "ms_per_per_support_forward": 136.7, "k": 1, "rule_forwards": {"A": 1, "B": 1, "C": 1, "C2": 1}}
+wrote paper2/results/p10/CrackForest/k1_unfiltered/metrics.json (24 queries)
+
+$ ./<path> paper2/scripts/p8_metrics.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --shot 10 --rules A,B,C,C2 --condition clean --path outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p10/CrackForest/k10_unfiltered --no-filter
+control: {"stored": null, "recomputed": 74.1302, "abs_diff": null, "tol": 0.011, "pass": false, "source": ""}
+p5 row check: {"source": "", "rows_compared": 0, "max_abs_diff": null, "worst_query": null, "tol": 0.0002, "pass": false, "skipped": "no --p5-ledger given"}
+cost: {"queries_scored": 24, "native_forward_total_s": 13.232, "per_support_forward_total_s": 32.171, "per_support_forward_calls": 240, "ms_per_native_forward": 551.3, "ms_per_per_support_forward": 134.0, "k": 10, "rule_forwards": {"A": 1, "B": 10, "C": 10, "C2": 10}}
+wrote paper2/results/p10/CrackForest/k10_unfiltered/metrics.json (24 queries)
+
+$ ./<path> paper2/scripts/p8_metrics.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --shot 1 --rules A,B,C,C2 --condition clean --path outdir/ablation_6k/LCSD/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p10/LCSD/k1_unfiltered --no-filter
+control: {"stored": null, "recomputed": 56.373, "abs_diff": null, "tol": 0.011, "pass": false, "source": ""}
+p5 row check: {"source": "", "rows_compared": 0, "max_abs_diff": null, "worst_query": null, "tol": 0.0002, "pass": false, "skipped": "no --p5-ledger given"}
+cost: {"queries_scored": 41, "native_forward_total_s": 5.729, "per_support_forward_total_s": 5.42, "per_support_forward_calls": 41, "ms_per_native_forward": 139.7, "ms_per_per_support_forward": 132.2, "k": 1, "rule_forwards": {"A": 1, "B": 1, "C": 1, "C2": 1}}
+wrote paper2/results/p10/LCSD/k1_unfiltered/metrics.json (41 queries)
+
+$ ./<path> paper2/scripts/p8_metrics.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --shot 10 --rules A,B,C,C2 --condition clean --path outdir/ablation_6k/LCSD/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p10/LCSD/k10_unfiltered --no-filter
+control: {"stored": null, "recomputed": 56.1742, "abs_diff": null, "tol": 0.011, "pass": false, "source": ""}
+p5 row check: {"source": "", "rows_compared": 0, "max_abs_diff": null, "worst_query": null, "tol": 0.0002, "pass": false, "skipped": "no --p5-ledger given"}
+cost: {"queries_scored": 41, "native_forward_total_s": 22.34, "per_support_forward_total_s": 54.281, "per_support_forward_calls": 410, "ms_per_native_forward": 544.9, "ms_per_per_support_forward": 132.4, "k": 10, "rule_forwards": {"A": 1, "B": 10, "C": 10, "C2": 10}}
+wrote paper2/results/p10/LCSD/k10_unfiltered/metrics.json (41 queries)
+
+P10 done: 9 entries, 0 non-zero rc

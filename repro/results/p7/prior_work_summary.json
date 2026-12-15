@@ -1,0 +1,319 @@
+{
+ "generated_by": "paper2/scripts/p7_prior.py",
+ "tolerance": 0.011,
+ "controls": [
+  {
+   "name": "ladder H row vs stored k=1 (DeepCrack)",
+   "observed": 84.748,
+   "expected": 84.748,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "ladder H row vs stored k=1 (CrackForest)",
+   "observed": 73.4232,
+   "expected": 73.4232,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "ladder H row vs stored k=1 (LCSD)",
+   "observed": 56.3997,
+   "expected": 56.3997,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "floor agreement, DeepCrack background",
+   "observed": 47.2766,
+   "expected": 47.2766,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "floor agreement, DeepCrack crack",
+   "observed": 2.7234,
+   "expected": 2.7234,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "floor agreement, CrackForest background",
+   "observed": 48.4397,
+   "expected": 48.4397,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "floor agreement, CrackForest crack",
+   "observed": 1.5603,
+   "expected": 1.5603,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "reference H k=1 vs ladder (DeepCrack)",
+   "observed": 84.748,
+   "expected": 84.748,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "reference H k=1 vs ladder (CrackForest)",
+   "observed": 73.4232,
+   "expected": 73.4232,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "reference H k=1 vs ladder (LCSD)",
+   "observed": 56.3997,
+   "expected": 56.3997,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "width pilot median vs Table 1 (DeepCrack)",
+   "observed": 4.3938,
+   "expected": 4.39,
+   "delta": 0.0038,
+   "pass": true
+  },
+  {
+   "name": "width pilot median vs Table 1 (CrackForest)",
+   "observed": 2.0,
+   "expected": 2.0,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "name": "width pilot median vs Table 1 (LCSD)",
+   "observed": 4.0,
+   "expected": 4.0,
+   "delta": 0.0,
+   "pass": true
+  }
+ ],
+ "sources": {
+  "recipe_grid": "paper_scripts/data/results/6k",
+  "supervised_grid": "paper_scripts/data/results/baselines",
+  "floors_p6": "paper2/results/p6/floor_summary.json",
+  "width_pilot": "paper2/results/p2/width_pilot_<dataset>_val.json",
+  "audited_arm": "paper2/tables/p4_cells.csv"
+ },
+ "excluded_from_output": [
+  "oslsm_hash",
+  "oslsm_ridge",
+  "_pfenet_gate1",
+  "first-paper table and figure files"
+ ],
+ "recipe_rows": [
+  "A$^{/prime}$",
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "D",
+  "H"
+ ],
+ "reference_readings": [
+  "supervised:unet",
+  "supervised:fcn_resnet50",
+  "supervised:deeplabv3_resnet50",
+  "floor:background",
+  "floor:crack",
+  "H one-shot k=1",
+  "H one-shot k=10",
+  "H five-shot k=1",
+  "H five-shot k=10"
+ ],
+ "supervised_records": {
+  "DeepCrack/unet": {
+   "mean": 84.13474189825465,
+   "git": "fc54d82"
+  },
+  "DeepCrack/fcn_resnet50": {
+   "mean": 83.12239079966436,
+   "git": "35fed79"
+  },
+  "DeepCrack/deeplabv3_resnet50": {
+   "mean": 78.67634359121392,
+   "git": "4a53c7a"
+  },
+  "CrackForest/unet": {
+   "mean": 68.03423268588732,
+   "git": "4a53c7a"
+  },
+  "CrackForest/fcn_resnet50": {
+   "mean": 58.65050531365971,
+   "git": "5ebd42d"
+  },
+  "CrackForest/deeplabv3_resnet50": {
+   "mean": 64.00279790013768,
+   "git": "68c4730"
+  }
+ },
+ "figure_stats": {
+  "median_px": {
+   "DeepCrack": [
+    4.393799781799316,
+    2.0,
+    14.0
+   ],
+   "CrackForest": [
+    2.0,
+    2.0,
+    4.0
+   ],
+   "LCSD": [
+    4.0,
+    2.799999952316284,
+    6.0
+   ]
+  },
+  "table1_median_px": {
+   "DeepCrack": 4.393799781799316,
+   "CrackForest": 2.0,
+   "LCSD": 4.0
+  },
+  "frozen_erosion_radii": {
+   "DeepCrack": {
+    "light": 1,
+    "heavy": 2
+   },
+   "CrackForest": {
+    "light": null,
+    "heavy": 1
+   },
+   "LCSD": {
+    "light": 1,
+    "heavy": 2
+   }
+  },
+  "survive_pct_median": {
+   "DeepCrack": {
+    "r1": 74.60747383659654,
+    "r2": 45.21372740224983,
+    "r3": 25.930564292522853
+   },
+   "CrackForest": {
+    "r1": 38.66215163793018,
+    "r2": 2.96716314304254,
+    "r3": 0.022872827081427266
+   },
+   "LCSD": {
+    "r1": 70.66069428891377,
+    "r2": 36.067316209034544,
+    "r3": 22.3454157782516
+   }
+  },
+  "images": {
+   "DeepCrack": 532,
+   "CrackForest": 118,
+   "LCSD": 41
+  }
+ },
+ "cells": {
+  "ladder": {
+   "ssp|plain": {
+    "DeepCrack": [
+     81.2992,
+     81.6231
+    ],
+    "CrackForest": [
+     64.2385
+    ],
+    "LCSD": [
+     64.9064
+    ]
+   },
+   "none|plain": {
+    "DeepCrack": [
+     80.9147
+    ],
+    "CrackForest": [
+     63.492
+    ],
+    "LCSD": [
+     63.7588
+    ]
+   },
+   "decomp+ssp|plain": {
+    "DeepCrack": [
+     80.7289
+    ],
+    "CrackForest": [
+     61.562
+    ],
+    "LCSD": []
+   },
+   "decomp+pfm+ssp|plain": {
+    "DeepCrack": [
+     81.3789
+    ],
+    "CrackForest": [
+     64.2896
+    ],
+    "LCSD": []
+   },
+   "decomp+aspp+pfm+ssp|plain": {
+    "DeepCrack": [
+     84.236
+    ],
+    "CrackForest": [
+     71.6229
+    ],
+    "LCSD": [
+     61.3991
+    ]
+   },
+   "decomp+aspp+pfm|plain": {
+    "DeepCrack": [
+     83.8859,
+     83.6711
+    ],
+    "CrackForest": [
+     71.5505
+    ],
+    "LCSD": [
+     59.3352
+    ]
+   },
+   "decomp+aspp+pfm+ssp|ia": {
+    "DeepCrack": [
+     84.1388
+    ],
+    "CrackForest": [
+     71.5337
+    ],
+    "LCSD": []
+   },
+   "aspp+ssp|plain": {
+    "DeepCrack": [
+     84.748
+    ],
+    "CrackForest": [
+     73.4232
+    ],
+    "LCSD": [
+     56.3997
+    ]
+   }
+  },
+  "h_1shot_5shot": {
+   "1|1|DeepCrack": 84.748,
+   "1|1|CrackForest": 73.4232,
+   "1|1|LCSD": 56.3997,
+   "1|10|DeepCrack": 85.5946,
+   "1|10|CrackForest": 73.9454,
+   "1|10|LCSD": 55.9921,
+   "5|1|DeepCrack": 85.1036,
+   "5|1|CrackForest": 72.9548,
+   "5|1|LCSD": 58.1809,
+   "5|10|DeepCrack": 86.0424,
+   "5|10|CrackForest": 73.4404,
+   "5|10|LCSD": 57.5117
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "dataset": "CrackForest",
+ "shot": 10,
+ "rule": "Pool (native)",
+ "weight": "resnet50_1shot_aspp_ssp_final.pth",
+ "queries": 11,
+ "note": "argmax on the two-class score equals a 0.5 threshold on the crack probability; this sweep replaces it with explicit thresholds to show how the pooled and crack-class scores move. Forward only.",
+ "sweep": [
+  {
+   "threshold": 0.3,
+   "crack_iou": 50.45,
+   "pooled_mean_iou_pct": 98.77,
+   "precision": 0.585,
+   "recall": 0.785,
+   "tp": 17662,
+   "fp": 12512,
+   "fn": 4834
+  },
+  {
+   "threshold": 0.4,
+   "crack_iou": 50.43,
+   "pooled_mean_iou_pct": 98.82,
+   "precision": 0.604,
+   "recall": 0.754,
+   "tp": 16965,
+   "fp": 11146,
+   "fn": 5531
+  },
+  {
+   "threshold": 0.5,
+   "crack_iou": 50.18,
+   "pooled_mean_iou_pct": 98.85,
+   "precision": 0.621,
+   "recall": 0.723,
+   "tp": 16274,
+   "fp": 9933,
+   "fn": 6222
+  },
+  {
+   "threshold": 0.6,
+   "crack_iou": 49.28,
+   "pooled_mean_iou_pct": 98.87,
+   "precision": 0.636,
+   "recall": 0.686,
+   "tp": 15435,
+   "fp": 8824,
+   "fn": 7061
+  },
+  {
+   "threshold": 0.7,
+   "crack_iou": 48.09,
+   "pooled_mean_iou_pct": 98.89,
+   "precision": 0.653,
+   "recall": 0.646,
+   "tp": 14528,
+   "fp": 7712,
+   "fn": 7968
+  }
+ ]
+}

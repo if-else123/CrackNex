@@ -1,0 +1,58 @@
+{
+ "weight": "paper2/outdir/p1/LCSD/P1_LCSD_H_s5_seed0/resnet50_5shot_aspp_ssp_final.pth",
+ "dataset": "LCSD",
+ "backbone": "resnet50",
+ "shot": 5,
+ "flags": {
+  "no_decomp": true,
+  "no_aspp": false,
+  "no_pfm": true,
+  "no_ssp": false,
+  "ia_pfm": false
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "per_seed_miou": [
+  58.6112,
+  57.7463,
+  57.1447,
+  58.0505,
+  58.1007
+ ],
+ "mean_miou": 57.9307,
+ "std_miou": 0.4813,
+ "eval_resolution": {
+  "size": 256,
+  "source": "cli"
+ },
+ "training_config": {
+  "crop": 256,
+  "episode": 6000,
+  "snapshot": 1000,
+  "num_workers": 0,
+  "fp16": false,
+  "seed": 0,
+  "dataset": "LCSD",
+  "shot": 5,
+  "backbone": "resnet50",
+  "loss": "CE",
+  "lr": 0.001,
+  "flags": {
+   "no_decomp": true,
+   "no_aspp": false,
+   "no_pfm": true,
+   "no_ssp": false,
+   "ia_pfm": false
+  },
+  "git": "f1c5f0d",
+  "command": "train_ablation.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --backbone resnet50 --shot 5 --episode 6000 --snapshot 1000 --n-class 2 --crop-size 256 --batch-size 1 --num-workers 0 --loss CE --skip-eval --seed 0 --out-dir paper2/outdir/p1/LCSD/P1_LCSD_H_s5_seed0 --no-decomp --no-pfm"
+ },
+ "git": "f1c5f0d",
+ "command": "test_ablation.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --backbone resnet50 --shot 5 --seed 5 --n-class 2 --path paper2/outdir/p1/LCSD/P1_LCSD_H_s5_seed0/resnet50_5shot_aspp_ssp_final.pth --savepath paper2/results/p1/P1_LCSD_H_s5_seed0_ep20/k5/s5 --eval-resize 256 --num-workers 0 --no-decomp --no-pfm",
+ "eval_command": "test_ablation.py --data-root ./Datasets_CrackNex/LCSD --dataset LCSD --backbone resnet50 --shot 5 --seed 5 --n-class 2 --path paper2/outdir/p1/LCSD/P1_LCSD_H_s5_seed0/resnet50_5shot_aspp_ssp_final.pth --savepath paper2/results/p1/P1_LCSD_H_s5_seed0_ep20/k5/s5 --eval-resize 256 --num-workers 0 --no-decomp --no-pfm"
+}

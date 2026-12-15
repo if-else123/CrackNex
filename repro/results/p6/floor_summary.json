@@ -1,0 +1,62 @@
+[
+ {
+  "dataset": "DeepCrack",
+  "mode": "background",
+  "queries": 97,
+  "mean_iou_pct": 47.2766,
+  "background_iou_pct": 94.5532,
+  "crack_iou_pct": 0.0,
+  "expected_queries": 97,
+  "query_count_matches": true
+ },
+ {
+  "dataset": "DeepCrack",
+  "mode": "crack",
+  "queries": 97,
+  "mean_iou_pct": 2.7234,
+  "background_iou_pct": 0.0,
+  "crack_iou_pct": 5.4468,
+  "expected_queries": 97,
+  "query_count_matches": true
+ },
+ {
+  "dataset": "CrackForest",
+  "mode": "background",
+  "queries": 11,
+  "mean_iou_pct": 48.4397,
+  "background_iou_pct": 96.8794,
+  "crack_iou_pct": 0.0,
+  "expected_queries": 11,
+  "query_count_matches": true
+ },
+ {
+  "dataset": "CrackForest",
+  "mode": "crack",
+  "queries": 11,
+  "mean_iou_pct": 1.5603,
+  "background_iou_pct": 0.0,
+  "crack_iou_pct": 3.1206,
+  "expected_queries": 11,
+  "query_count_matches": true
+ },
+ {
+  "dataset": "LCSD",
+  "mode": "background",
+  "queries": 40,
+  "mean_iou_pct": 47.5031,
+  "background_iou_pct": 95.0062,
+  "crack_iou_pct": 0.0,
+  "expected_queries": 40,
+  "query_count_matches": true
+ },
+ {
+  "dataset": "LCSD",
+  "mode": "crack",
+  "queries": 40,
+  "mean_iou_pct": 2.4969,
+  "background_iou_pct": 0.0,
+  "crack_iou_pct": 4.9938,
+  "expected_queries": 40,
+  "query_count_matches": true
+ }
+]

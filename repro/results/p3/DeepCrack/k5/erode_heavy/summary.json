@@ -1,0 +1,76 @@
+{
+ "weight": "outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+ "dataset": "DeepCrack",
+ "shot": 5,
+ "condition": "erode_heavy",
+ "corruption": [
+  "erode",
+  "heavy"
+ ],
+ "backbone": "resnet50",
+ "n_class": 1,
+ "eval_resize": 256,
+ "num_workers": 0,
+ "flags": {
+  "no_decomp": true,
+  "no_aspp": false,
+  "no_pfm": true,
+  "no_ssp": false
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "per_seed_miou": {
+  "A": [
+   84.6,
+   84.6602,
+   84.6432,
+   84.9792,
+   84.6262
+  ],
+  "B": [
+   84.3442,
+   84.3445,
+   84.4327,
+   84.6275,
+   84.3297
+  ],
+  "C": [
+   84.3029,
+   84.2802,
+   84.2947,
+   84.5643,
+   84.3381
+  ],
+  "C2": [
+   85.7547,
+   85.915,
+   85.8274,
+   85.7639,
+   85.4998
+  ]
+ },
+ "mean_miou": {
+  "A": 84.7018,
+  "B": 84.4157,
+  "C": 84.356,
+  "C2": 85.7522
+ },
+ "std_miou": {
+  "A": 0.1401,
+  "B": 0.112,
+  "C": 0.1059,
+  "C2": 0.1385
+ },
+ "rules": {
+  "A": "native pooled prototype (one call, all k supports)",
+  "B": "mean of per-support softmax maps",
+  "C": "per-support majority vote, ties to background",
+  "C2": "per-support OR (secondary)"
+ },
+ "command": "./paper2/scripts/p3_fusion_eval.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --backbone resnet50 --shot 5 --seed 0 --condition erode_heavy --path outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p3/DeepCrack/k5/erode_heavy --eval-resize 256 --num-workers 0"
+}

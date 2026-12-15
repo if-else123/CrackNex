@@ -1,0 +1,59 @@
+[
+ {
+  "cell": "DeepCrack/k5_clean_seed0",
+  "rc": 0,
+  "note": "clean k5 baseline",
+  "nq": 97,
+  "agg": {
+   "A": 85.4523
+  }
+ },
+ {
+  "cell": "DeepCrack/k5_clean_seed1",
+  "rc": 0,
+  "note": "exists"
+ },
+ {
+  "cell": "DeepCrack/k5_clean_seed2",
+  "rc": 0,
+  "note": "exists"
+ },
+ {
+  "cell": "CrackForest/k5_clean_seed0",
+  "rc": 0,
+  "note": "clean k5 baseline",
+  "nq": 11,
+  "agg": {
+   "A": 73.8443
+  }
+ },
+ {
+  "cell": "CrackForest/k5_clean_seed1",
+  "rc": 0,
+  "note": "exists"
+ },
+ {
+  "cell": "CrackForest/k5_clean_seed2",
+  "rc": 0,
+  "note": "exists"
+ },
+ {
+  "cell": "LCSD/k5_clean_seed0",
+  "rc": 0,
+  "note": "clean k5 baseline",
+  "nq": 40,
+  "agg": {
+   "A": 56.15
+  }
+ },
+ {
+  "cell": "LCSD/k5_clean_seed1",
+  "rc": 0,
+  "note": "exists"
+ },
+ {
+  "cell": "LCSD/k5_clean_seed2",
+  "rc": 0,
+  "note": "exists"
+ }
+]

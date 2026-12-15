@@ -1,0 +1,223 @@
+{
+ "phase": "p5",
+ "dataset": "CrackForest",
+ "shot": 1,
+ "condition": "clean",
+ "corruption": [
+  null,
+  null
+ ],
+ "rules": [
+  "A"
+ ],
+ "weight": "outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+ "backbone": "resnet50",
+ "n_class": 1,
+ "eval_resize": 256,
+ "num_workers": 0,
+ "flags": {
+  "no_decomp": true,
+  "no_aspp": false,
+  "no_pfm": true,
+  "no_ssp": false
+ },
+ "base_seed": 0,
+ "eval_seed": 0,
+ "n_queries": 11,
+ "aggregate_miou_pct": {
+  "A": 73.6306
+ },
+ "per_query_mean_miou_pct": {
+  "A": 74.1627
+ },
+ "control": {
+  "stored": 73.6306,
+  "recomputed": 73.6306,
+  "abs_diff": 0.0,
+  "tol": 0.011,
+  "pass": true,
+  "source": "paper2/results/p0/CrackForest/H_shot1/k1/summary.json"
+ },
+ "selection_rule": "worst / median / best by rule A crack IoU among scored queries with a non-empty ground-truth crack",
+ "selected": {
+  "CF_113": {
+   "role": "worst",
+   "rank": 1,
+   "n_candidates": 11
+  },
+  "CF_112": {
+   "role": "median",
+   "rank": 6,
+   "n_candidates": 11
+  },
+  "CF_098": {
+   "role": "best",
+   "rank": 11,
+   "n_candidates": 11
+  }
+ },
+ "panels": [
+  "paper2/results/p5/CrackForest/k1/panels/CF_113_k1_clean.png",
+  "paper2/results/p5/CrackForest/k1/panels/CF_112_k1_clean.png",
+  "paper2/results/p5/CrackForest/k1/panels/CF_098_k1_clean.png"
+ ],
+ "tiles": [
+  "paper2/results/p5/CrackForest/k1/tiles/CF_113_k1_clean.npz",
+  "paper2/results/p5/CrackForest/k1/tiles/CF_112_k1_clean.npz",
+  "paper2/results/p5/CrackForest/k1/tiles/CF_098_k1_clean.npz"
+ ],
+ "queries": [
+  {
+   "i": 0,
+   "query": "CF_094",
+   "supports": [
+    [
+     "CF_109"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 4349,
+   "iou_crack_A": 0.4385,
+   "iou_mean_A": 0.6913
+  },
+  {
+   "i": 1,
+   "query": "CF_095",
+   "supports": [
+    [
+     "CF_103"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1404,
+   "iou_crack_A": 0.4315,
+   "iou_mean_A": 0.7055
+  },
+  {
+   "i": 2,
+   "query": "CF_096",
+   "supports": [
+    [
+     "CF_109"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1802,
+   "iou_crack_A": 0.5779,
+   "iou_mean_A": 0.7803
+  },
+  {
+   "i": 3,
+   "query": "CF_098",
+   "supports": [
+    [
+     "CF_111"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1389,
+   "iou_crack_A": 0.6252,
+   "iou_mean_A": 0.8071
+  },
+  {
+   "i": 4,
+   "query": "CF_102",
+   "supports": [
+    [
+     "CF_113"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1075,
+   "iou_crack_A": 0.4389,
+   "iou_mean_A": 0.712
+  },
+  {
+   "i": 5,
+   "query": "CF_103",
+   "supports": [
+    [
+     "CF_112"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1593,
+   "iou_crack_A": 0.5767,
+   "iou_mean_A": 0.7814
+  },
+  {
+   "i": 6,
+   "query": "CF_104",
+   "supports": [
+    [
+     "CF_102"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 3476,
+   "iou_crack_A": 0.5604,
+   "iou_mean_A": 0.7637
+  },
+  {
+   "i": 7,
+   "query": "CF_109",
+   "supports": [
+    [
+     "CF_095"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 969,
+   "iou_crack_A": 0.4339,
+   "iou_mean_A": 0.7105
+  },
+  {
+   "i": 8,
+   "query": "CF_111",
+   "supports": [
+    [
+     "CF_112"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1315,
+   "iou_crack_A": 0.5702,
+   "iou_mean_A": 0.7795
+  },
+  {
+   "i": 9,
+   "query": "CF_112",
+   "supports": [
+    [
+     "CF_102"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 1598,
+   "iou_crack_A": 0.5045,
+   "iou_mean_A": 0.7418
+  },
+  {
+   "i": 10,
+   "query": "CF_113",
+   "supports": [
+    [
+     "CF_095"
+    ]
+   ],
+   "cls": 1,
+   "gt_crack_px": 3526,
+   "iou_crack_A": 0.413,
+   "iou_mean_A": 0.6848
+  }
+ ],
+ "env": {
+  "python": "3.13.7",
+  "torch": "2.10.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "peak_reserved_gib": 0.848,
+  "wall_s": 3.4
+ },
+ "command": "paper2/scripts/p5_vis.py --data-root ./Datasets_CrackNex/CrackForest --dataset CrackForest --shot 1 --rules A --path outdir/ablation_6k/CrackForest/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p5/CrackForest/k1 --control paper2/results/p0/CrackForest/H_shot1/k1/summary.json"
+}

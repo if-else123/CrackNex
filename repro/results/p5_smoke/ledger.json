@@ -1,0 +1,120 @@
+{
+ "phase": "p5",
+ "dataset": "DeepCrack",
+ "shot": 1,
+ "condition": "clean",
+ "corruption": [
+  null,
+  null
+ ],
+ "rules": [
+  "A",
+  "B"
+ ],
+ "weight": "outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+ "backbone": "resnet50",
+ "n_class": 1,
+ "eval_resize": 256,
+ "num_workers": 0,
+ "flags": {
+  "no_decomp": true,
+  "no_aspp": false,
+  "no_pfm": true,
+  "no_ssp": false
+ },
+ "base_seed": 0,
+ "eval_seed": 0,
+ "n_queries": 3,
+ "aggregate_miou_pct": {
+  "A": 82.634,
+  "B": 82.634
+ },
+ "per_query_mean_miou_pct": {
+  "A": 83.4733,
+  "B": 83.4733
+ },
+ "control": {
+  "stored": null,
+  "recomputed": 82.634,
+  "abs_diff": null,
+  "tol": 0.011,
+  "pass": false,
+  "source": ""
+ },
+ "selection_rule": "worst / median / best by rule A crack IoU among scored queries with a non-empty ground-truth crack; plus the largest |rule-minus-A| crack-IoU gap",
+ "selected": {
+  "DC_0431": {
+   "role": "worst",
+   "rank": 1,
+   "n_candidates": 3
+  },
+  "DC_0430": {
+   "role": "median",
+   "rank": 2,
+   "n_candidates": 3
+  },
+  "DC_0429": {
+   "role": "best",
+   "rank": 3,
+   "n_candidates": 3
+  }
+ },
+ "panels": [
+  "paper2/results/p5_smoke/panels/DC_0431_k1_clean.png",
+  "paper2/results/p5_smoke/panels/DC_0430_k1_clean.png",
+  "paper2/results/p5_smoke/panels/DC_0429_k1_clean.png"
+ ],
+ "queries": [
+  {
+   "i": 0,
+   "query": "DC_0429",
+   "supports": [
+    [
+     "DC_0487"
+    ]
+   ],
+   "gt_crack_px": 4749,
+   "iou_crack_A": 0.8717,
+   "iou_mean_A": 0.9305,
+   "iou_crack_B": 0.8717,
+   "iou_mean_B": 0.9305
+  },
+  {
+   "i": 1,
+   "query": "DC_0430",
+   "supports": [
+    [
+     "DC_0466"
+    ]
+   ],
+   "gt_crack_px": 3328,
+   "iou_crack_A": 0.6584,
+   "iou_mean_A": 0.8201,
+   "iou_crack_B": 0.6584,
+   "iou_mean_B": 0.8201
+  },
+  {
+   "i": 2,
+   "query": "DC_0431",
+   "supports": [
+    [
+     "DC_0485"
+    ]
+   ],
+   "gt_crack_px": 7243,
+   "iou_crack_A": 0.5614,
+   "iou_mean_A": 0.7536,
+   "iou_crack_B": 0.5614,
+   "iou_mean_B": 0.7536
+  }
+ ],
+ "env": {
+  "python": "3.13.7",
+  "torch": "2.10.0+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "peak_reserved_gib": 0.789,
+  "wall_s": 4.1
+ },
+ "command": "paper2/scripts/p5_vis.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --shot 1 --rules A,B --path outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p5_smoke --limit 3 --select 2"
+}

@@ -1,0 +1,58 @@
+{
+ "cuda": [
+  "12.6"
+ ],
+ "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "lcsd_twenty_draw_checkpoint_min": {
+  "max": 11.8,
+  "min": 11.6,
+  "n": 2
+ },
+ "p2_evaluation_cells": {
+  "cells": 68,
+  "mean_min_per_cell": 1.13,
+  "total_min": 76.8
+ },
+ "p3_evaluation_cells": {
+  "cells": 15,
+  "mean_min_per_cell": 4.45,
+  "total_min": 66.8
+ },
+ "p3_seed_rule_block_s": {
+  "max": 188.3,
+  "min": 3.1,
+  "n": 75
+ },
+ "p3_seed_rule_queries": {
+  "max": 97,
+  "min": 11,
+  "n": 75
+ },
+ "peak_alloc_gib": {
+  "max": 3.015,
+  "min": 0.966,
+  "n": 15
+ },
+ "peak_reserved_gib": {
+  "max": 3.465,
+  "min": 0.984,
+  "n": 15
+ },
+ "python": [
+  "3.13.7"
+ ],
+ "source": {
+  "p2": "paper2/logs/p2/batch_*.log",
+  "p3": "paper2/logs/p3/*.log",
+  "training": "paper2/manifest/records/*.train.json",
+  "twenty_draw_extension": "paper2/logs/p1/*ep20*.log"
+ },
+ "torch": [
+  "2.10.0+cu126"
+ ],
+ "training_runs": {
+  "max": 102.4,
+  "min": 18.56,
+  "n": 15
+ }
+}

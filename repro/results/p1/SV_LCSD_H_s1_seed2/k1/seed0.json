@@ -1,0 +1,5 @@
+{
+ "weight": "paper2/outdir/p1/LCSD/SV_LCSD_H_s1_seed2/resnet50_1shot_aspp_ssp_final.pth",
+ "seed": 0,
+ "miou": 58.3935
+}

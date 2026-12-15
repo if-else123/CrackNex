@@ -1,0 +1,20 @@
+{
+ "dataset": "DeepCrack",
+ "shot": 10,
+ "warmup_passes": 5,
+ "repeat_passes": 20,
+ "queries_per_pass": 97,
+ "native_ms_per_query": {
+  "mean": 1132.7,
+  "std": 707.6,
+  "min": 538.7,
+  "max": 2187.3
+ },
+ "diagnostic_extra_ms_per_query": {
+  "mean": 2798.6,
+  "std": 1742.1,
+  "min": 1336.7,
+  "max": 5381.8
+ },
+ "note": "Pool costs one batched forward per query; a diagnostic rule costs k forwards, so the comparison is Pool total vs k per-support calls. Timing includes data transfer, warm-up discarded, N timed passes."
+}

@@ -1,0 +1,101 @@
+{
+ "fig_fusion_qual": [
+  {
+   "dataset": "DeepCrack",
+   "query": "DC_0498",
+   "role": "median",
+   "iou_crack": {
+    "A": 0.7221,
+    "B": 0.7124,
+    "C": 0.7097,
+    "C2": 0.7212
+   }
+  },
+  {
+   "dataset": "DeepCrack",
+   "query": "DC_0489",
+   "role": "max_rule_gap_C2_vs_A",
+   "iou_crack": {
+    "A": 0.7129,
+    "B": 0.7581,
+    "C": 0.7788,
+    "C2": 0.5786
+   }
+  },
+  {
+   "dataset": "LCSD",
+   "query": "LCSD_0267",
+   "role": "median",
+   "iou_crack": {
+    "A": 0.238,
+    "B": 0.3223,
+    "C": 0.2867,
+    "C2": 0.1473
+   }
+  },
+  {
+   "dataset": "LCSD",
+   "query": "LCSD_0249",
+   "role": "best",
+   "iou_crack": {
+    "A": 0.4479,
+    "B": 0.5654,
+    "C": 0.5735,
+    "C2": 0.2522
+   }
+  }
+ ],
+ "fig_support_corrupt": [
+  {
+   "dataset": "DeepCrack",
+   "support_id": "DC_0466",
+   "query_row": "support_DC_0430_k1_clean",
+   "selection_rule": "first query in traversal order whose support is changed by all four heavy operators",
+   "clean_px": 4771,
+   "operators": {
+    "erode_heavy": {
+     "crack_px": 3726,
+     "share_of_clean": 0.781
+    },
+    "dilate_heavy": {
+     "crack_px": 5807,
+     "share_of_clean": 1.2171
+    },
+    "jitter_heavy": {
+     "crack_px": 4777,
+     "share_of_clean": 1.0013
+    },
+    "dropout_heavy": {
+     "crack_px": 4123,
+     "share_of_clean": 0.8642
+    }
+   }
+  },
+  {
+   "dataset": "LCSD",
+   "support_id": "LCSD_0251",
+   "query_row": "support_LCSD_0229_k1_clean",
+   "selection_rule": "first query in traversal order whose support is changed by all four heavy operators",
+   "clean_px": 2047,
+   "operators": {
+    "erode_heavy": {
+     "crack_px": 330,
+     "share_of_clean": 0.1612
+    },
+    "dilate_heavy": {
+     "crack_px": 4234,
+     "share_of_clean": 2.0684
+    },
+    "jitter_heavy": {
+     "crack_px": 2322,
+     "share_of_clean": 1.1343
+    },
+    "dropout_heavy": {
+     "crack_px": 1773,
+     "share_of_clean": 0.8661
+    }
+   }
+  }
+ ],
+ "note": "labels are per-query crack-class IoU; the tables print pooled-aggregate mIoU. See P5_report.md section 2."
+}

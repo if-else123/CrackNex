@@ -1,0 +1,58 @@
+{
+ "weight": "outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth",
+ "dataset": "DeepCrack",
+ "backbone": "resnet50",
+ "shot": 1,
+ "flags": {
+  "no_decomp": true,
+  "no_aspp": false,
+  "no_pfm": true,
+  "no_ssp": false,
+  "ia_pfm": false
+ },
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "per_seed_miou": [
+  85.2269,
+  84.8621,
+  85.5982,
+  84.9758,
+  84.6098
+ ],
+ "mean_miou": 85.0546,
+ "std_miou": 0.3365,
+ "eval_resolution": {
+  "size": 256,
+  "source": "cli"
+ },
+ "training_config": {
+  "crop": 256,
+  "episode": 6000,
+  "snapshot": 1000,
+  "num_workers": 0,
+  "fp16": false,
+  "seed": 0,
+  "dataset": "DeepCrack",
+  "shot": 1,
+  "backbone": "resnet50",
+  "loss": "CE",
+  "lr": 0.001,
+  "flags": {
+   "no_decomp": true,
+   "no_aspp": false,
+   "no_pfm": true,
+   "no_ssp": false,
+   "ia_pfm": false
+  },
+  "git": "3d936c8",
+  "command": "train_ablation.py --dataset DeepCrack --data-root ./Datasets_CrackNex/DeepCrack --backbone resnet50 --shot 1 --episode 6000 --snapshot 1000 --n-class 1 --crop-size 256 --num-workers 0 --skip-eval --seed 0 --out-dir outdir/ablation_6k/DeepCrack/aspp_ssp/seed0 --no-decomp --no-pfm"
+ },
+ "git": "f1c5f0d",
+ "command": "./test_ablation.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --backbone resnet50 --shot 1 --seed 0 --n-class 1 --no-decomp --no-pfm --path outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p2/DeepCrack/jitter_light/k1 --eval-resize 256 --num-workers 0",
+ "eval_command": "./test_ablation.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --backbone resnet50 --shot 1 --seed 0 --n-class 1 --no-decomp --no-pfm --path outdir/ablation_6k/DeepCrack/aspp_ssp/seed0/resnet50_1shot_aspp_ssp_final.pth --savepath paper2/results/p2/DeepCrack/jitter_light/k1 --eval-resize 256 --num-workers 0"
+}

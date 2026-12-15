@@ -1,0 +1,425 @@
+{
+ "dataset": "CrackForest",
+ "shot": 1,
+ "base_seed": 0,
+ "eval_resize": 256,
+ "data_root": "./Datasets_CrackNex/CrackForest",
+ "nesting_vs_k1": null,
+ "per_seed": [
+  {
+   "seed": 0,
+   "n_queries": 11,
+   "episodes": [
+    {
+     "i": 0,
+     "query": "CF_094",
+     "supports": [
+      "CF_109"
+     ]
+    },
+    {
+     "i": 1,
+     "query": "CF_095",
+     "supports": [
+      "CF_103"
+     ]
+    },
+    {
+     "i": 2,
+     "query": "CF_096",
+     "supports": [
+      "CF_109"
+     ]
+    },
+    {
+     "i": 3,
+     "query": "CF_098",
+     "supports": [
+      "CF_111"
+     ]
+    },
+    {
+     "i": 4,
+     "query": "CF_102",
+     "supports": [
+      "CF_113"
+     ]
+    },
+    {
+     "i": 5,
+     "query": "CF_103",
+     "supports": [
+      "CF_112"
+     ]
+    },
+    {
+     "i": 6,
+     "query": "CF_104",
+     "supports": [
+      "CF_102"
+     ]
+    },
+    {
+     "i": 7,
+     "query": "CF_109",
+     "supports": [
+      "CF_095"
+     ]
+    },
+    {
+     "i": 8,
+     "query": "CF_111",
+     "supports": [
+      "CF_112"
+     ]
+    },
+    {
+     "i": 9,
+     "query": "CF_112",
+     "supports": [
+      "CF_102"
+     ]
+    },
+    {
+     "i": 10,
+     "query": "CF_113",
+     "supports": [
+      "CF_095"
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "n_queries": 11,
+   "episodes": [
+    {
+     "i": 0,
+     "query": "CF_094",
+     "supports": [
+      "CF_113"
+     ]
+    },
+    {
+     "i": 1,
+     "query": "CF_095",
+     "supports": [
+      "CF_103"
+     ]
+    },
+    {
+     "i": 2,
+     "query": "CF_096",
+     "supports": [
+      "CF_111"
+     ]
+    },
+    {
+     "i": 3,
+     "query": "CF_098",
+     "supports": [
+      "CF_111"
+     ]
+    },
+    {
+     "i": 4,
+     "query": "CF_102",
+     "supports": [
+      "CF_098"
+     ]
+    },
+    {
+     "i": 5,
+     "query": "CF_103",
+     "supports": [
+      "CF_111"
+     ]
+    },
+    {
+     "i": 6,
+     "query": "CF_104",
+     "supports": [
+      "CF_109"
+     ]
+    },
+    {
+     "i": 7,
+     "query": "CF_109",
+     "supports": [
+      "CF_113"
+     ]
+    },
+    {
+     "i": 8,
+     "query": "CF_111",
+     "supports": [
+      "CF_109"
+     ]
+    },
+    {
+     "i": 9,
+     "query": "CF_112",
+     "supports": [
+      "CF_098"
+     ]
+    },
+    {
+     "i": 10,
+     "query": "CF_113",
+     "supports": [
+      "CF_103"
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "n_queries": 11,
+   "episodes": [
+    {
+     "i": 0,
+     "query": "CF_094",
+     "supports": [
+      "CF_096"
+     ]
+    },
+    {
+     "i": 1,
+     "query": "CF_095",
+     "supports": [
+      "CF_104"
+     ]
+    },
+    {
+     "i": 2,
+     "query": "CF_096",
+     "supports": [
+      "CF_103"
+     ]
+    },
+    {
+     "i": 3,
+     "query": "CF_098",
+     "supports": [
+      "CF_113"
+     ]
+    },
+    {
+     "i": 4,
+     "query": "CF_102",
+     "supports": [
+      "CF_113"
+     ]
+    },
+    {
+     "i": 5,
+     "query": "CF_103",
+     "supports": [
+      "CF_113"
+     ]
+    },
+    {
+     "i": 6,
+     "query": "CF_104",
+     "supports": [
+      "CF_109"
+     ]
+    },
+    {
+     "i": 7,
+     "query": "CF_109",
+     "supports": [
+      "CF_112"
+     ]
+    },
+    {
+     "i": 8,
+     "query": "CF_111",
+     "supports": [
+      "CF_112"
+     ]
+    },
+    {
+     "i": 9,
+     "query": "CF_112",
+     "supports": [
+      "CF_111"
+     ]
+    },
+    {
+     "i": 10,
+     "query": "CF_113",
+     "supports": [
+      "CF_094"
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "n_queries": 11,
+   "episodes": [
+    {
+     "i": 0,
+     "query": "CF_094",
+     "supports": [
+      "CF_113"
+     ]
+    },
+    {
+     "i": 1,
+     "query": "CF_095",
+     "supports": [
+      "CF_104"
+     ]
+    },
+    {
+     "i": 2,
+     "query": "CF_096",
+     "supports": [
+      "CF_113"
+     ]
+    },
+    {
+     "i": 3,
+     "query": "CF_098",
+     "supports": [
+      "CF_113"
+     ]
+    },
+    {
+     "i": 4,
+     "query": "CF_102",
+     "supports": [
+      "CF_111"
+     ]
+    },
+    {
+     "i": 5,
+     "query": "CF_103",
+     "supports": [
+      "CF_112"
+     ]
+    },
+    {
+     "i": 6,
+     "query": "CF_104",
+     "supports": [
+      "CF_098"
+     ]
+    },
+    {
+     "i": 7,
+     "query": "CF_109",
+     "supports": [
+      "CF_112"
+     ]
+    },
+    {
+     "i": 8,
+     "query": "CF_111",
+     "supports": [
+      "CF_104"
+     ]
+    },
+    {
+     "i": 9,
+     "query": "CF_112",
+     "supports": [
+      "CF_098"
+     ]
+    },
+    {
+     "i": 10,
+     "query": "CF_113",
+     "supports": [
+      "CF_111"
+     ]
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "n_queries": 11,
+   "episodes": [
+    {
+     "i": 0,
+     "query": "CF_094",
+     "supports": [
+      "CF_103"
+     ]
+    },
+    {
+     "i": 1,
+     "query": "CF_095",
+     "supports": [
+      "CF_109"
+     ]
+    },
+    {
+     "i": 2,
+     "query": "CF_096",
+     "supports": [
+      "CF_098"
+     ]
+    },
+    {
+     "i": 3,
+     "query": "CF_098",
+     "supports": [
+      "CF_095"
+     ]
+    },
+    {
+     "i": 4,
+     "query": "CF_102",
+     "supports": [
+      "CF_109"
+     ]
+    },
+    {
+     "i": 5,
+     "query": "CF_103",
+     "supports": [
+      "CF_094"
+     ]
+    },
+    {
+     "i": 6,
+     "query": "CF_104",
+     "supports": [
+      "CF_112"
+     ]
+    },
+    {
+     "i": 7,
+     "query": "CF_109",
+     "supports": [
+      "CF_102"
+     ]
+    },
+    {
+     "i": 8,
+     "query": "CF_111",
+     "supports": [
+      "CF_095"
+     ]
+    },
+    {
+     "i": 9,
+     "query": "CF_112",
+     "supports": [
+      "CF_098"
+     ]
+    },
+    {
+     "i": 10,
+     "query": "CF_113",
+     "supports": [
+      "CF_102"
+     ]
+    }
+   ]
+  }
+ ]
+}
