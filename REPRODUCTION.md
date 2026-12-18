@@ -156,7 +156,7 @@ content hash:
 ```
 cd paper_scripts
 python make_deliverables.py            -> tables/ablation_table.{tex,md}
-                                          figures/Fig1.eps, FigS1.eps, *.pdf/.png
+                                          figures/FigS3.eps, FigS1.eps, *.pdf/.png
 python make_baseline_deliverables.py   -> tables/baseline_table.{tex,md}
                                           figures/FigS2.eps, baseline_bars_6k.*
 python paired_tests.py                 # all paired evaluation-seed tests (n = 5)
@@ -188,13 +188,14 @@ Everything else — every aggregation, every rounding, every rendering rule — 
 byte-identical to the scripts that produced the manuscript.
 
 **Verified by running both copies side by side.** `ablation_table.tex`,
-`ablation_table.md` and `baseline_table.tex` come out byte-identical; all 36
+`ablation_table.md`, `baseline_table.tex` and `baseline_table.md` come out
+byte-identical (the provenance footer now prints archive-relative paths, so it
+no longer differs between checkouts); all 36
 statistical lines of `paired_tests.py` (every mean, std, t and per-episode
 difference) come out identical; and with `PAPER_LATEX` set the check reports
 `paper t-ref coverage: OK (20 pair-comparisons cover all 11 unique paper
-t-values)`. The only diff anywhere is the human-readable `baseline_table.md`'
-provenance list, which prints the absolute path each number was read from —
-which is precisely the line this repository changes.
+t-values)`. The figure PDFs render pixel-identically; the EPS headers carry a
+creation timestamp, as any regenerated EPS does.
 
 `tables/` and `figures/` are generated output and are gitignored; they are
 recreated by the commands above.

@@ -1,0 +1,58 @@
+{
+  "weight": "C:\\Users\\DELL\\Desktop\\sci\\01-\u6bd5\u8bbe\u539f\u59cb\u6750\u6599\\\u9879\u76ee\u4ee3\u7801-CrackNex\\outdir\\ablation_6k\\DeepCrack\\A_prime\\seed1\\resnet50_1shot_baseline_final.pth",
+  "dataset": "DeepCrack",
+  "backbone": "resnet50",
+  "shot": 1,
+  "flags": {
+    "no_decomp": true,
+    "no_aspp": true,
+    "no_pfm": true,
+    "no_ssp": true,
+    "ia_pfm": false
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "per_seed_miou": [
+    81.298,
+    81.4935,
+    82.0587,
+    81.0773,
+    81.4591
+  ],
+  "mean_miou": 81.4773,
+  "std_miou": 0.3258,
+  "eval_resolution": {
+    "size": 256,
+    "source": "train_config sidecar"
+  },
+  "training_config": {
+    "crop": 256,
+    "episode": 6000,
+    "snapshot": 1000,
+    "num_workers": 0,
+    "fp16": false,
+    "seed": 1,
+    "dataset": "DeepCrack",
+    "shot": 1,
+    "backbone": "resnet50",
+    "loss": "CE",
+    "lr": 0.001,
+    "flags": {
+      "no_decomp": true,
+      "no_aspp": true,
+      "no_pfm": true,
+      "no_ssp": true,
+      "ia_pfm": false
+    },
+    "git": "1557ca7",
+    "command": "train_ablation.py --dataset DeepCrack --data-root ./Datasets_CrackNex/DeepCrack --backbone resnet50 --shot 1 --episode 6000 --snapshot 1000 --n-class 1 --crop-size 256 --batch-size 1 --num-workers 0 --loss CE --skip-eval --seed 1 --out-dir outdir/ablation_6k/DeepCrack/A_prime/seed1 --no-decomp --no-aspp --no-pfm --no-ssp"
+  },
+  "git": "1557ca7",
+  "command": "test_ablation.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --backbone resnet50 --shot 1 --path C:\\Users\\DELL\\Desktop\\sci\\01-\u6bd5\u8bbe\u539f\u59cb\u6750\u6599\\\u9879\u76ee\u4ee3\u7801-CrackNex\\outdir\\ablation_6k\\DeepCrack\\A_prime\\seed1\\resnet50_1shot_baseline_final.pth --savepath C:\\Users\\DELL\\Desktop\\sci\\01-\u6bd5\u8bbe\u539f\u59cb\u6750\u6599\\\u9879\u76ee\u4ee3\u7801-CrackNex\\results_b6k\\DeepCrack\\A_prime\\seed1 --seed 0 --num-workers 0 --no-decomp --no-aspp --no-pfm --no-ssp",
+  "eval_command": "test_ablation.py --data-root ./Datasets_CrackNex/DeepCrack --dataset DeepCrack --backbone resnet50 --shot 1 --path C:\\Users\\DELL\\Desktop\\sci\\01-\u6bd5\u8bbe\u539f\u59cb\u6750\u6599\\\u9879\u76ee\u4ee3\u7801-CrackNex\\outdir\\ablation_6k\\DeepCrack\\A_prime\\seed1\\resnet50_1shot_baseline_final.pth --savepath C:\\Users\\DELL\\Desktop\\sci\\01-\u6bd5\u8bbe\u539f\u59cb\u6750\u6599\\\u9879\u76ee\u4ee3\u7801-CrackNex\\results_b6k\\DeepCrack\\A_prime\\seed1 --seed 0 --num-workers 0 --no-decomp --no-aspp --no-pfm --no-ssp"
+}

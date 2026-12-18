@@ -131,26 +131,33 @@ def load_ours(ds, variant):
 
     Repeated in the reference table so the comparison is readable without
     cross-referencing Table~\\ref{tab:ablation}; the two must agree, so this
-    reads the same file the ablation table was built from rather than a copy.
+    reads the same per-run summaries the ablation table pools over, not a
+    seed-0 copy. A variant with several training seeds (DeepCrack A, A', D, H)
+    pools all their evaluation draws, exactly as Table~\\ref{tab:ablation} does.
     """
-    path = os.path.join(HERE, 'data', 'results', '6k', ds, variant,
-                        'seed0', 'summary.json')
-    if not os.path.exists(path):
-        return {'status': 'pending', 'mean': None, 'std': None, 'scores': [], 'src': path}
-    with open(path, encoding='utf-8') as f:
-        j = json.load(f)
-    # Recompute the std from the per-seed scores instead of reading `std_miou`:
-    # that field is stored rounded to 3 decimals, and for DeepCrack D the stored
-    # 0.235 prints as 0.23 while the true 0.23502 prints as 0.24 --- which would
-    # make this table disagree with Table~\ref{tab:ablation} about our own row.
-    scores = j.get('per_seed_miou') or []
-    if scores:
-        mean = sum(scores) / len(scores)
-        std = (sum((x - mean) ** 2 for x in scores) / len(scores)) ** 0.5
-    else:
-        mean, std = j['mean_miou'], j['std_miou']
+    base = os.path.join(HERE, 'data', 'results', '6k', ds, variant)
+    seed_dirs = sorted(glob.glob(os.path.join(base, 'seed*')))
+    all_scores = []
+    raw = None
+    for sd in seed_dirs:
+        path = os.path.join(sd, 'summary.json')
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding='utf-8') as f:
+            j = json.load(f)
+        if raw is None:
+            raw = j
+        all_scores.extend(j.get('per_seed_miou') or [])
+    if not all_scores:
+        return {'status': 'pending', 'mean': None, 'std': None, 'scores': [],
+                'src': base}
+    # Recompute the std from the pooled per-seed scores instead of reading
+    # `std_miou`: that field is stored rounded to 3 decimals, which would make
+    # this table disagree with Table~\ref{tab:ablation} about our own row.
+    mean = sum(all_scores) / len(all_scores)
+    std = (sum((x - mean) ** 2 for x in all_scores) / len(all_scores)) ** 0.5
     return {'status': 'ok', 'mean': mean, 'std': std,
-            'scores': scores, 'src': path, 'raw': j}
+            'scores': all_scores, 'src': base, 'raw': raw}
 
 
 def null_crack_iou(diag):
@@ -268,7 +275,11 @@ def main():
         for name in ROWS:
             c = table[ds][name]
             if c['status'] == 'ok':
-                md.append('- %s/%s source: `%s`' % (ds, name, c['src']))
+                # Archive-root-relative, so the footer of a shipped copy does
+                # not carry whoever's checkout the table was built in.
+                md.append('- %s/%s source: `%s`'
+                          % (ds, name, os.path.relpath(c['src'], REPO)
+                             .replace(os.sep, '/')))
     with open(os.path.join(TABLES, 'baseline_table.md'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(md) + '\n')
 

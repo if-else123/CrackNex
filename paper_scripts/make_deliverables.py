@@ -377,18 +377,18 @@ def generate_table(legacy, repro, six_k):
 
     md += ['',
            '> **Ranking flips between configs.**',
-           '> DeepCrack: legacy best = D (81.54); 6k best = H (84.75); 600ep best = A (74.52).',
+           '> DeepCrack: legacy best = D (81.54); 6k best = H (85.08); 600ep best = A (74.52).',
            '> CrackForest: legacy best = E (69.51); 6k best = H (73.42); 600ep best = D (62.80).',
            '> H (A + ASPP, no DecompNet, no PFM) is the 6k winner on both datasets:',
-           '> H - D = +0.51 (DeepCrack, paired t = +3.81) and +1.80 (CrackForest,',
-           '> paired t = +24.37), both significant at alpha = 0.05 over 5 aligned',
-           '> eval seeds. Among the three full-architecture variants (D, E, G -- all',
-           '> with DecompNet + PFM + ASPP on), D is the strongest (DeepCrack: D = 84.24',
-           '> > G = 84.14 > E = 83.78; CrackForest: D = 71.62 > E = 71.55 > G = 71.53).',
-           '> H still beats that best full-architecture row. ASPP pays for itself even',
-           '> with Decomp off (H - A = +3.45 / +9.18 vs D - C = +2.86 / +7.33), so',
-           '> DecompNet is not subsidizing ASPP; its 6/6-negative marginal contribution',
-           '> is real.',
+           '> H - D = +0.91 (DeepCrack, merged A/D/H means) and +1.80 (CrackForest);',
+           '> the seed-0 paired tests give +0.51 (t = +3.81) and +1.80 (t = +24.37),',
+           '> both significant at alpha = 0.05 over 5 aligned eval seeds. Among the',
+           '> three full-architecture variants (D, E, G -- all with DecompNet + PFM +',
+           '> ASPP on), D is the strongest (DeepCrack: D = 84.17 > G = 84.14 > E =',
+           '> 83.78; CrackForest: D = 71.62 > E = 71.55 > G = 71.53). H still beats',
+           '> that best full-architecture row. ASPP pays for itself even with Decomp',
+           '> off (H - A = +3.53 / +9.18 vs D - C = +2.79 / +7.33), so DecompNet is',
+           '> not subsidizing ASPP; its 6/6-negative marginal contribution is real.',
            '']
 
     md_path = os.path.join(TABLES, 'ablation_table.md')
@@ -442,14 +442,11 @@ def generate_table_tex(legacy, repro, six_k):
     tex = [r'\begin{table}[!ht]',
            r'\centering',
            r'\caption{1-shot crack ablation, mean $\pm$ std over the '
-           r'evaluation seeds of Section~\ref{subsec:protocol}. The column '
-           r'groups are the three configurations of '
-           r'Section~\ref{subsec:setup} --- Legacy, the bold \textbf{6k} '
-           r'paper-grade block and 600ep --- and they are not comparable '
-           r'with each other. Variant labels are in '
-           r'Section~\ref{subsec:variants}; a dash marks a variant that '
-           r'was never trained on that dataset.'
-           '}',
+           r'evaluation seeds of Section~\ref{subsec:protocol}. The three '
+           r'column groups (Legacy, \textbf{6k}, 600ep) are not comparable '
+           r'with each other; a dash marks a variant never trained on that '
+           r'dataset. A cell trained more than once pools all its runs, while '
+           r'the paired tests of Table~\ref{tab:paired} use one training seed.}',
            r'\label{tab:ablation}',
            r'\scriptsize',
            r'\setlength{\tabcolsep}{3pt}',
@@ -578,13 +575,13 @@ def generate_bars_6k(six_k):
     # No figure title: the configuration belongs in the caption, and each panel
     # is named by its letter there rather than drawn above the axes.
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGURES, 'Fig1.eps'), bbox_inches='tight',
+    fig.savefig(os.path.join(FIGURES, 'FigS3.eps'), bbox_inches='tight',
                 facecolor='white')
     for ext in ('pdf', 'png'):
         p = os.path.join(FIGURES, 'ablation_bars_6k.%s' % ext)
         fig.savefig(p, dpi=200, bbox_inches='tight', facecolor='white')
     plt.close(fig)
-    print('Wrote figures/ablation_bars_6k.pdf + .png + Fig1.eps')
+    print('Wrote figures/ablation_bars_6k.pdf + .png + FigS3.eps')
 
 
 def generate_contribution(legacy, six_k=None):
